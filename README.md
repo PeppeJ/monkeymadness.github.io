@@ -32,3 +32,17 @@ auction house (`prices.region`, `prices.set` for realm type, `prices.faction`).
 | `assets/style.css` | Shared styles, light and dark |
 
 Picks and notes adapted from Joardee and Hands' Raid Consumable Prep Sheet.
+
+## Upcoming raids (front page)
+
+The front page lists upcoming events from Raid-Helper's sign-up channel. A GitHub Action
+(`.github/workflows/raid-events.yml`) runs every 30 minutes and calls the Raid-Helper API through
+`scripts/fetch-raid-events.mjs`. It saves only the public fields (title, times, leader, sign-up count
+and a link to the Discord post) to `data/events.json`, and commits that file only when something changed.
+
+- The API key lives in the repository secret `RAIDHELPER_API_KEY` and never ends up on the site.
+  If you refresh it with `/apikey` in Discord, update the secret as well.
+- The server and channel IDs are set in the workflow file.
+- To sync right away: Actions → Raid events → Run workflow.
+- GitHub turns scheduled workflows off after 60 days without activity in the repo. If the list stops
+  updating, re-enable it under Actions.
