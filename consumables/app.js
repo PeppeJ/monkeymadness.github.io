@@ -567,7 +567,7 @@
       if (!best) {
         const a = listed[0];
         el.innerHTML = a
-          ? `<a class="price-link empty" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="No ${esc(CONFIG.prices.label)} listing right now. Opens the live price page.">no listing<span class="ext">↗</span></a>`
+          ? `<a class="price-link empty" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="No ${esc(CONFIG.prices.label)} listing right now. Opens the live price page.">no listing<span class="ah-cta">Auction house ↗</span></a>`
           : '<span class="no-price">no price</span>';
         continue;
       }
@@ -578,9 +578,10 @@
       }).join("");
       el.innerHTML = `<a class="price-link" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
           title="${esc(best.alt.name)}: about ${moneyText(best.value * n)}${n > 1 ? ` for ${n} (${moneyText(best.value)} each)` : ""} on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}. Opens the live price page.">
-          <span class="unit-line">${moneyHtml(best.value * n)}<span class="ext">↗</span></span>
+          <span class="unit-line">${moneyHtml(best.value * n)}</span>
           <small>${n > 1 ? `for ${n}` : "each"}${others ? `, ${esc(best.alt.name)}` : ""}</small>
           ${n > 1 ? `<span class="line-total">${moneyHtml(best.value)}<small>each</small></span>` : ""}
+          <span class="ah-cta">Auction house ↗</span>
         </a>${others ? `<div class="alt-prices">${others}</div>` : ""}`;
     }
     paintSummary();
