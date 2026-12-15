@@ -1,0 +1,731 @@
+/* Raid Consumables for WoW Forever.
+ * Reads the guild's Google Sheet (tabs "Guild List" and "Guild Items"), falls back to snapshot.json,
+ * and shows one spec at a time: role essentials + that spec + raid-wide items, in Minimum / Recommended / Extra tiers.
+ * Checkbox state and the picked spec live in this browser only (localStorage).
+ */
+(() => {
+  "use strict";
+
+  // ------------------------------------------------------------------ settings
+  const CONFIG = {
+    guild: "Monkey Madness",
+    sheetId: "1hnTiqvFfyibjPcZAKCAZOb4QpB_LOfpgzJ2drLHuQkY",
+    listTab: "Guild List",
+    itemsTab: "Guild Items",
+    snapshotUrl: "snapshot.json",
+    essentials: "Role essentials",          // section shared by everyone in a role
+    raidWideRole: "Raid-wide",              // sections shown at the bottom of every spec page
+    engineeringSection: /engineer/i,        // raid-wide sections only shown when "I have Engineering" is ticked
+    tiers: ["Minimum", "Recommended", "Extra"],
+    tierHints: {
+      Minimum: "Bring these every raid",
+      Recommended: "Bring these if you can",
+      Extra: "Nice to have, or for specific fights",
+    },
+    defaultStack: 20,
+    // Auction house prices: Umbral Market, WoW Forever, EU, PvE realm type ("B"), Alliance.
+    prices: {
+      enabled: true,
+      region: "eu",
+      set: "B",            // realm type: see https://umbralmarket.com/api/forever/v1/houses?region=eu
+      faction: "alliance",
+      label: "Alliance AH, EU PvE",
+      cacheMinutes: 60,
+    },
+    wowhead: (id) => `https://www.wowhead.com/forever/item=${id}`,
+    ah: (id) => `https://umbralmarket.com/forever/item/${id}`,
+    icon: (name) => `https://wow.zamimg.com/images/wow/icons/large/${name}.jpg`,
+    roleIcons: [
+      [/tank/i, "ability_warrior_defensivestance"],
+      [/heal/i, "spell_holy_flashheal"],
+      [/melee/i, "ability_dualwield"],
+      [/caster/i, "spell_fire_flamebolt"],
+      [/ranged|hunter/i, "ability_marksmanship"],
+      [/raid|everyone/i, "spell_holy_prayerofhealing"],
+    ],
+    // Spec icons, matched against the section name in the sheet (first match wins).
+    specIcons: [
+      [/protection.*warrior|warrior.*prot/i, "ability_warrior_defensivestance"],
+      [/arms|fury/i, "ability_warrior_innerrage"],
+      [/bear/i, "ability_racial_bearform"],
+      [/cat|feral/i, "ability_druid_catform"],
+      [/balance/i, "spell_nature_starfall"],
+      [/restoration.*druid|druid.*resto/i, "spell_nature_healingtouch"],
+      [/protection.*paladin|paladin.*prot/i, "spell_holy_devotionaura"],
+      [/holy.*paladin/i, "spell_holy_holybolt"],
+      [/retribution/i, "spell_holy_auraoflight"],
+      [/shadow.*priest/i, "spell_shadow_shadowwordpain"],
+      [/priest/i, "spell_holy_powerwordshield"],
+      [/enhancement/i, "spell_nature_lightningshield"],
+      [/elemental/i, "spell_nature_lightning"],
+      [/restoration.*shaman|shaman.*resto/i, "spell_nature_magicimmunity"],
+      [/survival/i, "ability_hunter_swiftstrike"],
+      [/beast|marks|hunter/i, "ability_hunter_beasttaming"],
+      [/rogue/i, "classicon_rogue"],
+      [/mage/i, "classicon_mage"],
+      [/warlock/i, "classicon_warlock"],
+      [/warrior/i, "classicon_warrior"],
+      [/paladin/i, "classicon_paladin"],
+      [/druid/i, "classicon_druid"],
+      [/shaman/i, "classicon_shaman"],
+    ],
+    classColors: [
+      [/warrior/i, "#C69B6D"], [/paladin/i, "#F48CBA"], [/hunter/i, "#AAD372"], [/rogue/i, "#FFF468"],
+      [/priest/i, "#E8E8E8"], [/shaman/i, "#0070DD"], [/mage/i, "#3FC7EB"], [/warlock/i, "#8788EE"],
+      [/druid/i, "#FF7C0A"],
+    ],
+    keys: {
+      checked: "raid-consumables:checked:v1",
+      prices: "raid-consumables:prices:v1",
+      spec: "raid-consumables:spec:v1",          // last picked spec ("role/spec")
+      roleSpec: "raid-consumables:role-spec:v1", // last picked spec per role
+      engineer: "raid-consumables:engineer:v1",
+    },
+  };
+
+  // ------------------------------------------------------------------ helpers
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+  const slug = (s) => String(s ?? "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
+    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const toInt = (v) => { const n = parseInt(String(v ?? "").replace(/[^\d]/g, ""), 10); return Number.isFinite(n) ? n : null; };
+  const pick = (list, name, fallback = "") => (list.find(([re]) => re.test(name)) || [, fallback])[1];
+  const classColor = (name) => pick(CONFIG.classColors, name);
+  const roleIcon = (name) => CONFIG.icon(pick(CONFIG.roleIcons, name, "inv_misc_questionmark"));
+  const specIcon = (sec) => CONFIG.icon(pick(CONFIG.specIcons, sec.name, "") || pick(CONFIG.roleIcons, sec.role.name, "inv_misc_questionmark"));
+  const QMARK = CONFIG.icon("inv_misc_questionmark");
+  const imgFallback = `onerror="this.onerror=null;this.src='${QMARK}'"`;
+  const store = {
+    get(k, d = null) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode etc. */ } },
+  };
+
+  function parseCsv(text) {
+    const rows = []; let row = [], field = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; }
+        else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+      else if (c !== "\r") field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function toObjects(rows) {
+    if (!rows || rows.length < 2) return [];
+    const head = rows[0].map(norm);
+    return rows.slice(1)
+      .map((r) => Object.fromEntries(head.map((h, i) => [h, String(r[i] ?? "").trim()])))
+      .filter((o) => Object.values(o).some(Boolean));
+  }
+
+  // ------------------------------------------------------------------ data
+  async function fetchTab(tab, range) {
+    const url = `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/gviz/tq?tqx=out:csv&headers=1`
+      + `&sheet=${encodeURIComponent(tab)}&range=${range}&_=${Date.now()}`;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      if (/^\s*</.test(text)) throw new Error("sheet is not shared publicly");
+      return parseCsv(text);
+    } finally { clearTimeout(timer); }
+  }
+
+  async function loadData() {
+    try {
+      const [list, items] = await Promise.all([fetchTab(CONFIG.listTab, "A:F"), fetchTab(CONFIG.itemsTab, "A:D")]);
+      const ok = (rows, col) => rows.length > 1 && rows[0].map(norm).includes(col);
+      if (!ok(list, "role") || !ok(items, "item id")) throw new Error("unexpected columns");
+      return { list, items, source: "live" };
+    } catch (err) {
+      console.info("Using the saved snapshot (Google Sheet not reachable):", err.message);
+      const snap = await (await fetch(CONFIG.snapshotUrl, { cache: "no-cache" })).json();
+      return { list: snap.list, items: snap.items, source: "snapshot", generated: snap.generated };
+    }
+  }
+
+  function resolveQty(raw, alts) {
+    const s = String(raw ?? "").trim();
+    const m = s.match(/^(\d+)?\s*(?:x\s*)?stacks?$/i);
+    if (m) {
+      const n = m[1] ? +m[1] : 1;
+      const stack = alts.map((a) => a.stack).find(Boolean) || CONFIG.defaultStack;
+      return { n: n * stack, label: n === 1 ? "1 stack" : `${n} stacks` };
+    }
+    const n = parseInt(s, 10);
+    return Number.isFinite(n) ? { n, label: "" } : null;
+  }
+
+  function buildModel(listRows, itemRows) {
+    const items = new Map();
+    for (const o of toObjects(itemRows)) {
+      if (!o.item) continue;
+      items.set(norm(o.item), {
+        name: o.item,
+        id: toInt(o["item id"]),
+        icon: (o.icon || "").replace(/^.*\//, "").replace(/\.(jpg|png)$/i, ""),
+        stack: toInt(o["max stack"]),
+      });
+    }
+
+    const roles = []; const byRole = new Map(); let raid = null;
+    const getRole = (name) => {
+      const k = norm(name);
+      if (!byRole.has(k)) {
+        const r = { name: name.trim(), slug: slug(name), intro: "", sections: [], bySec: new Map(), raidWide: k === norm(CONFIG.raidWideRole) };
+        byRole.set(k, r);
+        if (r.raidWide) raid = r; else roles.push(r);
+      }
+      return byRole.get(k);
+    };
+    const getSection = (r, name) => {
+      const k = norm(name);
+      if (!r.bySec.has(k)) {
+        const s = { name: name.trim(), slug: slug(name), essentials: k === norm(CONFIG.essentials), desc: "", role: r,
+          tiers: Object.fromEntries(CONFIG.tiers.map((t) => [t, []])) };
+        r.bySec.set(k, s); r.sections.push(s);
+      }
+      return r.bySec.get(k);
+    };
+
+    for (const o of toObjects(listRows)) {
+      if (!o.role) continue;
+      const r = getRole(o.role);
+      if (!o.item) {
+        if (!o.section) { if (o.note) r.intro = o.note; }
+        else { const s = getSection(r, o.section); if (o.note && !o.tier) s.desc = o.note; }
+        continue;
+      }
+      const s = getSection(r, o.section || CONFIG.essentials);
+      const t = norm(o.tier);
+      const tier = CONFIG.tiers.find((x) => norm(x) === t) || CONFIG.tiers.find((x) => t && norm(x).startsWith(t)) || CONFIG.tiers[1];
+      const alts = o.item.split(/\s+or\s+/i).map((n) => n.trim()).filter(Boolean)
+        .map((n) => items.get(norm(n)) || { name: n, id: null, icon: "", stack: null, missing: true });
+      s.tiers[tier].push({ alts, qty: resolveQty(o.qty, alts), note: o.note, tier, key: `${r.slug}/${s.slug}/${slug(o.item)}` });
+    }
+    for (const r of [...roles, raid].filter(Boolean)) r.sections.sort((a, b) => b.essentials - a.essentials);
+    // A role without spec sections still gets one entry to pick: the role itself.
+    for (const r of roles) {
+      r.specs = r.sections.filter((s) => !s.essentials);
+      r.essentials = r.sections.find((s) => s.essentials) || null;
+    }
+    return { roles, raid, items };
+  }
+
+  // ------------------------------------------------------------------ money
+  function moneyHtml(copper, { short = false } = {}) {
+    if (!Number.isFinite(copper) || copper <= 0) return "";
+    copper = Math.round(copper);
+    const g = Math.floor(copper / 10000), s = Math.floor((copper % 10000) / 100), c = copper % 100;
+    const parts = [];
+    if (g) parts.push(`<span class="coin gold">${g.toLocaleString("en-US")}</span>`);
+    if (s && !(short && g >= 100)) parts.push(`<span class="coin silver">${s}</span>`);
+    if (c && !(short && g >= 1) && !(g >= 10)) parts.push(`<span class="coin copper">${c}</span>`);
+    if (!parts.length) parts.push(`<span class="coin copper">0</span>`);
+    return `<span class="money">${parts.join("")}</span>`;
+  }
+  const moneyText = (copper) => {
+    if (!Number.isFinite(copper) || copper <= 0) return "";
+    const g = Math.floor(copper / 10000), s = Math.floor((copper % 10000) / 100), c = Math.round(copper % 100);
+    return [g && `${g}g`, s && `${s}s`, !g && c && `${c}c`].filter(Boolean).join(" ") || "0c";
+  };
+
+  // ------------------------------------------------------------------ prices (Umbral Market)
+  const prices = { map: new Map(), ready: false, at: 0 };
+
+  async function loadPrices(ids) {
+    const P = CONFIG.prices;
+    if (!P.enabled || !ids.length) return;
+    const cacheId = `${P.region}/${P.set}/${P.faction}`;
+    const cached = store.get(CONFIG.keys.prices);
+    if (cached && cached.id === cacheId && Date.now() - cached.at < P.cacheMinutes * 60000) {
+      prices.map = new Map(cached.rows); prices.at = cached.at; prices.ready = true; return;
+    }
+    try {
+      const url = `https://umbralmarket.com/api/forever/v1/items?region=${P.region}&set=${P.set}&faction=${P.faction}`;
+      const data = await (await fetch(url)).json();
+      const want = new Set(ids);
+      const fields = Array.isArray(data.fields) ? data.fields : null;
+      const get = (row, key) => (fields && Array.isArray(row) ? row[fields.indexOf(key)] : row[key]);
+      const rows = [];
+      for (const row of data.rows || []) {
+        const id = +get(row, "id");
+        if (!want.has(id)) continue;
+        const value = +(get(row, "mkt") || get(row, "minp"));
+        if (value > 0) rows.push([id, { value, qty: +get(row, "qty") || 0 }]);
+      }
+      prices.map = new Map(rows); prices.at = Date.now(); prices.ready = true;
+      store.set(CONFIG.keys.prices, { id: cacheId, at: prices.at, rows });
+    } catch (err) {
+      console.info("Auction house prices unavailable:", err.message);
+      if (cached && cached.id === cacheId) { prices.map = new Map(cached.rows); prices.at = cached.at; prices.ready = true; }
+    }
+  }
+
+  /** Cheapest listed alternative for an item row: { alt, value } or null. */
+  function cheapest(it) {
+    let best = null;
+    for (const a of it.alts) {
+      const p = a.id && prices.map.get(a.id);
+      if (p && (!best || p.value < best.value)) best = { alt: a, value: p.value, qty: p.qty };
+    }
+    return best;
+  }
+
+  // ------------------------------------------------------------------ state
+  const state = {
+    model: null, source: "", generated: "",
+    checked: new Set(store.get(CONFIG.keys.checked, [])),
+    roleSpec: store.get(CONFIG.keys.roleSpec, {}),
+    engineer: !!store.get(CONFIG.keys.engineer, false),
+    open: new Set(),
+    page: null, // { role, spec, items: [...] } for the current spec page
+  };
+  const saveChecked = () => store.set(CONFIG.keys.checked, [...state.checked]);
+
+  // ------------------------------------------------------------------ routing
+  const route = () => {
+    const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+    return { role: parts[0] || "", sec: parts[1] || "" };
+  };
+  const specHref = (r, s) => `#/${r.slug}/${s ? s.slug : "all"}`;
+  const findSpec = (r, secSlug) => (secSlug === "all" && !r.specs.length) ? null : r.specs.find((s) => s.slug === secSlug);
+
+  function rememberSpec(r, s) {
+    state.roleSpec[r.slug] = s ? s.slug : "all";
+    store.set(CONFIG.keys.roleSpec, state.roleSpec);
+    store.set(CONFIG.keys.spec, `${r.slug}/${s ? s.slug : "all"}`);
+  }
+  /** Icon shown next to a role: the spec picked last in that role, else the role's own icon. */
+  function roleIconFor(r) {
+    const s = r.specs.find((x) => x.slug === state.roleSpec[r.slug]);
+    return s ? specIcon(s) : roleIcon(r.name);
+  }
+
+  // ------------------------------------------------------------------ rendering: shared bits
+  function itemHtml(it) {
+    const first = it.alts[0];
+    const checked = state.checked.has(it.key);
+    const img = `<img src="${esc(CONFIG.icon(first.icon || "inv_misc_questionmark"))}" alt="" loading="lazy" width="40" height="40" ${imgFallback}>`;
+    const icon = first.id
+      ? `<a class="icon" href="${CONFIG.wowhead(first.id)}" target="_blank" rel="noopener" tabindex="-1">${img}</a>`
+      : `<span class="icon">${img}</span>`;
+    const names = it.alts.map((a) => {
+      const name = a.id
+        ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
+        : `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>`;
+      const ah = a.id ? `<a class="ah" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="Open ${esc(a.name)} on the auction house price site">AH</a>` : "";
+      return `<span class="alt">${name}${ah}</span>`;
+    }).join('<span class="or">or</span>');
+    const qty = it.qty
+      ? `<div class="qty" title="Keep this many in your bags"><b>×${it.qty.n}</b>${it.qty.label ? `<small>${esc(it.qty.label)}</small>` : ""}</div>`
+      : '<div class="qty"></div>';
+    const label = it.alts.map((a) => a.name).join(" or ");
+    return `<li class="item${checked ? " checked" : ""}" data-key="${esc(it.key)}">
+      <input type="checkbox"${checked ? " checked" : ""} aria-label="Packed: ${esc(label)}">
+      ${icon}
+      <div class="body"><div class="names">${names}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
+      <div class="price" data-price-key="${esc(it.key)}"></div>
+      ${qty}
+    </li>`;
+  }
+
+  function sectionHtml(s, { kicker = "", id, title, icon }) {
+    const c = classColor(s.name) || classColor(title || "");
+    const tiers = CONFIG.tiers.filter((t) => s.tiers[t].length).map((t) => `
+      <div class="tier tier-${slug(t)}">
+        <h3><span class="tier-name">${esc(t)}</span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span><span class="tier-count" data-tier-count></span></h3>
+        <ul class="items">${s.tiers[t].map(itemHtml).join("")}</ul>
+      </div>`).join("");
+    return `<section class="section" id="${id}" data-section ${c ? `style="--c:${c}"` : ""}>
+      <div class="section-head">
+        ${icon ? `<img class="section-ico" src="${esc(icon)}" alt="" ${imgFallback}>` : ""}
+        <div class="section-title">
+          ${kicker ? `<div class="kicker">${esc(kicker)}</div>` : ""}
+          <h2>${esc(title || s.name)}</h2>
+        </div>
+        <span class="count" data-count></span>
+      </div>
+      ${s.desc ? `<p class="desc">${esc(s.desc)}</p>` : ""}
+      ${tiers || (s.desc ? "" : '<p class="empty">Nothing listed yet.</p>')}
+    </section>`;
+  }
+
+  function renderSidebar(active) {
+    const { roles } = state.model;
+    const filter = norm($("[data-filter]").value);
+    let html = `<a class="node${!active.role ? " active" : ""}" href="#/">Pick your spec</a><div class="tree-label">Roles</div>`;
+    for (const r of roles) {
+      const isActive = active.role === r.slug;
+      const open = isActive || state.open.has(r.slug) || !!filter;
+      const roleMatch = !filter || norm(r.name).includes(filter);
+      const specHits = r.specs.filter((s) => !filter || roleMatch || norm(s.name).includes(filter));
+      if (filter && !roleMatch && !specHits.length) continue;
+      html += `<div class="group${open ? " open" : ""}" data-group="${r.slug}">
+        <div class="role-row">
+          <button class="twisty" type="button" aria-label="Show ${esc(r.name)} specs" aria-expanded="${open}" data-twisty="${r.slug}">
+            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <a class="node${isActive && !active.sec ? " active" : ""}" href="#/${r.slug}">
+            <img class="role-ico" src="${esc(roleIconFor(r))}" alt="" ${imgFallback}>${esc(r.name)}
+          </a>
+        </div>
+        <div class="children">${specHits.map((s) => `<a class="node${isActive && active.sec === s.slug ? " active" : ""}" href="${specHref(r, s)}">
+            <img class="spec-ico" src="${esc(specIcon(s))}" alt="" ${imgFallback}>${esc(s.name)}</a>`).join("")}</div>
+      </div>`;
+    }
+    $("[data-tree]").innerHTML = html;
+  }
+
+  // ------------------------------------------------------------------ pages
+  function specButton(r, s) {
+    const icon = s ? specIcon(s) : roleIcon(r.name);
+    const name = s ? s.name : r.name;
+    const c = s ? classColor(s.name) : "";
+    return `<a class="spec-btn" href="${specHref(r, s)}" ${c ? `style="--c:${c}"` : ""}>
+      <img src="${esc(icon)}" alt="" ${imgFallback}><span>${esc(name)}</span></a>`;
+  }
+
+  function renderPicker(onlyRole) {
+    const { roles } = state.model;
+    const last = store.get(CONFIG.keys.spec);
+    let lastLink = "";
+    if (last && !onlyRole) {
+      const [rs, ss] = last.split("/");
+      const r = roles.find((x) => x.slug === rs);
+      const s = r && r.specs.find((x) => x.slug === ss);
+      if (r && (s || !r.specs.length)) {
+        lastLink = `<a class="continue" href="${specHref(r, s)}"><img src="${esc(s ? specIcon(s) : roleIcon(r.name))}" alt="" ${imgFallback}>
+          <span><small>Continue as</small><b>${esc(s ? s.name : r.name)}</b></span><span class="arrow">→</span></a>`;
+      }
+    }
+    const list = onlyRole ? [onlyRole] : roles;
+    document.title = `${onlyRole ? onlyRole.name + " · " : ""}Raid Consumables`;
+    $("[data-content]").innerHTML = `
+      <div class="crumbs"><a href="../">Home</a><span class="sep">/</span>${onlyRole
+        ? `<a href="#/">Raid Consumables</a><span class="sep">/</span><span>${esc(onlyRole.name)}</span>`
+        : "<span>Raid Consumables</span>"}</div>
+      <h1>${onlyRole ? `<img class="role-ico" src="${esc(roleIcon(onlyRole.name))}" alt="">${esc(onlyRole.name)}: pick your spec` : "Pick your spec"}</h1>
+      <p class="lede">${onlyRole ? esc(onlyRole.intro || "") : "Your list is built for one spec: what everyone in your role brings, what your spec adds, and the raid-wide items. You can switch specs at any time."}</p>
+      ${lastLink}
+      <div class="picker">${list.map((r) => `
+        <div class="picker-role">
+          <h2><img src="${esc(roleIcon(r.name))}" alt="">${esc(r.name)}</h2>
+          <div class="spec-grid">${r.specs.length ? r.specs.map((s) => specButton(r, s)).join("") : specButton(r, null)}</div>
+        </div>`).join("")}
+      </div>
+      ${onlyRole ? "" : howToHtml()}`;
+    $("[data-toc]").innerHTML = "";
+    state.page = null;
+  }
+
+  function howToHtml() {
+    return `<div class="howto">
+      <h2>How it works</h2>
+      <div class="legend">
+        ${CONFIG.tiers.map((t) => `<div><span class="tier-pill tier-${slug(t)}">${esc(t)}</span>${esc(
+          t === "Minimum" ? "A flask, two elixirs, food and a weapon oil or stone. Turn up with these every raid."
+          : t === "Recommended" ? "The next step up: potions, runes, extra buffs."
+          : "Situational or optional: resistance potions, explosives, backups.")}</div>`).join("")}
+      </div>
+      <ul>
+        <li>Tick items as you pack them. Ticks are saved in this browser only.</li>
+        <li><b>Reset checkboxes</b> in the top bar clears every tick before the next raid.</li>
+        <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
+        <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price or <b>AH</b> for the live price page.</li>
+      </ul>
+    </div>`;
+  }
+
+  function renderSpec(r, s) {
+    const { raid, roles } = state.model;
+    rememberSpec(r, s);
+    const title = s ? s.name : r.name;
+    const raidSecs = (raid ? raid.sections : []).filter((x) => state.engineer || !CONFIG.engineeringSection.test(x.name));
+    const hasEngSection = raid && raid.sections.some((x) => CONFIG.engineeringSection.test(x.name));
+    const sections = [r.essentials, s].filter(Boolean);
+    document.title = `${title} · Raid Consumables`;
+
+    const switcher = `<label class="switcher">
+        <span>Switch spec</span>
+        <select data-switch aria-label="Switch spec">
+          ${roles.map((rr) => `<optgroup label="${esc(rr.name)}">${(rr.specs.length ? rr.specs : [null]).map((ss) =>
+            `<option value="${specHref(rr, ss)}"${rr === r && ss === s ? " selected" : ""}>${esc(ss ? ss.name : rr.name)}</option>`).join("")}</optgroup>`).join("")}
+        </select>
+      </label>`;
+    const siblings = r.specs.length > 1 ? `<div class="chips" aria-label="Other ${esc(r.name)} specs">
+        <span class="chips-label">Other ${esc(r.name.toLowerCase())}:</span>
+        ${r.specs.filter((x) => x !== s).map((x) => `<a class="chip" href="${specHref(r, x)}"><img src="${esc(specIcon(x))}" alt="" ${imgFallback}>${esc(x.name)}</a>`).join("")}
+      </div>` : "";
+
+    $("[data-content]").innerHTML = `
+      <div class="crumbs"><a href="../">Home</a><span class="sep">/</span><a href="#/">Raid Consumables</a><span class="sep">/</span><a href="#/${r.slug}">${esc(r.name)}</a>${s ? `<span class="sep">/</span><span>${esc(s.name)}</span>` : ""}</div>
+      <div class="spec-head" ${s && classColor(s.name) ? `style="--c:${classColor(s.name)}"` : ""}>
+        <img class="spec-head-ico" src="${esc(s ? specIcon(s) : roleIcon(r.name))}" alt="" ${imgFallback}>
+        <div class="spec-head-text"><div class="kicker">${esc(r.name)}</div><h1>${esc(title)}</h1></div>
+        ${switcher}
+      </div>
+      ${siblings}
+      <div class="summary" data-summary></div>
+      <div class="progress" data-progress>
+        <span>Packed <b data-p-done>0</b> of <b data-p-total>0</b></span>
+        <span class="bar"><span data-p-bar></span></span>
+        <span class="min-state" data-p-min></span>
+      </div>
+      ${sections.map((x) => sectionHtml(x, x.essentials
+        ? { id: `sec-${x.slug}`, title: CONFIG.essentials, kicker: `Everyone in ${r.name}`, icon: roleIcon(r.name) }
+        : { id: `sec-${x.slug}`, title: x.name, kicker: "Your spec adds", icon: specIcon(x) })).join("")}
+      ${raidSecs.map((x) => sectionHtml(x, { id: `raid-${x.slug}`, kicker: CONFIG.raidWideRole, title: x.name, icon: roleIcon(CONFIG.raidWideRole) })).join("")}
+      ${hasEngSection ? `<label class="eng-toggle"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}> I have Engineering (show sappers, dynamite and target dummies)</label>` : ""}`;
+
+    const items = [...sections, ...raidSecs].flatMap((x) => CONFIG.tiers.flatMap((t) => x.tiers[t]));
+    state.page = { role: r, spec: s, items };
+
+    $("[data-toc]").innerHTML = `<h4>On this page</h4>
+      <a href="#" data-scroll="summary-top">Cost summary</a>
+      ${sections.map((x) => `<a href="#" data-scroll="sec-${x.slug}">${esc(x.essentials ? CONFIG.essentials : x.name)}</a>`).join("")}
+      ${raidSecs.length ? `<div class="toc-sub">${esc(CONFIG.raidWideRole)}</div>${raidSecs.map((x) => `<a href="#" data-scroll="raid-${x.slug}">${esc(x.name)}</a>`).join("")}` : ""}`;
+    $("[data-summary]").id = "summary-top";
+  }
+
+  function renderFooter() {
+    const sheetUrl = `https://docs.google.com/spreadsheets/d/${CONFIG.sheetId}/edit`;
+    const source = state.source === "live"
+      ? "List loaded live from the guild's Google Sheet."
+      : `Showing the saved copy of the list${state.generated ? ` from ${esc(state.generated)}` : ""}. The live Google Sheet couldn't be reached.`;
+    $("[data-footer]").innerHTML = `
+      <p>${source} <a href="${sheetUrl}" target="_blank" rel="noopener">Officers: edit the list</a></p>
+      <p>Tooltips and item data: <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>.
+        Prices: ${esc(CONFIG.prices.label)}, <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>.
+        Picks and notes adapted from Joardee and Hands' Raid Consumable Prep Sheet.</p>`;
+  }
+
+  function render() {
+    const active = route();
+    const r = state.model.roles.find((x) => x.slug === active.role);
+    if (active.role && !r) { location.hash = "#/"; return; }
+    renderSidebar(active);
+    if (!r) renderPicker(null);
+    else if (!active.sec) renderPicker(r);
+    else {
+      const s = findSpec(r, active.sec);
+      if (!s && r.specs.length) { location.hash = `#/${r.slug}`; return; }
+      renderSpec(r, s || null);
+      renderSidebar(active); // role icon follows the spec that was just picked
+    }
+    updateCounts();
+    paintPrices();
+    observeSections();
+    if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === "function") {
+      try { window.$WowheadPower.refreshLinks(); } catch { /* ignore */ }
+    }
+    document.body.classList.remove("nav-open");
+    $(".nav-toggle").setAttribute("aria-expanded", "false");
+  }
+
+  // ------------------------------------------------------------------ prices, summary, counts
+  function paintPrices() {
+    const page = state.page;
+    if (!page) return;
+    const byKey = new Map(page.items.map((it) => [it.key, it]));
+    for (const el of $$("[data-price-key]")) {
+      const it = byKey.get(el.dataset.priceKey);
+      if (!it) continue;
+      if (!prices.ready) { el.innerHTML = '<span class="price-wait">…</span>'; continue; }
+      const best = cheapest(it);
+      const n = it.qty ? it.qty.n : 1;
+      if (!best) {
+        el.innerHTML = `<span class="no-price" title="No ${esc(CONFIG.prices.label)} listing right now">no listing</span>`;
+        continue;
+      }
+      const multi = it.alts.filter((a) => a.id).length > 1;
+      el.innerHTML = `<a class="unit" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
+          title="${esc(best.alt.name)}: about ${moneyText(best.value)} each on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}. Opens the live price page.">
+          ${moneyHtml(best.value)}<small>${multi ? "each, cheapest" : "each"}</small></a>
+        ${n > 1 ? `<div class="line-total">${moneyHtml(best.value * n, { short: true })}<small>for ${n}</small></div>` : ""}`;
+    }
+    paintSummary();
+  }
+
+  function paintSummary() {
+    const el = $("[data-summary]");
+    const page = state.page;
+    if (!el || !page) return;
+    const sum = (tier, onlyUnticked) => {
+      let total = 0, missing = 0;
+      for (const it of page.items) {
+        if (it.tier !== tier || (onlyUnticked && state.checked.has(it.key))) continue;
+        const best = cheapest(it);
+        if (best) total += best.value * (it.qty ? it.qty.n : 1); else missing++;
+      }
+      return { total, missing };
+    };
+    const head = `<div class="summary-head"><h2>Cost estimate</h2><span>${esc(CONFIG.prices.label)}${prices.at ? `, updated ${new Date(prices.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : ""} · <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a></span></div>`;
+    if (!prices.ready) { el.innerHTML = `${head}<p class="summary-wait">Loading auction house prices…</p>`; return; }
+    const min = sum("Minimum"), rec = sum("Recommended");
+    const minLeft = sum("Minimum", true), recLeft = sum("Recommended", true);
+    const missing = min.missing + rec.missing;
+    const cell = (label, value, cls = "") => `<div class="sum-cell ${cls}"><span>${label}</span><b>${value ? moneyHtml(value, { short: true }) : "–"}</b></div>`;
+    el.innerHTML = `${head}
+      <div class="sum-grid">
+        ${cell('<span class="tier-pill tier-minimum">Minimum</span>', min.total)}
+        ${cell('<span class="tier-pill tier-recommended">Recommended</span>', rec.total)}
+        ${cell("Minimum + Recommended", min.total + rec.total, "sum-total")}
+        ${cell("Still to buy <small>(unticked)</small>", minLeft.total + recLeft.total, "sum-left")}
+      </div>
+      <p class="sum-note">For the quantities listed, using the cheapest option where there's a choice. Extra items aren't counted${state.engineer ? "" : ", and engineering items only count if you tick I have Engineering"}.${missing ? ` ${missing} item${missing === 1 ? " has" : "s have"} no listing right now and ${missing === 1 ? "isn't" : "aren't"} included.` : ""}</p>`;
+  }
+
+  function updateCounts() {
+    for (const sec of $$("[data-section]")) {
+      const all = $$(".item", sec), done = all.filter((li) => li.classList.contains("checked"));
+      const el = $("[data-count]", sec);
+      if (el) { el.textContent = all.length ? `${done.length} / ${all.length} packed` : ""; el.classList.toggle("done", all.length > 0 && done.length === all.length); }
+      for (const tier of $$(".tier", sec)) {
+        const ti = $$(".item", tier), td = ti.filter((li) => li.classList.contains("checked"));
+        const tc = $("[data-tier-count]", tier); if (tc) tc.textContent = `${td.length} / ${ti.length}`;
+      }
+    }
+    const prog = $("[data-progress]");
+    if (prog) {
+      const all = $$(".item"), done = all.filter((li) => li.classList.contains("checked"));
+      const mins = $$(".tier-minimum .item"), minDone = mins.filter((li) => li.classList.contains("checked"));
+      $("[data-p-done]").textContent = done.length;
+      $("[data-p-total]").textContent = all.length;
+      $("[data-p-bar]").style.width = all.length ? `${(done.length / all.length) * 100}%` : "0";
+      prog.classList.toggle("complete", all.length > 0 && done.length === all.length);
+      const m = $("[data-p-min]");
+      m.textContent = mins.length ? (minDone.length === mins.length ? "Minimum packed ✓" : `Minimum ${minDone.length} / ${mins.length}`) : "";
+      m.classList.toggle("ok", mins.length > 0 && minDone.length === mins.length);
+    }
+    paintSummary();
+  }
+
+  function applyChecks() {
+    for (const li of $$(".item")) {
+      const on = state.checked.has(li.dataset.key);
+      li.classList.toggle("checked", on);
+      const box = $("input", li); if (box) box.checked = on;
+    }
+    updateCounts();
+  }
+
+  let toastTimer;
+  function toast(msg, action, onAction) {
+    const el = $("[data-toast]");
+    el.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action)}</button>` : ""}`;
+    if (action) $("button", el).onclick = () => { onAction(); el.classList.remove("show"); };
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), action ? 6000 : 2500);
+  }
+
+  function resetAll() {
+    if (!state.checked.size) { toast("Nothing is ticked."); return; }
+    const before = new Set(state.checked);
+    state.checked.clear(); saveChecked(); applyChecks();
+    toast(`Cleared ${before.size} checkbox${before.size === 1 ? "" : "es"}.`, "Undo", () => { state.checked = before; saveChecked(); applyChecks(); });
+  }
+
+  // ------------------------------------------------------------------ "on this page" highlight
+  let observer;
+  function observeSections() {
+    if (observer) observer.disconnect();
+    const links = new Map($$("[data-toc] a[data-scroll]").map((a) => [a.dataset.scroll, a]));
+    if (!links.size || !("IntersectionObserver" in window)) return;
+    const targets = $$("[data-section], #summary-top");
+    const visible = new Set();
+    observer = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
+      const first = targets.find((s) => visible.has(s.id));
+      links.forEach((a, id) => a.classList.toggle("active", !!first && id === first.id));
+    }, { rootMargin: "-70px 0px -55% 0px" });
+    targets.forEach((s) => observer.observe(s));
+  }
+
+  // ------------------------------------------------------------------ events
+  function bindEvents() {
+    window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.matches("[data-switch]")) { location.hash = e.target.value; return; }
+      if (e.target.matches("[data-engineer]")) {
+        state.engineer = e.target.checked; store.set(CONFIG.keys.engineer, state.engineer);
+        const y = window.scrollY; render(); window.scrollTo(0, y); return;
+      }
+      const box = e.target.closest(".item input[type=checkbox]");
+      if (!box) return;
+      const li = box.closest(".item");
+      if (box.checked) state.checked.add(li.dataset.key); else state.checked.delete(li.dataset.key);
+      saveChecked();
+      for (const other of $$(`.item[data-key="${CSS.escape(li.dataset.key)}"]`)) {
+        other.classList.toggle("checked", box.checked); $("input", other).checked = box.checked;
+      }
+      updateCounts();
+    });
+
+    document.addEventListener("click", (e) => {
+      const li = e.target.closest(".item");
+      if (li && !e.target.closest("a, input, button")) { $("input", li).click(); return; }
+
+      const tw = e.target.closest("[data-twisty]");
+      if (tw) {
+        const g = tw.closest(".group"); const open = !g.classList.contains("open");
+        g.classList.toggle("open", open); tw.setAttribute("aria-expanded", open);
+        open ? state.open.add(tw.dataset.twisty) : state.open.delete(tw.dataset.twisty);
+        return;
+      }
+      const sc = e.target.closest("[data-scroll]");
+      if (sc) {
+        e.preventDefault();
+        const target = document.getElementById(sc.dataset.scroll);
+        if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash"); }
+        return;
+      }
+      if (e.target.closest("[data-reset]")) { resetAll(); return; }
+      if (e.target.closest(".nav-toggle")) {
+        const open = document.body.classList.toggle("nav-open");
+        $(".nav-toggle").setAttribute("aria-expanded", String(open));
+        return;
+      }
+      if (e.target.closest("[data-scrim]")) document.body.classList.remove("nav-open");
+    });
+
+    $("[data-filter]").addEventListener("input", () => renderSidebar(route()));
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === CONFIG.keys.checked) { state.checked = new Set(store.get(CONFIG.keys.checked, [])); applyChecks(); }
+    });
+  }
+
+  // ------------------------------------------------------------------ start
+  async function start() {
+    $("[data-guild]").textContent = CONFIG.guild;
+    bindEvents();
+    try {
+      const data = await loadData();
+      state.model = buildModel(data.list, data.items);
+      state.source = data.source; state.generated = data.generated || "";
+    } catch (err) {
+      console.error(err);
+      $("[data-content]").innerHTML = '<p class="error">The list could not be loaded. Try reloading the page.</p>';
+      return;
+    }
+    renderFooter();
+    render();
+    const ids = [...new Set([...state.model.items.values()].map((i) => i.id).filter(Boolean))];
+    loadPrices(ids).then(paintPrices);
+  }
+
+  start();
+})();

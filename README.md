@@ -1,6 +1,8 @@
-# Raid Consumables (WoW Forever)
+# Monkey Madness guild site (WoW Forever)
 
-A static GitHub Pages site that lists what to bring to raid, one page per role, with a section per class or spec.
+Static GitHub Pages site. `index.html` is the front page; `consumables/` is the raid consumables list.
+Each consumables page is built for one spec (role essentials + that spec + raid-wide items), with a spec switcher,
+Alliance AH prices shown with WoW coin icons, and a cost estimate for Minimum and Recommended.
 
 - **Tiers:** Minimum (flask, two elixirs, food, weapon oil or stone), Recommended, Extra.
 - **Checkboxes** are saved in each visitor's browser. *Reset checkboxes* in the top bar clears them all (with Undo).
@@ -12,20 +14,21 @@ A static GitHub Pages site that lists what to bring to raid, one page per role, 
 
 Officers edit the Google Sheet, tabs **Guild List** and **Guild Items**. The site reads them every time it loads,
 as long as the sheet is shared as *Anyone with the link: Viewer*. If the sheet can't be reached, the site shows the
-saved copy in `data/snapshot.json`.
+saved copy in `consumables/snapshot.json`.
 
 ## Settings
 
-Everything adjustable is at the top of `assets/app.js` in `CONFIG`: guild name, sheet ID, tab names, and the
+Everything adjustable is at the top of `consumables/app.js` in `CONFIG`: guild name, sheet ID, tab names, and the
 auction house (`prices.region`, `prices.set` for realm type, `prices.faction`).
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Page shell |
-| `assets/app.js` | Loads the sheet, renders pages, checkboxes, prices |
-| `assets/style.css` | Docs-style layout, light and dark |
-| `data/snapshot.json` | Saved copy of the two sheet tabs |
+| `index.html` | Front page |
+| `consumables/index.html` | Consumables page shell |
+| `consumables/app.js` | Loads the sheet, renders spec pages, checkboxes, prices, cost estimate |
+| `consumables/snapshot.json` | Saved copy of the two sheet tabs |
+| `assets/style.css` | Shared styles, light and dark |
 
 Picks and notes adapted from Joardee and Hands' Raid Consumable Prep Sheet.

@@ -3,55 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raid Consumables · WoW Forever</title>
-  <meta name="description" content="What to bring to raid: consumables per role and spec for WoW Forever.">
+  <title>Monkey Madness · WoW Forever guild</title>
+  <meta name="description" content="Monkey Madness, a WoW Forever guild: raid consumables and guild pages.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 3h8v2h-1v6.5l7.6 12.2A3 3 0 0 1 24 28H8a3 3 0 0 1-2.6-4.3L13 11.5V5h-1z' fill='%235b8def'/%3E%3C/svg%3E">
+  <script>
+    // Old links to the consumables list (…/#/tanks) now live under consumables/
+    if (/^#\//.test(location.hash)) location.replace("consumables/" + location.hash);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
-  <!-- Wowhead tooltips: hover an item for the in-game tooltip -->
-  <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
-  <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
-  <script src="assets/app.js" defer></script>
 </head>
-<body>
+<body class="home">
   <header class="topbar">
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <a class="brand" href="#/">
+    <a class="brand" href="./">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3h8v2h-1v6.5l7.6 12.2A3 3 0 0 1 24 28H8a3 3 0 0 1-2.6-4.3L13 11.5V5h-1z" fill="currentColor"/><path d="M9.2 20h13.6l2 3.3A1.6 1.6 0 0 1 23.4 26H8.6a1.6 1.6 0 0 1-1.4-2.4z" fill="#0b0d10" opacity=".35"/></svg>
-      <span class="brand-text"><span class="brand-guild" data-guild></span><span class="brand-title">Raid Consumables</span></span>
+      <span class="brand-text"><span class="brand-guild">WoW Forever guild</span><span class="brand-title">Monkey Madness</span></span>
     </a>
-    <span class="topbar-tag">WoW Forever</span>
-    <div class="topbar-spacer"></div>
-    <button class="btn-reset" type="button" data-reset title="Untick every checkbox on every page">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Reset checkboxes</span>
-    </button>
+    <nav class="topnav" aria-label="Site"><a href="./" class="current">Home</a><a href="consumables/">Raid Consumables</a></nav>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-filter">
-        <input type="search" placeholder="Filter" aria-label="Filter the menu" data-filter>
+  <main class="front">
+    <section class="hero">
+      <p class="hero-kicker">WoW Forever · Guild pages</p>
+      <h1>Monkey Madness</h1>
+      <p class="lede">Everything the raid team needs in one place. Start with the consumables list before raid night.</p>
+    </section>
+
+    <h2 class="front-h2">Pages</h2>
+    <div class="page-grid">
+      <a class="page-card live" href="consumables/">
+        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_potion_62.jpg" alt="">
+        <div>
+          <h3>Raid Consumables</h3>
+          <p>What to bring for your spec: Minimum, Recommended and Extra, with live Alliance AH prices and a cost estimate.</p>
+          <span class="go">Open →</span>
+        </div>
+      </a>
+    </div>
+
+    <h2 class="front-h2">Ideas for more pages</h2>
+    <p class="front-note">Not built yet. Tell an officer which ones you'd use.</p>
+    <div class="page-grid">
+      <div class="page-card planned">
+        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_pocketwatch_01.jpg" alt="">
+        <div><h3>Raid schedule</h3><p>Raid nights, invite times and which raid we're running this week.</p><span class="soon">Planned</span></div>
       </div>
-      <nav class="tree" data-tree aria-label="Roles and specs"></nav>
-    </aside>
-    <div class="scrim" data-scrim></div>
-
-    <main class="main" id="main" tabindex="-1">
-      <div class="content" data-content>
-        <div class="loading">Loading the list…</div>
+      <div class="page-card planned">
+        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_coin_02.jpg" alt="">
+        <div><h3>Loot rules</h3><p>How loot is handed out, priorities and reserves.</p><span class="soon">Planned</span></div>
       </div>
-      <footer class="footer" data-footer></footer>
-    </main>
-
-    <aside class="toc" data-toc aria-label="On this page"></aside>
-  </div>
-
-  <div class="toast" data-toast role="status" aria-live="polite"></div>
-  <noscript><p style="padding:2rem">This page needs JavaScript to show the list.</p></noscript>
+      <div class="page-card planned">
+        <img src="https://wow.zamimg.com/images/wow/icons/large/trade_blacksmithing.jpg" alt="">
+        <div><h3>Guild crafters</h3><p>Who can craft flasks, enchants and gear, and what to bring them.</p><span class="soon">Planned</span></div>
+      </div>
+      <div class="page-card planned">
+        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_key_10.jpg" alt="">
+        <div><h3>Attunements</h3><p>Which raids need an attunement and who still needs one.</p><span class="soon">Planned</span></div>
+      </div>
+      <div class="page-card planned">
+        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_09.jpg" alt="">
+        <div><h3>Boss notes</h3><p>Short tactics for each boss: positions, resistances and what to use.</p><span class="soon">Planned</span></div>
+      </div>
+      <div class="page-card planned">
+        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_scroll_03.jpg" alt="">
+        <div><h3>New member guide</h3><p>Addons we use, Discord channels, and how raid signups work.</p><span class="soon">Planned</span></div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer front-footer">
+    <p>Item icons from <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>. Prices: <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>.</p>
+  </footer>
 </body>
 </html>
