@@ -334,7 +334,7 @@
     return `<li class="item${checked ? " checked" : ""}" data-key="${esc(it.key)}">
       <input type="checkbox"${checked ? " checked" : ""} aria-label="Packed: ${esc(label)}">
       ${icon}
-      <div class="body"><div class="names">${names}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
+      <div class="body"><div class="names">${names}${it.from ? `<span class="src" title="Specific to ${esc(it.from)}">${esc(it.from)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
       <div class="price" data-price-key="${esc(it.key)}"></div>
       ${qty}
     </li>`;
@@ -453,7 +453,15 @@
     const title = s ? s.name : r.name;
     const raidSecs = (raid ? raid.sections : []).filter((x) => state.engineer || !CONFIG.engineeringSection.test(x.name));
     const hasEngSection = raid && raid.sections.some((x) => CONFIG.engineeringSection.test(x.name));
-    const sections = [r.essentials, s].filter(Boolean);
+    // One combined list: the role's essentials and the spec's items, tier by tier (spec items marked).
+    const parts = [r.essentials, s].filter(Boolean);
+    const merged = {
+      name: title, slug: "your-list", essentials: false, role: r,
+      desc: [s && s.desc && !/^nothing extra/i.test(s.desc) ? s.desc : ""].filter(Boolean).join(" "),
+      tiers: Object.fromEntries(CONFIG.tiers.map((t) => [t, parts.flatMap((p) =>
+        p.tiers[t].map((it) => (p.essentials || !s ? it : { ...it, from: s.name })))])),
+    };
+    const sections = [merged];
     document.title = `${title} · Raid Consumables`;
 
     const switcher = `<label class="switcher">
@@ -482,9 +490,7 @@
         <span class="bar"><span data-p-bar></span></span>
         <span class="min-state" data-p-min></span>
       </div>
-      ${sections.map((x) => sectionHtml(x, x.essentials
-        ? { id: `sec-${x.slug}`, title: CONFIG.essentials, kicker: `Everyone in ${r.name}`, icon: roleIcon(r.name) }
-        : { id: `sec-${x.slug}`, title: x.name, kicker: "Your spec adds", icon: specIcon(x) })).join("")}
+      ${sectionHtml(merged, { id: "sec-your-list", title: `${title} list`, kicker: `${r.name}${s ? " · " + s.name : ""}`, icon: s ? specIcon(s) : roleIcon(r.name) })}
       ${raidSecs.map((x) => sectionHtml(x, { id: `raid-${x.slug}`, kicker: CONFIG.raidWideRole, title: x.name, icon: roleIcon(CONFIG.raidWideRole) })).join("")}
       ${hasEngSection ? `<label class="eng-toggle"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}> I have Engineering (show sappers, dynamite and target dummies)</label>` : ""}`;
 
@@ -493,7 +499,7 @@
 
     $("[data-toc]").innerHTML = `<h4>On this page</h4>
       <a href="#" data-scroll="summary-top">Cost summary</a>
-      ${sections.map((x) => `<a href="#" data-scroll="sec-${x.slug}">${esc(x.essentials ? CONFIG.essentials : x.name)}</a>`).join("")}
+      <a href="#" data-scroll="sec-your-list">${esc(title)} list</a>
       ${raidSecs.length ? `<div class="toc-sub">${esc(CONFIG.raidWideRole)}</div>${raidSecs.map((x) => `<a href="#" data-scroll="raid-${x.slug}">${esc(x.name)}</a>`).join("")}` : ""}`;
     $("[data-summary]").id = "summary-top";
   }
