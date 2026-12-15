@@ -568,13 +568,11 @@ details.howto .legend { margin-top: 4px; }
 }
 .raid-chip.live { color: #fff; background: var(--done); }
 .raid-chip.closed { color: var(--text-3); background: var(--bg-hover); }
-.raid-links { display: grid; gap: 6px; justify-items: end; }
 .raid-cta {
   display: inline-block; white-space: nowrap; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 8px;
   color: #fff; background: #5865f2; box-shadow: 0 1px 0 rgba(0,0,0,.25);
 }
 .raid-cta:hover { text-decoration: none; background: #4752c4; }
-.raid-sr { font-size: 13px; font-weight: 600; white-space: nowrap; }
 .raids-empty { margin: 0; padding: 18px 16px; border: 1px dashed var(--line-strong); border-radius: 12px; color: var(--text-2); }
 .raids-more {
   margin-top: 10px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 7px 14px;
@@ -582,14 +580,9 @@ details.howto .legend { margin-top: 4px; }
 }
 .raids-more:hover { background: var(--bg-hover); }
 .raids-foot { margin: 10px 0 0; font-size: 12.5px; color: var(--text-3); }
-@media (max-width: 640px) {
-  .raid { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; }
-  .raid-links { grid-column: 1 / -1; justify-items: stretch; grid-template-columns: 1fr auto; align-items: center; }
-  .raid-cta { text-align: center; }
-}
 
-/* Countdown on each raid card */
-.raid-side { display: grid; gap: 10px; justify-items: end; }
+/* Countdown on each raid card, beside the sign-up button */
+.raid-side { display: flex; align-items: center; gap: 12px; }
 .raid-count {
   display: grid; justify-items: center; gap: 1px; padding: 6px 12px 5px; border-radius: 10px;
   background: var(--bg-subtle); border: 1px solid var(--line);
@@ -603,9 +596,13 @@ details.howto .legend { margin-top: 4px; }
 .raid-count .cd-units { display: flex; justify-content: space-between; width: 100%; padding: 0 3px; font-size: 9px; font-weight: 600; letter-spacing: .05em; color: var(--text-3); }
 .raid-count.is-live { background: var(--done); border-color: var(--done); }
 .raid-count.is-live .cd-label, .raid-count.is-live .cd-val, .raid-count.is-live .cd-units { color: #fff; }
-@media (max-width: 640px) {
-  .raid-side { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; justify-items: stretch; }
-  .raid-side .raid-links { grid-column: auto; grid-template-columns: 1fr; justify-items: stretch; gap: 4px; }
-  .raid-side .raid-sr { text-align: center; }
+.raid-links { display: grid; gap: 6px; justify-items: stretch; }
+.raid-cta { text-align: center; }
+.raid-subs { display: flex; justify-content: center; gap: 4px 12px; flex-wrap: wrap; }
+.raid-sub { font-size: 13px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 760px) {
+  .raid { grid-template-columns: 54px minmax(0, 1fr); gap: 12px; }
+  .raid-side { grid-column: 1 / -1; }
+  .raid-side .raid-links { flex: 1; }
   .raid-count .cd-val { font-size: 19px; }
 }

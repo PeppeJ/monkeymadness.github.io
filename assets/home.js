@@ -87,9 +87,10 @@
     if (e.close && e.close > now && e.close < e.start) meta.push("sign-ups close " + esc(full.format(new Date(e.close * 1000))));
 
     var desc = plain(e.description);
-    var links = "";
-    if (e.url) links += '<a class="raid-cta" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + (closed ? "View in Discord" : "Sign up in Discord") + ' ↗</a>';
-    if (e.softres) links += '<a class="raid-sr" href="https://softres.it/raid/' + encodeURIComponent(e.softres) + '" target="_blank" rel="noopener">Soft reserve ↗</a>';
+    var cta = e.url ? '<a class="raid-cta" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + (closed ? "View in Discord" : "Sign up in Discord") + ' ↗</a>' : "";
+    var extras = '<a class="raid-sub" href="' + esc(consumables.href) + '">' + esc(consumables.label) + ' →</a>';
+    if (e.softres) extras += '<a class="raid-sub" href="https://softres.it/raid/' + encodeURIComponent(e.softres) + '" target="_blank" rel="noopener">Soft reserve ↗</a>';
+    var links = cta + '<span class="raid-subs">' + extras + '</span>';
 
     return '<article class="raid' + (live ? " is-live" : "") + '"' + (hidden ? " hidden" : "") +
       (e.color ? ' style="--rc:' + esc(e.color) + '"' : "") + '>' +
@@ -124,6 +125,17 @@
     var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
     return [d, h, m, s].map(function (n) { return String(n).padStart(2, "0"); }).join(":");
   }
+
+  // Link to the consumables list, straight to the spec this visitor picked last time.
+  var consumables = (function () {
+    var spec = null;
+    try { spec = JSON.parse(localStorage.getItem("raid-consumables:spec:v1")); } catch (err) { /* private mode */ }
+    if (typeof spec === "string" && /^[a-z0-9-]+\/[a-z0-9-]+$/.test(spec)) {
+      var name = spec.split("/")[1].replace(/-/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      return { href: "consumables/#/" + spec, label: name + " consumables" };
+    }
+    return { href: "consumables/", label: "Raid consumables" };
+  })();
 
   function endOf(e) { return e.end && e.end > e.start ? e.end : e.start + DEFAULT_LEN * 3600; }
 
