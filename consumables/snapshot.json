@@ -1,16 +1,20 @@
 {
-"generated": "2026-12-15",
+"generated": "2026-12-16",
 "list": [
 [
 "Role",
 "Section",
 "Tier",
 "Item",
+"Or",
+"Or 2",
 "Qty",
 "Note"
 ],
 [
 "Tanks",
+"",
+"",
 "",
 "",
 "",
@@ -23,6 +27,8 @@
 "",
 "",
 "",
+"",
+"",
 "Every tank brings these."
 ],
 [
@@ -30,6 +36,8 @@
 "Role essentials",
 "Minimum",
 "Flask of the Titans",
+"",
+"",
 "1",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
@@ -38,6 +46,8 @@
 "Role essentials",
 "Minimum",
 "Elixir of the Phalanx",
+"",
+"",
 "10",
 "+400 HP and +500 armor, 30 min."
 ],
@@ -45,7 +55,9 @@
 "Tanks",
 "Role essentials",
 "Minimum",
-"Dense Sharpening Stone OR Dense Weightstone",
+"Dense Sharpening Stone",
+"Dense Weightstone",
+"",
 "stack",
 "Sharpening stone for blades, weightstone for blunt. 30 min, one per weapon."
 ],
@@ -54,6 +66,8 @@
 "Role essentials",
 "Recommended",
 "Rumsey Rum Black Label",
+"",
+"",
 "stack",
 "+Stamina. Not Well Fed, so it stacks with food."
 ],
@@ -62,6 +76,8 @@
 "Role essentials",
 "Recommended",
 "Greater Stoneshield Potion",
+"",
+"",
 "5",
 "+2000 armor, 2 min. Shares the potion cooldown."
 ],
@@ -70,6 +86,8 @@
 "Role essentials",
 "Recommended",
 "Gift of Arthas",
+"",
+"",
 "10",
 "+10 Shadow resistance, 30 min. Attackers can catch a disease that makes them take more damage."
 ],
@@ -78,6 +96,8 @@
 "Protection Warrior",
 "Minimum",
 "Elixir of the Mongoose",
+"",
+"",
 "10",
 "+25 Agility and +2% crit, 1 hr."
 ],
@@ -86,6 +106,8 @@
 "Protection Warrior",
 "Minimum",
 "Bear Bruscitti",
+"",
+"",
 "stack",
 "+20 Strength, Well Fed."
 ],
@@ -93,7 +115,9 @@
 "Tanks",
 "Protection Warrior",
 "Recommended",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -101,7 +125,9 @@
 "Tanks",
 "Protection Warrior",
 "Recommended",
-"Juju Might OR Winterfall Firewater",
+"Juju Might",
+"Winterfall Firewater",
+"",
 "10",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
 ],
@@ -110,6 +136,8 @@
 "Protection Warrior",
 "Recommended",
 "Mighty Rage Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -118,6 +146,8 @@
 "Protection Warrior",
 "Extra",
 "Whipper Root Tuber",
+"",
+"",
 "stack",
 "Heals 700-900, separate cooldown. Soulbound: gather it in Felwood."
 ],
@@ -126,6 +156,8 @@
 "Feral Druid (Bear)",
 "Minimum",
 "Elixir of the Mongoose",
+"",
+"",
 "10",
 "+25 Agility and +2% crit, 1 hr."
 ],
@@ -134,6 +166,8 @@
 "Feral Druid (Bear)",
 "Minimum",
 "Savory Turtle Stew",
+"",
+"",
 "stack",
 "+20 Stamina, Well Fed. Plated Armorfish (+150 armor) also works."
 ],
@@ -141,7 +175,9 @@
 "Tanks",
 "Feral Druid (Bear)",
 "Recommended",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -149,7 +185,9 @@
 "Tanks",
 "Feral Druid (Bear)",
 "Recommended",
-"Juju Might OR Winterfall Firewater",
+"Juju Might",
+"Winterfall Firewater",
+"",
 "10",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
 ],
@@ -158,6 +196,8 @@
 "Feral Druid (Bear)",
 "Extra",
 "Greater Mageblood Elixir",
+"",
+"",
 "10",
 "Mana for shifting. 20 mana every 5 sec, 30 min."
 ],
@@ -166,6 +206,8 @@
 "Feral Druid (Bear)",
 "Extra",
 "Mighty Rage Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -174,6 +216,8 @@
 "Protection Paladin",
 "Minimum",
 "Elixir of Holy Power",
+"",
+"",
 "10",
 "+40 Holy spell damage, 30 min. More threat."
 ],
@@ -182,6 +226,8 @@
 "Protection Paladin",
 "Minimum",
 "Lobster Stew",
+"",
+"",
 "stack",
 "+28 spell damage, Well Fed. Baked Salmon gives the same buff."
 ],
@@ -190,6 +236,8 @@
 "Protection Paladin",
 "Recommended",
 "Major Mana Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -197,7 +245,9 @@
 "Tanks",
 "Protection Paladin",
 "Recommended",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -206,6 +256,8 @@
 "Protection Paladin",
 "Recommended",
 "Elixir of the Mongoose",
+"",
+"",
 "10",
 "+25 Agility and +2% crit, 1 hr."
 ],
@@ -213,12 +265,16 @@
 "Tanks",
 "Protection Paladin",
 "Extra",
-"Demonic Rune OR Dark Rune",
+"Demonic Rune",
+"Dark Rune",
+"",
 "20",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
 [
 "Healers",
+"",
+"",
 "",
 "",
 "",
@@ -231,6 +287,8 @@
 "",
 "",
 "",
+"",
+"",
 "Every healer brings these."
 ],
 [
@@ -238,6 +296,8 @@
 "Role essentials",
 "Minimum",
 "Flask of Distilled Wisdom",
+"",
+"",
 "1",
 "+2000 max mana. Lasts through death, only 1 flask at a time."
 ],
@@ -246,6 +306,8 @@
 "Role essentials",
 "Minimum",
 "Greater Cleric's Elixir",
+"",
+"",
 "10",
 "+40 healing, 30 min."
 ],
@@ -254,6 +316,8 @@
 "Role essentials",
 "Minimum",
 "Greater Mageblood Elixir",
+"",
+"",
 "10",
 "20 mana every 5 sec, 30 min."
 ],
@@ -262,6 +326,8 @@
 "Role essentials",
 "Minimum",
 "Sage's Tea",
+"",
+"",
 "stack",
 "+44 healing, Well Fed. Wicked Smoothie (+20 Spirit) is an option."
 ],
@@ -269,7 +335,9 @@
 "Healers",
 "Role essentials",
 "Minimum",
-"Lesser Mana Oil OR Wizard Oil",
+"Lesser Mana Oil",
+"Wizard Oil",
+"",
 "2",
 "One imbue only. Mana Oil: 10 mana every 5 sec and +20 healing. Wizard Oil: +24 healing. 5 charges each."
 ],
@@ -278,6 +346,8 @@
 "Role essentials",
 "Recommended",
 "Major Mana Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -285,7 +355,9 @@
 "Healers",
 "Role essentials",
 "Recommended",
-"Demonic Rune OR Dark Rune",
+"Demonic Rune",
+"Dark Rune",
+"",
 "20",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
@@ -294,6 +366,8 @@
 "Role essentials",
 "Recommended",
 "Kreeg's Stout Beatdown",
+"",
+"",
 "stack",
 "+25 Spirit, -5 Intellect, 15 min. Not Well Fed, so it stacks with food."
 ],
@@ -302,6 +376,8 @@
 "Role essentials",
 "Recommended",
 "Cerebral Cortex Compound",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Intellect, 1 hr. Only one Blasted Lands buff is active at a time."
 ],
@@ -309,7 +385,9 @@
 "Healers",
 "Role essentials",
 "Extra",
-"Elixir of the Mongoose OR Elixir of Sages OR Elixir of the Owl",
+"Elixir of the Mongoose",
+"Elixir of Sages",
+"Elixir of the Owl",
 "10",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
@@ -318,6 +396,8 @@
 "Role essentials",
 "Extra",
 "Gizzard Gum",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Spirit, 1 hr. Backup if you prefer Spirit."
 ],
@@ -325,7 +405,9 @@
 "Healers",
 "Role essentials",
 "Extra",
-"Elixir of the Phalanx OR Elixir of Greater Fortitude",
+"Elixir of the Phalanx",
+"Elixir of Greater Fortitude",
+"",
 "10",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
@@ -334,12 +416,16 @@
 "Role essentials",
 "Extra",
 "Rumsey Rum Black Label",
+"",
+"",
 "stack",
 "+Stamina. Not Well Fed, so it stacks with food."
 ],
 [
 "Healers",
 "Holy & Discipline Priest",
+"",
+"",
 "",
 "",
 "",
@@ -351,11 +437,15 @@
 "",
 "",
 "",
+"",
+"",
 "Nothing extra yet: the role essentials cover you."
 ],
 [
 "Healers",
 "Restoration Druid",
+"",
+"",
 "",
 "",
 "",
@@ -367,10 +457,14 @@
 "",
 "",
 "",
+"",
+"",
 "Nothing extra yet: the role essentials cover you."
 ],
 [
 "Melee DPS",
+"",
+"",
 "",
 "",
 "",
@@ -380,6 +474,8 @@
 [
 "Melee DPS",
 "Role essentials",
+"",
+"",
 "",
 "",
 "",
@@ -390,6 +486,8 @@
 "Role essentials",
 "Minimum",
 "Elixir of the Mongoose",
+"",
+"",
 "10",
 "+25 Agility and +2% crit, 1 hr."
 ],
@@ -398,6 +496,8 @@
 "Role essentials",
 "Recommended",
 "Rumsey Rum Black Label",
+"",
+"",
 "stack",
 "+Stamina. Not Well Fed, so it stacks with food."
 ],
@@ -406,6 +506,8 @@
 "Role essentials",
 "Recommended",
 "R.O.I.D.S.",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Strength, 1 hr. Only one Blasted Lands buff is active at a time."
 ],
@@ -414,6 +516,8 @@
 "Role essentials",
 "Recommended",
 "Ground Scorpok Assay",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Agility, 1 hr. Use whichever stat is worth more for you."
 ],
@@ -422,6 +526,8 @@
 "Role essentials",
 "Extra",
 "Dragonbreath Chili",
+"",
+"",
 "stack",
 "Belches fire at melee targets, 10 min. Not Well Fed, so it stacks with food."
 ],
@@ -430,6 +536,8 @@
 "Role essentials",
 "Extra",
 "Potion of Demon Slaying",
+"",
+"",
 "5",
 "+180 attack power against Demons, 5 min. Shares the potion cooldown."
 ],
@@ -438,6 +546,8 @@
 "Role essentials",
 "Extra",
 "Potion of Beast Slaying",
+"",
+"",
 "5",
 "+180 attack power against Beasts, 5 min. Shares the potion cooldown."
 ],
@@ -445,7 +555,9 @@
 "Melee DPS",
 "Role essentials",
 "Extra",
-"Elixir of the Phalanx OR Elixir of Greater Fortitude",
+"Elixir of the Phalanx",
+"Elixir of Greater Fortitude",
+"",
 "10",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
@@ -454,6 +566,8 @@
 "Arms & Fury Warrior",
 "Minimum",
 "Flask of the Titans",
+"",
+"",
 "1",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
@@ -461,7 +575,9 @@
 "Melee DPS",
 "Arms & Fury Warrior",
 "Minimum",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -470,6 +586,8 @@
 "Arms & Fury Warrior",
 "Minimum",
 "Bear Bruscitti",
+"",
+"",
 "stack",
 "+20 Strength, Well Fed."
 ],
@@ -477,7 +595,9 @@
 "Melee DPS",
 "Arms & Fury Warrior",
 "Minimum",
-"Dense Sharpening Stone OR Dense Weightstone",
+"Dense Sharpening Stone",
+"Dense Weightstone",
+"",
 "stack",
 "Sharpening stone for blades, weightstone for blunt. 30 min, one per weapon."
 ],
@@ -485,7 +605,9 @@
 "Melee DPS",
 "Arms & Fury Warrior",
 "Recommended",
-"Juju Might OR Winterfall Firewater",
+"Juju Might",
+"Winterfall Firewater",
+"",
 "10",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
 ],
@@ -494,6 +616,8 @@
 "Arms & Fury Warrior",
 "Recommended",
 "Mighty Rage Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -502,6 +626,8 @@
 "Arms & Fury Warrior",
 "Extra",
 "Whipper Root Tuber",
+"",
+"",
 "stack",
 "Heals 700-900, separate cooldown. Soulbound: gather it in Felwood."
 ],
@@ -510,6 +636,8 @@
 "Rogue",
 "Minimum",
 "Flask of the Titans",
+"",
+"",
 "1",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
@@ -517,7 +645,9 @@
 "Melee DPS",
 "Rogue",
 "Minimum",
-"Juju Might OR Winterfall Firewater",
+"Juju Might",
+"Winterfall Firewater",
+"",
 "10",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
 ],
@@ -526,6 +656,8 @@
 "Rogue",
 "Minimum",
 "Swiftstrike Steak",
+"",
+"",
 "stack",
 "+20 Agility, Well Fed."
 ],
@@ -533,7 +665,9 @@
 "Melee DPS",
 "Rogue",
 "Minimum",
-"Dense Sharpening Stone OR Dense Weightstone",
+"Dense Sharpening Stone",
+"Dense Weightstone",
+"",
 "stack",
 "Sharpening stone for blades, weightstone for blunt. 30 min, one per weapon."
 ],
@@ -541,7 +675,9 @@
 "Melee DPS",
 "Rogue",
 "Recommended",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -550,6 +686,8 @@
 "Rogue",
 "Recommended",
 "Thistle Tea",
+"",
+"",
 "stack",
 "Instant 100 energy. Separate cooldown from potions."
 ],
@@ -558,6 +696,8 @@
 "Rogue",
 "Recommended",
 "Major Frenzy Potion",
+"",
+"",
 "20",
 "+80 attack power for 30 sec. Shares the potion cooldown."
 ],
@@ -566,6 +706,8 @@
 "Rogue",
 "Extra",
 "Whipper Root Tuber",
+"",
+"",
 "stack",
 "Heals 700-900, separate cooldown. Soulbound: gather it in Felwood."
 ],
@@ -574,6 +716,8 @@
 "Feral Druid (Cat)",
 "Minimum",
 "Flask of the Titans",
+"",
+"",
 "1",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
@@ -581,7 +725,9 @@
 "Melee DPS",
 "Feral Druid (Cat)",
 "Minimum",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -590,6 +736,8 @@
 "Feral Druid (Cat)",
 "Minimum",
 "Bear Bruscitti",
+"",
+"",
 "stack",
 "+20 Strength, Well Fed."
 ],
@@ -597,7 +745,9 @@
 "Melee DPS",
 "Feral Druid (Cat)",
 "Minimum",
-"Dense Sharpening Stone OR Dense Weightstone",
+"Dense Sharpening Stone",
+"Dense Weightstone",
+"",
 "stack",
 "Sharpening stone for blades, weightstone for blunt. 30 min, one per weapon."
 ],
@@ -605,7 +755,9 @@
 "Melee DPS",
 "Feral Druid (Cat)",
 "Recommended",
-"Juju Might OR Winterfall Firewater",
+"Juju Might",
+"Winterfall Firewater",
+"",
 "10",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
 ],
@@ -614,6 +766,8 @@
 "Feral Druid (Cat)",
 "Recommended",
 "Thistle Tea",
+"",
+"",
 "stack",
 "Instant 100 energy. Separate cooldown from potions."
 ],
@@ -622,6 +776,8 @@
 "Feral Druid (Cat)",
 "Recommended",
 "Greater Mageblood Elixir",
+"",
+"",
 "10",
 "Mana for powershifting. 20 mana every 5 sec, 30 min."
 ],
@@ -630,6 +786,8 @@
 "Feral Druid (Cat)",
 "Extra",
 "Mighty Rage Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -638,6 +796,8 @@
 "Retribution Paladin",
 "Minimum",
 "Flask of Supreme Power",
+"",
+"",
 "1",
 "+150 spell damage. Lasts through death, only 1 flask at a time."
 ],
@@ -645,7 +805,9 @@
 "Melee DPS",
 "Retribution Paladin",
 "Minimum",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -654,6 +816,8 @@
 "Retribution Paladin",
 "Minimum",
 "Lobster Stew",
+"",
+"",
 "stack",
 "+28 spell damage, Well Fed. Baked Salmon gives the same buff."
 ],
@@ -661,7 +825,9 @@
 "Melee DPS",
 "Retribution Paladin",
 "Minimum",
-"Shadow Oil OR Frost Oil",
+"Shadow Oil",
+"Frost Oil",
+"",
 "2",
 "Weapon imbue. Shadow Oil (Shadow Bolt on hit) is better than Frost Oil."
 ],
@@ -670,6 +836,8 @@
 "Retribution Paladin",
 "Recommended",
 "Greater Arcane Elixir",
+"",
+"",
 "10",
 "+35 spell damage, 1 hr."
 ],
@@ -678,6 +846,8 @@
 "Retribution Paladin",
 "Recommended",
 "Elixir of Holy Power",
+"",
+"",
 "10",
 "+40 Holy spell damage, 30 min."
 ],
@@ -686,6 +856,8 @@
 "Retribution Paladin",
 "Recommended",
 "Greater Mageblood Elixir",
+"",
+"",
 "10",
 "20 mana every 5 sec, 30 min."
 ],
@@ -694,6 +866,8 @@
 "Retribution Paladin",
 "Recommended",
 "Major Mana Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -701,7 +875,9 @@
 "Melee DPS",
 "Retribution Paladin",
 "Extra",
-"Juju Might OR Winterfall Firewater",
+"Juju Might",
+"Winterfall Firewater",
+"",
 "10",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
 ],
@@ -710,6 +886,8 @@
 "Retribution Paladin",
 "Extra",
 "Major Spellblasting Potion",
+"",
+"",
 "20",
 "+47 spell damage for 30 sec. Shares the potion cooldown."
 ],
@@ -718,6 +896,8 @@
 "Retribution Paladin",
 "Extra",
 "Potion of Elemental Purging",
+"",
+"",
 "5",
 "+105 spell damage against Elementals, 5 min. Shares the potion cooldown."
 ],
@@ -726,6 +906,8 @@
 "Enhancement Shaman",
 "Minimum",
 "Flask of Supreme Power",
+"",
+"",
 "1",
 "+150 spell damage. Lasts through death, only 1 flask at a time."
 ],
@@ -733,7 +915,9 @@
 "Melee DPS",
 "Enhancement Shaman",
 "Minimum",
-"Juju Power OR Elixir of Greater Strength",
+"Juju Power",
+"Elixir of Greater Strength",
+"",
 "10",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
@@ -741,7 +925,9 @@
 "Melee DPS",
 "Enhancement Shaman",
 "Minimum",
-"Bat Hachee OR Soaring Pamplona",
+"Bat Hachee",
+"Soaring Pamplona",
+"",
 "stack",
 "+20 Intellect, Well Fed. Same buff, buy the cheaper one."
 ],
@@ -749,7 +935,9 @@
 "Melee DPS",
 "Enhancement Shaman",
 "Minimum",
-"Shadow Oil OR Frost Oil",
+"Shadow Oil",
+"Frost Oil",
+"",
 "2",
 "Weapon imbue. Shadow Oil (Shadow Bolt on hit) is better than Frost Oil."
 ],
@@ -758,6 +946,8 @@
 "Enhancement Shaman",
 "Recommended",
 "Elixir of Nature Power",
+"",
+"",
 "10",
 "+40 Nature spell damage, 30 min."
 ],
@@ -766,6 +956,8 @@
 "Enhancement Shaman",
 "Recommended",
 "Greater Arcane Elixir",
+"",
+"",
 "10",
 "+35 spell damage, 1 hr."
 ],
@@ -774,6 +966,8 @@
 "Enhancement Shaman",
 "Recommended",
 "Greater Mageblood Elixir",
+"",
+"",
 "10",
 "20 mana every 5 sec, 30 min."
 ],
@@ -782,6 +976,8 @@
 "Enhancement Shaman",
 "Recommended",
 "Major Mana Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -789,7 +985,9 @@
 "Melee DPS",
 "Enhancement Shaman",
 "Extra",
-"Juju Might OR Winterfall Firewater",
+"Juju Might",
+"Winterfall Firewater",
+"",
 "10",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
 ],
@@ -798,6 +996,8 @@
 "Enhancement Shaman",
 "Extra",
 "Major Spellblasting Potion",
+"",
+"",
 "20",
 "+47 spell damage for 30 sec. Shares the potion cooldown."
 ],
@@ -806,11 +1006,15 @@
 "Enhancement Shaman",
 "Extra",
 "Cerebral Cortex Compound",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Intellect, 1 hr. Use it instead of R.O.I.D.S. if you prefer Intellect."
 ],
 [
 "Caster DPS",
+"",
+"",
 "",
 "",
 "",
@@ -823,6 +1027,8 @@
 "",
 "",
 "",
+"",
+"",
 "Every caster brings these."
 ],
 [
@@ -830,6 +1036,8 @@
 "Role essentials",
 "Minimum",
 "Flask of Supreme Power",
+"",
+"",
 "1",
 "+150 spell damage. Lasts through death, only 1 flask at a time."
 ],
@@ -838,6 +1046,8 @@
 "Role essentials",
 "Minimum",
 "Greater Arcane Elixir",
+"",
+"",
 "10",
 "+35 spell damage, 1 hr."
 ],
@@ -846,6 +1056,8 @@
 "Role essentials",
 "Minimum",
 "Lobster Stew",
+"",
+"",
 "stack",
 "+28 spell damage, Well Fed. Baked Salmon gives the same buff."
 ],
@@ -854,6 +1066,8 @@
 "Role essentials",
 "Minimum",
 "Wizard Oil",
+"",
+"",
 "2",
 "+24 spell damage, 30 min. 5 charges each."
 ],
@@ -862,6 +1076,8 @@
 "Role essentials",
 "Recommended",
 "Greater Mageblood Elixir",
+"",
+"",
 "10",
 "20 mana every 5 sec, 30 min."
 ],
@@ -870,6 +1086,8 @@
 "Role essentials",
 "Recommended",
 "Major Mana Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -878,6 +1096,8 @@
 "Role essentials",
 "Recommended",
 "Major Spellblasting Potion",
+"",
+"",
 "20",
 "+47 spell damage for 30 sec. Shares the potion cooldown."
 ],
@@ -886,6 +1106,8 @@
 "Role essentials",
 "Recommended",
 "Rumsey Rum Black Label",
+"",
+"",
 "stack",
 "+Stamina. Not Well Fed, so it stacks with food."
 ],
@@ -894,6 +1116,8 @@
 "Role essentials",
 "Recommended",
 "Cerebral Cortex Compound",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Intellect, 1 hr. Only one Blasted Lands buff is active at a time."
 ],
@@ -901,7 +1125,9 @@
 "Caster DPS",
 "Role essentials",
 "Extra",
-"Demonic Rune OR Dark Rune",
+"Demonic Rune",
+"Dark Rune",
+"",
 "20",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
@@ -910,6 +1136,8 @@
 "Role essentials",
 "Extra",
 "Potion of Elemental Purging",
+"",
+"",
 "5",
 "+105 spell damage against Elementals, 5 min. Shares the potion cooldown."
 ],
@@ -918,6 +1146,8 @@
 "Role essentials",
 "Extra",
 "Kreeg's Stout Beatdown",
+"",
+"",
 "stack",
 "+25 Spirit, -5 Intellect, 15 min. Not Well Fed, so it stacks with food."
 ],
@@ -926,6 +1156,8 @@
 "Role essentials",
 "Extra",
 "Gizzard Gum",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Spirit, 1 hr. Backup if you prefer Spirit."
 ],
@@ -933,7 +1165,9 @@
 "Caster DPS",
 "Role essentials",
 "Extra",
-"Elixir of the Phalanx OR Elixir of Greater Fortitude",
+"Elixir of the Phalanx",
+"Elixir of Greater Fortitude",
+"",
 "10",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
@@ -941,7 +1175,9 @@
 "Caster DPS",
 "Mage",
 "Minimum",
-"Elixir of the Mongoose OR Elixir of Sages OR Elixir of the Owl",
+"Elixir of the Mongoose",
+"Elixir of Sages",
+"Elixir of the Owl",
 "10",
 "Your second elixir. Only here for the 2% crit, so buy the cheapest (usually Mongoose)."
 ],
@@ -950,6 +1186,8 @@
 "Mage",
 "Extra",
 "Scroll of Imbue Greater Flame",
+"",
+"",
 "10",
 "Weapon imbue, up to +20 Fire damage, 1 hr. Replaces Wizard Oil."
 ],
@@ -958,6 +1196,8 @@
 "Mage",
 "Extra",
 "Scroll of Cat Familiar",
+"",
+"",
 "10",
 "+12 Intellect while the cat is out, 1 hr."
 ],
@@ -966,6 +1206,8 @@
 "Warlock",
 "Minimum",
 "Elixir of Shadow Power",
+"",
+"",
 "10",
 "+40 Shadow spell damage, 30 min."
 ],
@@ -973,7 +1215,9 @@
 "Caster DPS",
 "Warlock",
 "Recommended",
-"Elixir of the Mongoose OR Elixir of Sages OR Elixir of the Owl",
+"Elixir of the Mongoose",
+"Elixir of Sages",
+"Elixir of the Owl",
 "10",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
@@ -982,6 +1226,8 @@
 "Shadow Priest",
 "Minimum",
 "Elixir of Shadow Power",
+"",
+"",
 "10",
 "+40 Shadow spell damage, 30 min."
 ],
@@ -989,7 +1235,9 @@
 "Caster DPS",
 "Shadow Priest",
 "Recommended",
-"Elixir of the Mongoose OR Elixir of Sages OR Elixir of the Owl",
+"Elixir of the Mongoose",
+"Elixir of Sages",
+"Elixir of the Owl",
 "10",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
@@ -998,6 +1246,8 @@
 "Balance Druid",
 "Minimum",
 "Elixir of Nature Power",
+"",
+"",
 "10",
 "+40 Nature spell damage, 30 min."
 ],
@@ -1005,7 +1255,9 @@
 "Caster DPS",
 "Balance Druid",
 "Recommended",
-"Elixir of the Mongoose OR Elixir of Sages OR Elixir of the Owl",
+"Elixir of the Mongoose",
+"Elixir of Sages",
+"Elixir of the Owl",
 "10",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
@@ -1014,6 +1266,8 @@
 "Elemental Shaman",
 "Minimum",
 "Elixir of Nature Power",
+"",
+"",
 "10",
 "+40 Nature spell damage, 30 min."
 ],
@@ -1021,12 +1275,16 @@
 "Caster DPS",
 "Elemental Shaman",
 "Recommended",
-"Elixir of the Mongoose OR Elixir of Sages OR Elixir of the Owl",
+"Elixir of the Mongoose",
+"Elixir of Sages",
+"Elixir of the Owl",
 "10",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
 [
 "Ranged DPS",
+"",
+"",
 "",
 "",
 "",
@@ -1039,6 +1297,8 @@
 "",
 "",
 "",
+"",
+"",
 "Every hunter brings these."
 ],
 [
@@ -1046,6 +1306,8 @@
 "Role essentials",
 "Minimum",
 "Flask of Distilled Wisdom",
+"",
+"",
 "1",
 "+2000 max mana. Lasts through death, only 1 flask at a time."
 ],
@@ -1054,6 +1316,8 @@
 "Role essentials",
 "Minimum",
 "Elixir of the Mongoose",
+"",
+"",
 "10",
 "+25 Agility and +2% crit, 1 hr."
 ],
@@ -1062,6 +1326,8 @@
 "Role essentials",
 "Minimum",
 "Juju Might",
+"",
+"",
 "10",
 "+40 attack power, 10 min. Winterfall Firewater only buffs melee, so it does nothing for you."
 ],
@@ -1070,6 +1336,8 @@
 "Role essentials",
 "Minimum",
 "Swiftstrike Steak",
+"",
+"",
 "stack",
 "+20 Agility, Well Fed."
 ],
@@ -1078,6 +1346,8 @@
 "Role essentials",
 "Recommended",
 "Greater Mageblood Elixir",
+"",
+"",
 "10",
 "20 mana every 5 sec, 30 min."
 ],
@@ -1086,6 +1356,8 @@
 "Role essentials",
 "Recommended",
 "Major Frenzy Potion",
+"",
+"",
 "20",
 "+80 attack power for 30 sec. Shares the potion cooldown."
 ],
@@ -1094,6 +1366,8 @@
 "Role essentials",
 "Recommended",
 "Major Mana Potion",
+"",
+"",
 "20",
 "Shares the potion cooldown."
 ],
@@ -1102,6 +1376,8 @@
 "Role essentials",
 "Recommended",
 "Ground Scorpok Assay",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Agility, 1 hr. Only one Blasted Lands buff is active at a time."
 ],
@@ -1110,6 +1386,8 @@
 "Role essentials",
 "Recommended",
 "Rumsey Rum Black Label",
+"",
+"",
 "stack",
 "+Stamina. Not Well Fed, so it stacks with food."
 ],
@@ -1117,7 +1395,9 @@
 "Ranged DPS",
 "Role essentials",
 "Extra",
-"Demonic Rune OR Dark Rune",
+"Demonic Rune",
+"Dark Rune",
+"",
 "20",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
@@ -1126,6 +1406,8 @@
 "Role essentials",
 "Extra",
 "Potion of Demon Slaying",
+"",
+"",
 "5",
 "+180 attack power against Demons, 5 min. Shares the potion cooldown."
 ],
@@ -1134,6 +1416,8 @@
 "Role essentials",
 "Extra",
 "Potion of Beast Slaying",
+"",
+"",
 "5",
 "+180 attack power against Beasts, 5 min. Shares the potion cooldown."
 ],
@@ -1141,7 +1425,9 @@
 "Ranged DPS",
 "Role essentials",
 "Extra",
-"Elixir of the Phalanx OR Elixir of Greater Fortitude",
+"Elixir of the Phalanx",
+"Elixir of Greater Fortitude",
+"",
 "10",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
@@ -1150,6 +1436,8 @@
 "Beast Mastery & Marksmanship Hunter",
 "Minimum",
 "Lesser Mana Oil",
+"",
+"",
 "2",
 "Weapon imbue: 10 mana every 5 sec, 30 min. 5 charges each."
 ],
@@ -1157,7 +1445,9 @@
 "Ranged DPS",
 "Survival Hunter",
 "Minimum",
-"Dense Sharpening Stone OR Dense Weightstone",
+"Dense Sharpening Stone",
+"Dense Weightstone",
+"",
 "stack",
 "For your melee weapon. 30 min, one per weapon."
 ],
@@ -1166,12 +1456,16 @@
 "Survival Hunter",
 "Extra",
 "Lesser Mana Oil",
+"",
+"",
 "2",
 "If you want mana over melee damage. Only one imbue per weapon, 5 charges each."
 ],
 [
 "Raid-wide",
 "Everyone",
+"",
+"",
 "",
 "",
 "",
@@ -1182,6 +1476,8 @@
 "Everyone",
 "Recommended",
 "Lung Juice Cocktail",
+"",
+"",
 "1",
 "Blasted Lands buff: +25 Stamina, 1 hr. Use it if no other Blasted Lands buff fits better."
 ],
@@ -1190,6 +1486,8 @@
 "Everyone",
 "Recommended",
 "Free Action Potion",
+"",
+"",
 "5",
 "Immune to stuns and movement impairing effects, 30 sec."
 ],
@@ -1198,6 +1496,8 @@
 "Everyone",
 "Recommended",
 "Limited Invulnerability Potion",
+"",
+"",
 "5",
 "Immune to physical damage for 6 sec."
 ],
@@ -1206,6 +1506,8 @@
 "Everyone",
 "Recommended",
 "Greater Fire Protection Potion",
+"",
+"",
 "5",
 "Onyxia and other fire fights."
 ],
@@ -1214,6 +1516,8 @@
 "Everyone",
 "Extra",
 "Greater Shadow Protection Potion",
+"",
+"",
 "5",
 "Absorbs 1950-3250 Shadow damage, 2 min."
 ],
@@ -1222,6 +1526,8 @@
 "Everyone",
 "Extra",
 "Greater Nature Protection Potion",
+"",
+"",
 "5",
 "Absorbs 1950-3250 Nature damage, 2 min."
 ],
@@ -1230,6 +1536,8 @@
 "Everyone",
 "Extra",
 "Greater Arcane Protection Potion",
+"",
+"",
 "5",
 "Absorbs 1950-3250 Arcane damage, 2 min."
 ],
@@ -1238,6 +1546,8 @@
 "Everyone",
 "Extra",
 "Magic Resistance Potion",
+"",
+"",
 "5",
 "+50 resistance to all magic, 3 min."
 ],
@@ -1246,6 +1556,8 @@
 "Everyone",
 "Extra",
 "Stratholme Holy Water",
+"",
+"",
 "5",
 "Undead fights: 438-562 damage to Undead in 10 yd."
 ],
@@ -1253,7 +1565,9 @@
 "Raid-wide",
 "Everyone",
 "Extra",
-"EZ-Thro Thorium Grenade OR EZ-Thro Dark Bomb",
+"EZ-Thro Thorium Grenade",
+"EZ-Thro Dark Bomb",
+"",
 "20",
 "Anyone can use these. Grenade: 3 sec stun. Dark Bomb: 4 sec stun. Damage breaks the stun."
 ],
@@ -1262,12 +1576,16 @@
 "Everyone",
 "Extra",
 "SAF-T Clever Dynamite",
+"",
+"",
 "20",
 "Fire AoE that anyone can use."
 ],
 [
 "Raid-wide",
 "Engineers",
+"",
+"",
 "",
 "",
 "",
@@ -1278,6 +1596,8 @@
 "Engineers",
 "Recommended",
 "Goblin Sapper Charge",
+"",
+"",
 "20",
 "450-750 Fire AoE, also hits you for 375-625. 5 min cooldown."
 ],
@@ -1286,6 +1606,8 @@
 "Engineers",
 "Recommended",
 "Dense Dynamite",
+"",
+"",
 "20",
 "340-460 Fire AoE."
 ],
@@ -1293,7 +1615,9 @@
 "Raid-wide",
 "Engineers",
 "Extra",
-"Masterwork Target Dummy OR Advanced Target Dummy OR Target Dummy",
+"Masterwork Target Dummy",
+"Advanced Target Dummy",
+"Target Dummy",
 "10",
 "Pulls nearby mobs for 15 sec."
 ]

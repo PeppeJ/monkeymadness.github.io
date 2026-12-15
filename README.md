@@ -12,7 +12,7 @@ Alliance AH prices shown with WoW coin icons, and a cost estimate for Minimum an
 
 ## Editing the list
 
-Officers edit the Google Sheet, tabs **Guild List** and **Guild Items**. The site reads them every time it loads,
+Officers edit the Google Sheet, tabs **Guild List**, **Guild Items** and **Lists** (which feeds the dropdowns). The site reads them every time it loads,
 as long as the sheet is shared as *Anyone with the link: Viewer*. If the sheet can't be reached, the site shows the
 saved copy in `consumables/snapshot.json`.
 

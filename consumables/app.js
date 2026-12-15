@@ -80,6 +80,7 @@
       spec: "raid-consumables:spec:v1",          // last picked spec ("role/spec")
       roleSpec: "raid-consumables:role-spec:v1", // last picked spec per role
       engineer: "raid-consumables:engineer:v1",
+      howto: "raid-consumables:howto-open:v1",
     },
   };
 
@@ -143,7 +144,7 @@
 
   async function loadData() {
     try {
-      const [list, items] = await Promise.all([fetchTab(CONFIG.listTab, "A:F"), fetchTab(CONFIG.itemsTab, "A:D")]);
+      const [list, items] = await Promise.all([fetchTab(CONFIG.listTab, "A:H"), fetchTab(CONFIG.itemsTab, "A:D")]);
       const ok = (rows, col) => rows.length > 1 && rows[0].map(norm).includes(col);
       if (!ok(list, "role") || !ok(items, "item id")) throw new Error("unexpected columns");
       return { list, items, source: "live" };
@@ -198,7 +199,14 @@
       return r.bySec.get(k);
     };
 
-    for (const o of toObjects(listRows)) {
+    const listObjs = toObjects(listRows);
+    const altCols = listRows.length ? listRows[0].map(norm).filter((h) => /^(or|alternative)\b/.test(h)) : [];
+    for (const o of listObjs) {
+      const names = [o.item, ...altCols.map((c) => o[c])].filter(Boolean)
+        .flatMap((n) => n.split(/\s+or\s+/i)).map((n) => n.trim()).filter(Boolean);
+      o.item = [...new Set(names)].join(" OR ");
+    }
+    for (const o of listObjs) {
       if (!o.role) continue;
       const r = getRole(o.role);
       if (!o.item) {
@@ -416,6 +424,7 @@
         : "<span>Raid Consumables</span>"}</div>
       <h1>${onlyRole ? `<img class="role-ico" src="${esc(roleIcon(onlyRole.name))}" alt="">${esc(onlyRole.name)}: pick your spec` : "Pick your spec"}</h1>
       <p class="lede">${onlyRole ? esc(onlyRole.intro || "") : "Your list is built for one spec: what everyone in your role brings, what your spec adds, and the raid-wide items. You can switch specs at any time."}</p>
+      ${onlyRole ? "" : howToHtml()}
       ${lastLink}
       <div class="picker">${list.map((r) => `
         <div class="picker-role">
@@ -423,14 +432,15 @@
           <div class="spec-grid">${r.specs.length ? r.specs.map((s) => specButton(r, s)).join("") : specButton(r, null)}</div>
         </div>`).join("")}
       </div>
-      ${onlyRole ? "" : howToHtml()}`;
+      `;
     $("[data-toc]").innerHTML = "";
     state.page = null;
   }
 
   function howToHtml() {
-    return `<div class="howto">
-      <h2>How it works</h2>
+    const open = store.get(CONFIG.keys.howto, true) !== false;
+    return `<details class="howto" data-howto${open ? " open" : ""}>
+      <summary><h2>How it works</h2></summary>
       <div class="legend">
         ${CONFIG.tiers.map((t) => `<div><span class="tier-pill tier-${slug(t)}">${esc(t)}</span>${esc(
           t === "Minimum" ? "A flask, two elixirs, food and a weapon oil or stone. Turn up with these every raid."
@@ -443,7 +453,7 @@
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
         <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
       </ul>
-    </div>`;
+    </details>`;
   }
 
   function renderSpec(r, s) {
@@ -717,6 +727,9 @@
     });
 
     $("[data-filter]").addEventListener("input", () => renderSidebar(route()));
+    document.addEventListener("toggle", (e) => {
+      if (e.target.matches && e.target.matches("[data-howto]")) store.set(CONFIG.keys.howto, e.target.open);
+    }, true);
 
     window.addEventListener("storage", (e) => {
       if (e.key === CONFIG.keys.checked) { state.checked = new Set(store.get(CONFIG.keys.checked, [])); applyChecks(); }
@@ -728,8 +741,15 @@
     $("[data-guild]").textContent = CONFIG.guild;
     bindEvents();
     try {
-      const data = await loadData();
-      state.model = buildModel(data.list, data.items);
+      let data = await loadData();
+      let model = buildModel(data.list, data.items);
+      if (!model.roles.length && data.source === "live") {
+        console.warn("The live sheet had no usable rows; using the saved snapshot.");
+        const snap = await (await fetch(CONFIG.snapshotUrl, { cache: "no-cache" })).json();
+        data = { list: snap.list, items: snap.items, source: "snapshot", generated: snap.generated };
+        model = buildModel(data.list, data.items);
+      }
+      state.model = model;
       state.source = data.source; state.generated = data.generated || "";
     } catch (err) {
       console.error(err);
