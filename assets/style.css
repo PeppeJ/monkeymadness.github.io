@@ -583,3 +583,25 @@ details.howto .legend { margin-top: 4px; }
   .raid-links { grid-column: 1 / -1; justify-items: stretch; grid-template-columns: 1fr auto; align-items: center; }
   .raid-cta { text-align: center; }
 }
+
+/* Countdown on each raid card */
+.raid-side { display: grid; gap: 10px; justify-items: end; }
+.raid-count {
+  display: grid; justify-items: center; gap: 1px; padding: 6px 12px 5px; border-radius: 10px;
+  background: var(--bg-subtle); border: 1px solid var(--line);
+}
+.raid-count .cd-label { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.raid-count .cd-val {
+  font-size: 22px; font-weight: 700; line-height: 1.15; color: var(--text);
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  font-family: "Inter", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.raid-count .cd-units { display: flex; justify-content: space-between; width: 100%; padding: 0 3px; font-size: 9px; font-weight: 600; letter-spacing: .05em; color: var(--text-3); }
+.raid-count.is-live { background: var(--done); border-color: var(--done); }
+.raid-count.is-live .cd-label, .raid-count.is-live .cd-val, .raid-count.is-live .cd-units { color: #fff; }
+@media (max-width: 640px) {
+  .raid-side { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: center; justify-items: stretch; }
+  .raid-side .raid-links { grid-column: auto; grid-template-columns: 1fr; justify-items: stretch; gap: 4px; }
+  .raid-side .raid-sr { text-align: center; }
+  .raid-count .cd-val { font-size: 19px; }
+}

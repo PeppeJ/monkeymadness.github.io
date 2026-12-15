@@ -25,8 +25,13 @@
       list.innerHTML = '<p class="raids-empty">Couldn\'t load the raid list right now. Check the sign-up channel in Discord.</p>';
     });
 
+  var lastData = null, expanded = false, timer = null;
+
   function render(data) {
+    lastData = data;
     var now = Date.now() / 1000;
+    var oldMore = document.querySelector(".raids-more");
+    if (oldMore) oldMore.remove();
     var events = (data.events || []).filter(function (e) {
       return e.start && endOf(e) > now;
     }).sort(function (a, b) { return a.start - b.start; });
@@ -36,14 +41,19 @@
     } else if (!events.length) {
       list.innerHTML = '<p class="raids-empty">No raids posted right now. New sign-ups appear in the Discord channel first.</p>';
     } else {
-      list.innerHTML = events.map(function (e, i) { return card(e, now, i >= SHOW); }).join("");
-      if (events.length > SHOW) {
+      list.innerHTML = events.map(function (e, i) { return card(e, now, !expanded && i >= SHOW); }).join("");
+      if (!timer) {
+        timer = setInterval(tick, 1000);
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+      }
+      if (!expanded && events.length > SHOW) {
         var more = document.createElement("button");
         more.type = "button";
         more.className = "raids-more";
         more.textContent = "Show " + (events.length - SHOW) + " more";
         more.addEventListener("click", function () {
           list.querySelectorAll(".raid[hidden]").forEach(function (el) { el.hidden = false; });
+          expanded = true;
           more.remove();
         });
         list.after(more);
@@ -62,7 +72,14 @@
     var closed = e.close && e.close < now && !live;
     var status = live ? '<span class="raid-chip live">Live now</span>'
       : closed ? '<span class="raid-chip closed">Sign-ups closed</span>'
-      : '<span class="raid-chip">' + esc(cap(ago(e.start, now))) + '</span>';
+      : "";
+    var target = live ? endOf(e) : e.start;
+    var countdown = '<div class="raid-count' + (live ? " is-live" : "") + '" role="timer" data-to="' + target + '" title="' +
+      esc((live ? "Ends " : "Starts ") + full.format(new Date(target * 1000))) + '">' +
+      '<span class="cd-label">' + (live ? "Ends in" : "Starts in") + '</span>' +
+      '<span class="cd-val">' + dhms(target - now) + '</span>' +
+      '<span class="cd-units" aria-hidden="true"><span>DD</span><span>HH</span><span>MM</span><span>SS</span></span>' +
+    '</div>';
 
     var meta = [];
     if (e.leader) meta.push("Led by <strong>" + esc(e.leader) + "</strong>");
@@ -87,8 +104,25 @@
         '<p class="raid-meta">' + meta.join(" · ") + '</p>' +
         (desc ? '<p class="raid-desc">' + esc(desc) + '</p>' : "") +
       '</div>' +
-      '<div class="raid-links">' + links + '</div>' +
+      '<div class="raid-side">' + countdown + '<div class="raid-links">' + links + '</div></div>' +
     '</article>';
+  }
+
+  // Updates every countdown once a second; redraws the list when a raid starts or ends.
+  function tick() {
+    var now = Date.now() / 1000, redraw = false;
+    list.querySelectorAll("[data-to]").forEach(function (el) {
+      var left = Number(el.getAttribute("data-to")) - now;
+      if (left <= 0) { redraw = true; return; }
+      el.querySelector(".cd-val").textContent = dhms(left);
+    });
+    if (redraw && lastData) render(lastData);
+  }
+
+  function dhms(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+    return [d, h, m, s].map(function (n) { return String(n).padStart(2, "0"); }).join(":");
   }
 
   function endOf(e) { return e.end && e.end > e.start ? e.end : e.start + DEFAULT_LEN * 3600; }
@@ -116,7 +150,6 @@
       .replace(/(.{170}\S*)\s.*$/, "$1 …");
   }
 
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
