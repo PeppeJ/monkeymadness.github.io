@@ -332,7 +332,9 @@
       const name = a.id
         ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
         : `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>`;
-      return `<span class="alt">${name}</span>`;
+      // With alternatives, each name gets its own small price tag (filled in by paintPrices).
+      const tag = it.alts.length > 1 && a.id ? `<a class="alt-tag" data-alt-tag="${a.id}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener"></a>` : "";
+      return `<span class="alt">${name}${tag}</span>`;
     }).join('<span class="or">or</span>');
     const qty = it.qty
       ? `<div class="qty" title="Keep this many in your bags"><b>×${it.qty.n}</b>${it.qty.label ? `<small>${esc(it.qty.label)}</small>` : ""}</div>`
@@ -564,25 +566,31 @@
       const best = cheapest(it);
       const n = it.qty ? it.qty.n : 1;
       const listed = it.alts.filter((a) => a.id);
+      const ahStub = '<span class="pl-ah" aria-hidden="true">AH<i>↗</i></span>';
+
+      // Price tags next to each alternative's name; the cheapest is marked.
+      const row = el.closest(".item");
+      for (const tag of row ? row.querySelectorAll("[data-alt-tag]") : []) {
+        const p = prices.map.get(Number(tag.dataset.altTag));
+        const isBest = best && p && best.alt.id === Number(tag.dataset.altTag);
+        tag.className = "alt-tag" + (isBest ? " best" : "") + (p ? "" : " none");
+        tag.title = p
+          ? `${isBest ? "Cheapest option. " : ""}About ${moneyText(p.value * n)}${n > 1 ? ` for ${n}` : ""} on the ${CONFIG.prices.label}. Opens the live price page.`
+          : `No ${CONFIG.prices.label} listing right now. Opens the live price page.`;
+        tag.innerHTML = p ? moneyHtml(p.value * n, { short: true }) : "no listing";
+      }
+
       if (!best) {
         const a = listed[0];
         el.innerHTML = a
-          ? `<a class="price-link empty" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="No ${esc(CONFIG.prices.label)} listing right now. Opens the live price page.">no listing<span class="ah-cta">Auction house ↗</span></a>`
+          ? `<a class="price-link empty" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="No ${esc(CONFIG.prices.label)} listing right now. Opens the live price page."><span class="pl-amt">no listing</span>${ahStub}</a>`
           : '<span class="no-price">no price</span>';
         continue;
       }
-      const others = listed.filter((a) => a !== best.alt).map((a) => {
-        const p = prices.map.get(a.id);
-        return `<a class="alt-price" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(a.name)}${n > 1 ? ` for ${n}` : ""} on the ${esc(CONFIG.prices.label)}. Opens the live price page.">
-          <span class="alt-name">${esc(a.name)}</span>${p ? moneyHtml(p.value * n, { short: true }) : '<span class="no-price">no listing</span>'}</a>`;
-      }).join("");
       el.innerHTML = `<a class="price-link" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
           title="${esc(best.alt.name)}: about ${moneyText(best.value * n)}${n > 1 ? ` for ${n} (${moneyText(best.value)} each)` : ""} on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}. Opens the live price page.">
-          <span class="unit-line">${moneyHtml(best.value * n)}</span>
-          <small>${n > 1 ? `for ${n}` : "each"}${others ? `, ${esc(best.alt.name)}` : ""}</small>
-          ${n > 1 ? `<span class="line-total">${moneyHtml(best.value)}<small>each</small></span>` : ""}
-          <span class="ah-cta">Auction house ↗</span>
-        </a>${others ? `<div class="alt-prices">${others}</div>` : ""}`;
+          <span class="pl-amt">${moneyHtml(best.value * n)}${n > 1 ? `<span class="pl-each">${moneyHtml(best.value)} each</span>` : ""}</span>${ahStub}
+        </a>`;
     }
     paintSummary();
   }
