@@ -1,0 +1,125 @@
+// Front page: "Upcoming raids" from data/events.json (kept up to date by .github/workflows/raid-events.yml).
+(function () {
+  "use strict";
+
+  var SHOW = 6;          // cards shown before "Show more"
+  var DEFAULT_LEN = 3;   // hours, when an event has no end time
+  var list = document.querySelector("[data-raids]");
+  var foot = document.querySelector("[data-raids-foot]");
+  if (!list) return;
+
+  var LOC = "en-GB";
+  var fmt = function (opts) { return new Intl.DateTimeFormat(LOC, opts); };
+  var dow = fmt({ weekday: "short" }), day = fmt({ day: "numeric" }), mon = fmt({ month: "short" });
+  var hm = fmt({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  var hmZone = fmt({ hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short" });
+  var full = fmt({ weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  var rel = new Intl.RelativeTimeFormat(LOC, { numeric: "auto" });
+
+  // Pages caches files for up to 10 minutes; ask for a fresh copy every 5.
+  var bucket = Math.floor(Date.now() / 300000);
+  fetch("data/events.json?b=" + bucket, { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function () {
+      list.innerHTML = '<p class="raids-empty">Couldn\'t load the raid list right now. Check the sign-up channel in Discord.</p>';
+    });
+
+  function render(data) {
+    var now = Date.now() / 1000;
+    var events = (data.events || []).filter(function (e) {
+      return e.start && endOf(e) > now;
+    }).sort(function (a, b) { return a.start - b.start; });
+
+    if (!data.updated) {
+      list.innerHTML = '<p class="raids-empty">The raid list fills in after the first sync with Raid-Helper.</p>';
+    } else if (!events.length) {
+      list.innerHTML = '<p class="raids-empty">No raids posted right now. New sign-ups appear in the Discord channel first.</p>';
+    } else {
+      list.innerHTML = events.map(function (e, i) { return card(e, now, i >= SHOW); }).join("");
+      if (events.length > SHOW) {
+        var more = document.createElement("button");
+        more.type = "button";
+        more.className = "raids-more";
+        more.textContent = "Show " + (events.length - SHOW) + " more";
+        more.addEventListener("click", function () {
+          list.querySelectorAll(".raid[hidden]").forEach(function (el) { el.hidden = false; });
+          more.remove();
+        });
+        list.after(more);
+      }
+    }
+
+    if (foot && data.updated) {
+      foot.innerHTML = 'From <a href="https://raid-helper.xyz" target="_blank" rel="noopener">Raid-Helper</a>, synced every 30 minutes · last change ' +
+        esc(ago(Date.parse(data.updated) / 1000, now)) + '. Times are in your time zone.';
+    }
+  }
+
+  function card(e, now, hidden) {
+    var start = new Date(e.start * 1000), end = new Date(endOf(e) * 1000);
+    var live = e.start <= now && now < endOf(e);
+    var closed = e.close && e.close < now && !live;
+    var status = live ? '<span class="raid-chip live">Live now</span>'
+      : closed ? '<span class="raid-chip closed">Sign-ups closed</span>'
+      : '<span class="raid-chip">' + esc(cap(ago(e.start, now))) + '</span>';
+
+    var meta = [];
+    if (e.leader) meta.push("Led by <strong>" + esc(e.leader) + "</strong>");
+    meta.push("<strong>" + Number(e.signUps || 0) + "</strong> signed up");
+    if (e.close && e.close > now && e.close < e.start) meta.push("sign-ups close " + esc(full.format(new Date(e.close * 1000))));
+
+    var desc = plain(e.description);
+    var links = "";
+    if (e.url) links += '<a class="raid-cta" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + (closed ? "View in Discord" : "Sign up in Discord") + ' ↗</a>';
+    if (e.softres) links += '<a class="raid-sr" href="https://softres.it/raid/' + encodeURIComponent(e.softres) + '" target="_blank" rel="noopener">Soft reserve ↗</a>';
+
+    return '<article class="raid' + (live ? " is-live" : "") + '"' + (hidden ? " hidden" : "") +
+      (e.color ? ' style="--rc:' + esc(e.color) + '"' : "") + '>' +
+      '<time class="raid-date" datetime="' + start.toISOString() + '">' +
+        '<span class="d-dow">' + esc(dow.format(start)) + '</span>' +
+        '<span class="d-day">' + esc(day.format(start)) + '</span>' +
+        '<span class="d-mon">' + esc(mon.format(start)) + '</span>' +
+      '</time>' +
+      '<div class="raid-main">' +
+        '<h3>' + esc(e.title) + '</h3>' +
+        '<p class="raid-when">' + esc(hm.format(start)) + '–' + esc(hmZone.format(end)) + ' ' + status + '</p>' +
+        '<p class="raid-meta">' + meta.join(" · ") + '</p>' +
+        (desc ? '<p class="raid-desc">' + esc(desc) + '</p>' : "") +
+      '</div>' +
+      '<div class="raid-links">' + links + '</div>' +
+    '</article>';
+  }
+
+  function endOf(e) { return e.end && e.end > e.start ? e.end : e.start + DEFAULT_LEN * 3600; }
+
+  function ago(t, now) {
+    var d = t - now, a = Math.abs(d);
+    if (a < 3600) return rel.format(Math.round(d / 60), "minute");
+    if (a < 86400) return rel.format(Math.round(d / 3600), "hour");
+    // Count calendar days, so "tomorrow" means tomorrow.
+    var day0 = new Date(now * 1000); day0.setHours(0, 0, 0, 0);
+    var day1 = new Date(t * 1000); day1.setHours(0, 0, 0, 0);
+    return rel.format(Math.round((day1 - day0) / 86400000), "day");
+  }
+
+  // Raid-Helper descriptions use Discord markdown; show a short plain-text version.
+  function plain(s) {
+    return String(s || "")
+      .replace(/<t:(\d+)(?::\w)?>/g, function (_, t) { return full.format(new Date(t * 1000)); })
+      .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, "$1")
+      .replace(/(\*\*|__|~~|\|\||`)/g, "")
+      .replace(/^\s*[-*>#]+\s*/gm, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 180)
+      .replace(/(.{170}\S*)\s.*$/, "$1 …");
+  }
+
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+})();

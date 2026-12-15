@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=9">
+  <link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body class="home">
   <header class="topbar">
@@ -32,6 +32,15 @@
         <h1>Monkey Madness</h1>
         <p class="lede">Everything the raid team needs in one place. Start with the consumables list before raid night.</p>
       </div>
+    </section>
+
+    <section class="raids" aria-labelledby="raids-h">
+      <div class="raids-head">
+        <h2 class="front-h2" id="raids-h">Upcoming raids</h2>
+        <a class="raids-channel" href="https://discord.com/channels/1567892877030326392/1579292308984172554" target="_blank" rel="noopener">Sign-up channel ↗</a>
+      </div>
+      <div class="raid-list" data-raids><p class="raids-empty">Loading raids…</p></div>
+      <p class="raids-foot" data-raids-foot></p>
     </section>
 
     <h2 class="front-h2">Pages</h2>
@@ -78,5 +87,6 @@
   <footer class="footer front-footer">
     <p>Item icons from <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>. Prices: <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>.</p>
   </footer>
+  <script src="assets/home.js?v=10"></script>
 </body>
 </html>
