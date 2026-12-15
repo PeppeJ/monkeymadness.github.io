@@ -495,9 +495,13 @@
       ${siblings}
       <div class="summary" data-summary></div>
       <div class="progress" data-progress>
-        <span>Packed <b data-p-done>0</b> of <b data-p-total>0</b></span>
-        <span class="bar"><span data-p-bar></span></span>
-        <span class="min-state" data-p-min></span>
+        <div class="progress-title">Packed</div>
+        ${[["minimum", "Minimum"], ["recommended", "Recommended"], ["total", "Total"]].map(([k, label]) => `
+          <div class="p-row p-${k}" data-p="${k}">
+            <span class="p-label">${label}</span>
+            <span class="bar"><span data-p-bar></span></span>
+            <span class="p-count"><b data-p-done>0</b> / <span data-p-total>0</span></span>
+          </div>`).join("")}
       </div>
       ${sectionHtml(merged, { id: "sec-your-list", title: `${title} list`, kicker: `${r.name}${s ? " · " + s.name : ""}`, icon: s ? specIcon(s) : roleIcon(r.name) })}
       ${raidSecs.map((x) => sectionHtml(x, { id: `raid-${x.slug}`, kicker: CONFIG.raidWideRole, title: x.name, icon: roleIcon(CONFIG.raidWideRole) })).join("")}
@@ -623,15 +627,21 @@
     }
     const prog = $("[data-progress]");
     if (prog) {
-      const all = $$(".item"), done = all.filter((li) => li.classList.contains("checked"));
-      const mins = $$(".tier-minimum .item"), minDone = mins.filter((li) => li.classList.contains("checked"));
-      $("[data-p-done]").textContent = done.length;
-      $("[data-p-total]").textContent = all.length;
-      $("[data-p-bar]").style.width = all.length ? `${(done.length / all.length) * 100}%` : "0";
-      prog.classList.toggle("complete", all.length > 0 && done.length === all.length);
-      const m = $("[data-p-min]");
-      m.textContent = mins.length ? (minDone.length === mins.length ? "Minimum packed ✓" : `Minimum ${minDone.length} / ${mins.length}`) : "";
-      m.classList.toggle("ok", mins.length > 0 && minDone.length === mins.length);
+      const sets = {
+        minimum: $$(".tier-minimum .item"),
+        recommended: $$(".tier-recommended .item"),
+        total: $$(".item"),
+      };
+      for (const [k, items] of Object.entries(sets)) {
+        const row = $(`[data-p="${k}"]`, prog);
+        if (!row) continue;
+        const done = items.filter((li) => li.classList.contains("checked")).length;
+        row.hidden = !items.length;
+        $("[data-p-done]", row).textContent = done;
+        $("[data-p-total]", row).textContent = items.length;
+        $("[data-p-bar]", row).style.width = items.length ? `${(done / items.length) * 100}%` : "0";
+        row.classList.toggle("complete", items.length > 0 && done === items.length);
+      }
     }
     paintSummary();
   }
