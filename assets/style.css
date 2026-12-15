@@ -328,21 +328,29 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 .item .names .missing { color: var(--min); text-decoration: underline dotted; }
 .item .alt { display: inline-flex; align-items: center; gap: 6px; }
 .item .or { font-weight: 400; font-size: 13px; color: var(--text-3); }
-.item .ah {
-  font-size: 10.5px; font-weight: 700; letter-spacing: .04em; line-height: 1; white-space: nowrap;
-  padding: 3px 6px; border-radius: 5px; color: var(--text-3); border: 1px solid var(--line-strong);
-}
-.item .ah:hover { background: var(--accent); color: #fff; text-decoration: none; border-color: var(--accent); }
 .item .note { font-size: 13.5px; color: var(--text-2); margin-top: 2px; }
 
-.item .price { text-align: right; font-size: 14px; line-height: 1.35; }
-.item .price .unit { display: inline-flex; flex-direction: column; align-items: flex-end; color: inherit; padding: 3px 6px; margin: -3px -6px; border-radius: 6px; }
-.item .price .unit:hover { background: var(--bg-hover); text-decoration: none; }
-.item .price .unit .money { font-size: 15px; }
-.item .price small { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; }
-.item .price .line-total { margin-top: 3px; font-size: 12.5px; }
-.item .price .line-total .money { font-weight: 600; gap: 5px; }
-.item .price .line-total small { display: inline; margin-left: 4px; }
+.item .price { text-align: right; font-size: 14px; line-height: 1.35; min-width: 0; }
+.item .price-link {
+  display: inline-flex; flex-direction: column; align-items: flex-end; gap: 1px;
+  color: inherit; padding: 5px 8px; margin: -5px -8px; border-radius: 8px;
+  border: 1px solid transparent; transition: background .12s ease, border-color .12s ease;
+}
+.item .price-link:hover { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); text-decoration: none; }
+.item .price-link .unit-line { display: inline-flex; align-items: center; gap: 5px; }
+.item .price-link .money { font-size: 15px; }
+.item .price-link .ext { font-size: 11px; color: var(--text-3); transition: color .12s ease; }
+.item .price-link:hover .ext { color: var(--accent); }
+.item .price-link.empty { font-size: 12px; color: var(--text-3); font-style: italic; flex-direction: row; gap: 4px; }
+.item .price small { display: block; font-size: 11px; color: var(--text-3); font-weight: 500; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .price .line-total { margin-top: 2px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 4px; }
+.item .price .line-total .money { font-weight: 600; gap: 5px; font-size: 12.5px; }
+.item .price .line-total small { display: inline; }
+.item .alt-prices { margin-top: 6px; display: grid; gap: 2px; justify-items: end; }
+.item .alt-price { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); padding: 1px 6px; margin-right: -6px; border-radius: 6px; }
+.item .alt-price:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.item .alt-price .alt-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .alt-price .money { font-weight: 600; font-size: 12px; gap: 4px; }
 .item .no-price, .item .price-wait { font-size: 12px; color: var(--text-3); font-style: italic; }
 
 .item .qty { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -452,13 +460,13 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
   .switcher, .switcher select { width: 100%; min-width: 0; }
   .section h2 { font-size: 19px; }
   .section-ico { width: 32px; height: 32px; }
-  .item { grid-template-columns: 22px 34px minmax(0, 1fr) auto; padding: 9px 12px; row-gap: 6px; }
+  .item { grid-template-columns: 22px 34px minmax(0, 1fr) auto; padding: 9px 12px; row-gap: 6px; align-items: start; }
   .item .icon, .item .icon img { width: 34px; height: 34px; }
   .item .body { grid-column: 3 / 5; }
   .item .price { grid-column: 3; text-align: left; }
   .item .qty { grid-column: 4; }
-  .item .price .unit { align-items: flex-start; flex-direction: row; gap: 6px; align-items: baseline; margin: 0; padding: 0; }
-  .item .price .line-total { display: inline-block; margin: 0 0 0 10px; }
+  .item .price-link { align-items: flex-start; margin: -4px -6px; padding: 4px 6px; }
+  .item .alt-prices { justify-items: start; }
   .item .qty small { display: inline; margin-left: 4px; }
   .front { padding: calc(var(--topbar-h) + 16px) 14px 10px; }
   .hero { padding: 28px 20px; }

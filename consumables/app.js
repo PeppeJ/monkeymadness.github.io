@@ -324,8 +324,7 @@
       const name = a.id
         ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
         : `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>`;
-      const ah = a.id ? `<a class="ah" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="Open ${esc(a.name)} on the auction house price site">AH</a>` : "";
-      return `<span class="alt">${name}${ah}</span>`;
+      return `<span class="alt">${name}</span>`;
     }).join('<span class="or">or</span>');
     const qty = it.qty
       ? `<div class="qty" title="Keep this many in your bags"><b>×${it.qty.n}</b>${it.qty.label ? `<small>${esc(it.qty.label)}</small>` : ""}</div>`
@@ -442,7 +441,7 @@
         <li>Tick items as you pack them. Ticks are saved in this browser only.</li>
         <li><b>Reset checkboxes</b> in the top bar clears every tick before the next raid.</li>
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
-        <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price or <b>AH</b> for the live price page.</li>
+        <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
       </ul>
     </div>`;
   }
@@ -550,15 +549,25 @@
       if (!prices.ready) { el.innerHTML = '<span class="price-wait">…</span>'; continue; }
       const best = cheapest(it);
       const n = it.qty ? it.qty.n : 1;
+      const listed = it.alts.filter((a) => a.id);
       if (!best) {
-        el.innerHTML = `<span class="no-price" title="No ${esc(CONFIG.prices.label)} listing right now">no listing</span>`;
+        const a = listed[0];
+        el.innerHTML = a
+          ? `<a class="price-link empty" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="No ${esc(CONFIG.prices.label)} listing right now. Opens the live price page.">no listing<span class="ext">↗</span></a>`
+          : '<span class="no-price">no price</span>';
         continue;
       }
-      const multi = it.alts.filter((a) => a.id).length > 1;
-      el.innerHTML = `<a class="unit" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
-          title="${esc(best.alt.name)}: about ${moneyText(best.value)} each on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}. Opens the live price page.">
-          ${moneyHtml(best.value)}<small>${multi ? "each, cheapest" : "each"}</small></a>
-        ${n > 1 ? `<div class="line-total">${moneyHtml(best.value * n, { short: true })}<small>for ${n}</small></div>` : ""}`;
+      const others = listed.filter((a) => a !== best.alt).map((a) => {
+        const p = prices.map.get(a.id);
+        return `<a class="alt-price" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(a.name)}${n > 1 ? ` for ${n}` : ""} on the ${esc(CONFIG.prices.label)}. Opens the live price page.">
+          <span class="alt-name">${esc(a.name)}</span>${p ? moneyHtml(p.value * n, { short: true }) : '<span class="no-price">no listing</span>'}</a>`;
+      }).join("");
+      el.innerHTML = `<a class="price-link" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
+          title="${esc(best.alt.name)}: about ${moneyText(best.value * n)}${n > 1 ? ` for ${n} (${moneyText(best.value)} each)` : ""} on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}. Opens the live price page.">
+          <span class="unit-line">${moneyHtml(best.value * n)}<span class="ext">↗</span></span>
+          <small>${n > 1 ? `for ${n}` : "each"}${others ? `, ${esc(best.alt.name)}` : ""}</small>
+          ${n > 1 ? `<span class="line-total">${moneyHtml(best.value)}<small>each</small></span>` : ""}
+        </a>${others ? `<div class="alt-prices">${others}</div>` : ""}`;
     }
     paintSummary();
   }
