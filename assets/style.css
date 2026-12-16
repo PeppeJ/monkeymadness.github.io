@@ -653,3 +653,14 @@ details.howto .legend { margin-top: 4px; }
 @media (max-width: 640px) {
   .item .icon.fan img { width: 24px; height: 24px; }
 }
+
+/* Front page hero button */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+  font-weight: 700; font-size: 15px; color: #1b1406; background: #e8b04a;
+  box-shadow: 0 1px 0 rgba(0,0,0,.35), 0 6px 16px rgba(232,176,74,.25);
+  transition: background .12s ease, transform .12s ease, box-shadow .12s ease;
+}
+.hero-btn:hover { text-decoration: none; background: #f2c264; transform: translateY(-1px); box-shadow: 0 1px 0 rgba(0,0,0,.35), 0 8px 20px rgba(232,176,74,.35); }
+.hero-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
