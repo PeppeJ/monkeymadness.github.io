@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T23:49:35.378Z",
+  "updated": "2026-12-16T20:59:44.041Z",
   "serverId": "1567892877030326392",
   "events": [
     {
@@ -11,7 +11,7 @@
       "close": 1797447600,
       "leader": "Peppski Kong",
       "signUps": 11,
-      "color": "#d1d339",
+      "color": "#ff0000",
       "image": null,
       "softres": null,
       "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1581791421151715349"
