@@ -46,3 +46,17 @@ and a link to the Discord post) to `data/events.json`, and commits that file onl
 - To sync right away: Actions → Raid events → Run workflow.
 - GitHub turns scheduled workflows off after 60 days without activity in the repo. If the list stops
   updating, re-enable it under Actions.
+
+## Craft or Buy (`crafting/`)
+
+Lists every item on the Guild Items tab with its auction house price, its crafting cost and a verdict
+("Craft it" when crafting is at least 10% cheaper). Hover a row, or tap it on a phone, for the reagents,
+profession, skill level, recipe and recipe price.
+
+- Prices come live from Umbral Market, cached for an hour, like the consumables page.
+- Recipes come from `data/recipes.json`, built from Wowhead by `.github/workflows/recipes.yml` once a week.
+  After adding items to the Guild Items tab, run it by hand: Actions → Recipes → Run workflow.
+- Wowhead blocks its spell pages from GitHub's servers, so `data/recipe-sources.json` lists which recipe
+  item teaches each craft. If the workflow log says "No recipe info for spells …", add those spells there.
+- Reagents use a vendor price only when they come only from vendors (vials, spices); everything else uses
+  the auction house.

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Craft or Buy · Monkey Madness</title>
+  <meta name="description" content="Every raid consumable with its auction house price and what it costs to craft, for WoW Forever.">
+  <link rel="icon" type="image/png" href="../assets/crest-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20">
+  <!-- Wowhead tooltips: hover an item for the in-game tooltip -->
+  <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
+  <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
+  <script src="app.js?v=20" defer></script>
+</head>
+<body class="home">
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img class="brand-crest" src="../assets/crest.png" alt="" width="34" height="34">
+      <span class="brand-text"><span class="brand-guild">Monkey Madness</span><span class="brand-title">Craft or Buy</span></span>
+    </a>
+    <nav class="topnav" aria-label="Site"><a href="../">Home</a><a href="../consumables/">Raid Consumables</a><a href="./" class="current">Craft or Buy</a></nav>
+  </header>
+
+  <main class="front craft-page">
+    <div class="craft-head">
+      <p class="hero-kicker craft-kicker">Crafting</p>
+      <h1>Craft or buy?</h1>
+      <p class="craft-lede">Every consumable on the guild list, with its auction house price next to what it costs to make from auction house and vendor reagents. Hover a row, or tap it on a phone, for the full breakdown and the recipe.</p>
+    </div>
+
+    <div class="craft-tools" role="search">
+      <input type="search" placeholder="Find an item" aria-label="Find an item" data-search>
+      <div class="craft-chips" data-chips role="group" aria-label="Profession"></div>
+      <label class="craft-check"><input type="checkbox" data-worth> Only worth crafting</label>
+      <label class="craft-sort">Sort
+        <select data-sort>
+          <option value="save">Biggest saving</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+    <p class="craft-meta" data-meta>Loading prices…</p>
+
+    <div data-list><div class="loading">Loading the item list…</div></div>
+  </main>
+
+  <footer class="front-footer footer" data-footer></footer>
+  <noscript><p style="padding:2rem">This page needs JavaScript to show the prices.</p></noscript>
+</body>
+</html>
