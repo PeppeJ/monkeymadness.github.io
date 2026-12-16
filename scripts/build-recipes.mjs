@@ -78,6 +78,8 @@ async function item(id, depth = 0) {
     src: json.source || [],               // 1 crafted, 2 drop, 4 quest, 5 vendor ...
     buy: eq.buyprice || 0,                // vendor price in copper, when a vendor sells it
     st: +(tooltip.match(/Max Stack: (\d+)/)?.[1] || 0) || 1,
+    c: json.classs ?? null,               // item class and subclass, for grouping on the page
+    sc: json.subclass ?? null,
     sp: spells.map((s) => [s.id, s.min, s.max, s.reagents]),
   };
   if (eq.reqskill) { o.rs = eq.reqskill; o.rr = eq.reqskillrank || 0; } // recipe items: profession and skill

@@ -17,8 +17,6 @@
     wowhead: (id) => `https://www.wowhead.com/forever/item=${id}`,
     spell: (id) => `https://www.wowhead.com/forever/spell=${id}`,
     icon: (name) => `https://wow.zamimg.com/images/wow/icons/large/${name}.jpg`,
-    // Saving needed before we say "craft it", and the extra cost before we say "buy it".
-    craftAt: 0.10, buyAt: 0.05,
     profIcons: {
       Alchemy: "trade_alchemy", Cooking: "inv_misc_food_15", Engineering: "trade_engineering",
       Blacksmithing: "trade_blacksmithing", Leatherworking: "inv_misc_armorkit_17", Tailoring: "trade_tailoring",
@@ -56,7 +54,7 @@
   // ------------------------------------------------------------------ data
   let data = null;               // recipes.json
   const prices = { map: new Map(), at: 0, ready: false };
-  const prefs = Object.assign({ prof: "All", worth: false, sort: "save" }, store.get(CONFIG.prefsKey, {}));
+  const prefs = Object.assign({ prof: "All", worth: false, sort: "save", closed: [] }, store.get(CONFIG.prefsKey, {}));
   let query = "";
 
   async function loadRecipes() {
@@ -161,20 +159,17 @@
     if (!ah) { r.verdict = "craft-only"; return r; }
     r.saving = ah - r.craft.perItem;
     r.pct = r.saving / ah;
-    r.verdict = r.pct >= CONFIG.craftAt ? "craft" : r.pct <= -CONFIG.buyAt ? "buy" : "even";
+    r.verdict = r.saving > 0 ? "craft" : "buy";
     return r;
   }
 
-  function verdictHtml(r) {
-    switch (r.verdict) {
-      case "craft": return `<span class="verdict craft"><b>Craft it</b><small>save ${esc(moneyText(r.saving))} each · ${Math.round(r.pct * 100)}%</small></span>`;
-      case "buy": return `<span class="verdict buy"><b>Buy it</b><small>crafting costs ${esc(moneyText(-r.saving))} more</small></span>`;
-      case "even": return `<span class="verdict even"><b>About the same</b><small>${r.saving >= 0 ? "save" : "lose"} ${esc(moneyText(Math.abs(r.saving)))} each</small></span>`;
-      case "craft-only": return `<span class="verdict craft"><b>Craft it</b><small>none on the AH right now</small></span>`;
-      case "buy-missing": return `<span class="verdict even"><b>Buy it</b><small>some reagents aren't listed</small></span>`;
-      case "unknown": return `<span class="verdict none"><b>No prices</b><small>nothing listed right now</small></span>`;
-      default: return `<span class="verdict none"><b>Can't craft</b><small>${esc(r.origin)}</small></span>`;
-    }
+  /** The "cheaper by" line under whichever price wins. */
+  function diffHtml(r, side) {
+    if (side === "craft" && r.verdict === "craft-only") return '<span class="cdiff">not on the AH right now</span>';
+    if (side === "ah" && r.verdict === "buy-missing") return "<span class=\"cdiff muted\">some reagents aren't listed</span>";
+    if (!(r.verdict === "craft" && side === "craft") && !(r.verdict === "buy" && side === "ah")) return "";
+    const diff = Math.abs(r.saving), pct = Math.round(Math.abs(r.saving) / (side === "craft" ? r.ah : r.craft.perItem) * 100);
+    return `<span class="cdiff">${esc(moneyText(diff))} cheaper · ${pct}%</span>`;
   }
 
   // ------------------------------------------------------------------ rendering
@@ -184,20 +179,21 @@
     const meta = c
       ? `<span class="prof-tag">${img(CONFIG.profIcons[r.prof] || "inv_misc_questionmark", 16)}${esc(r.prof)}${c.at ? ` ${c.at}` : ""}</span>${makes ? ` · ${makes}` : ""}`
       : `<span class="prof-tag none">${esc(r.origin)}</span>`;
-    const ahCell = r.ah
+    const ahWins = r.verdict === "buy" || r.verdict === "buy-missing";
+    const craftWins = r.verdict === "craft" || r.verdict === "craft-only";
+    const ahPrice = r.ah
       ? `<a class="price-link" href="${CONFIG.ah(r.id)}" target="_blank" rel="noopener" title="${esc(r.name)} on the ${esc(CONFIG.prices.label)}. Opens the live price page."><span class="pl-amt">${moneyHtml(r.ah)}</span><span class="pl-ah" aria-hidden="true">AH<i>↗</i></span></a>`
       : r.vendor
         ? `<span class="cell-note">Vendor ${moneyHtml(r.vendor)}</span>`
         : `<a class="price-link empty" href="${CONFIG.ah(r.id)}" target="_blank" rel="noopener" title="No listing right now. Opens the live price page."><span class="pl-amt">no listing</span><span class="pl-ah" aria-hidden="true">AH<i>↗</i></span></a>`;
-    const craftCell = !r.craft ? '<span class="cell-note">—</span>'
+    const craftPrice = !r.craft ? `<span class="cell-note">${esc(r.origin)}</span>`
       : r.craft.complete ? `<span class="craft-cost">${moneyHtml(r.craft.perItem)}</span>`
-      : '<span class="cell-note">missing prices</span>';
+      : '<span class="cell-note">missing reagent prices</span>';
     return `<li class="crow v-${r.verdict}" tabindex="0" data-id="${r.id}" aria-label="${esc(r.name)}">
       <a class="cicon" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener" tabindex="-1">${img(r.icon, 36)}</a>
       <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}</div></div>
-      <div class="cah" data-label="Auction house">${ahCell}</div>
-      <div class="ccraft" data-label="Craft cost">${craftCell}</div>
-      <div class="cverdict">${verdictHtml(r)}</div>
+      <div class="cah${ahWins && r.verdict === "buy" ? " wins" : ""}" data-label="Auction house">${ahWins && r.verdict === "buy" ? '<span class="win-tag">Buy</span>' : ""}${ahPrice}${diffHtml(r, "ah")}</div>
+      <div class="ccraft${craftWins ? " wins" : ""}" data-label="Craft cost">${craftWins ? '<span class="win-tag">Craft</span>' : ""}${craftPrice}${diffHtml(r, "craft")}</div>
       ${r.craft ? breakdownHtml(r) : ""}
     </li>`;
   }
@@ -242,6 +238,7 @@
         <a class="bd-spell" href="${CONFIG.spell(c.spell)}" target="_blank" rel="noopener">Spell on Wowhead ↗</a></div>`;
     }
     return `<div class="bd" role="note">
+      <button type="button" class="bd-close" aria-label="Close" data-close>×</button>
       <div class="bd-head">${img(CONFIG.profIcons[r.prof] || "inv_misc_questionmark", 22)}<b>${esc(r.prof)}</b>${c.at ? `<span>skill ${c.at}</span>` : ""}<span>${k.min === k.max ? `makes ${k.min}` : `makes ${k.min}–${k.max}`} per craft</span></div>
       <table class="bd-table"><thead><tr><th>Reagent</th><th></th><th>Each</th><th>Total</th></tr></thead>
         <tbody>${lines}</tbody>
@@ -252,11 +249,33 @@
     </div>`;
   }
 
+  // Sub-groups: Wowhead's item class/subclass, with a name-based fallback for older data.
+  const TYPES = {
+    "0:1": "Potions", "0:2": "Elixirs", "0:3": "Flasks", "0:4": "Scrolls", "0:5": "Food & Drink",
+    "0:6": "Weapon enhancements", "0:7": "Bandages", "0:0": "Other", "0:8": "Other",
+    "7:2": "Explosives & Devices", "7:3": "Explosives & Devices",
+  };
+  const TYPE_ORDER = ["Flasks", "Elixirs", "Potions", "Food & Drink", "Weapon enhancements", "Explosives & Devices", "Scrolls", "Bandages", "Other"];
+  function typeOf(r) {
+    const it = item(r.id);
+    const t = it.c != null && TYPES[`${it.c}:${it.sc}`];
+    if (t) return t;
+    const n = r.name;
+    if (/^Flask/.test(n)) return "Flasks";
+    if (/Elixir/.test(n)) return "Elixirs";
+    if (/Potion/.test(n)) return "Potions";
+    if (/(Oil|Sharpening Stone|Weightstone)$/.test(n)) return "Weapon enhancements";
+    if (/Dummy|Dynamite|Grenade|Bomb|Sapper|Charge/.test(n)) return "Explosives & Devices";
+    if (/^Scroll/.test(n)) return "Scrolls";
+    if (r.prof === "Cooking" || /Tea|Stew|Steak|Rum|Chili|Gum|Tuber|Firewater|Cocktail|Hachee|Pamplona|Bruscitti|Beatdown/.test(n)) return "Food & Drink";
+    return "Other";
+  }
+
   function render() {
     const list = $("[data-list]");
     const rows = data.list.map(analyse).filter((r) => {
       if (prefs.prof !== "All" && r.prof !== prefs.prof) return false;
-      if (prefs.worth && !(r.verdict === "craft" || r.verdict === "craft-only")) return false;
+      if (prefs.worth && !(r.verdict === "craft" || r.verdict === "craft-only")) return false; // cheaper to craft
       if (query && !r.name.toLowerCase().includes(query)) return false;
       return true;
     });
@@ -264,20 +283,31 @@
     const groups = new Map();
     for (const r of rows) { if (!groups.has(r.prof)) groups.set(r.prof, []); groups.get(r.prof).push(r); }
     const keys = [...groups.keys()].sort((a, b) => (order.indexOf(a) + 1 || 90) - (order.indexOf(b) + 1 || 90) || (a === "Not craftable") - (b === "Not craftable"));
-    const rank = { craft: 0, "craft-only": 1, even: 2, buy: 3, "buy-missing": 4, unknown: 5, none: 6 };
+    const rank = { craft: 0, "craft-only": 1, buy: 2, "buy-missing": 3, unknown: 4, none: 5 };
     const sorter = prefs.sort === "name"
       ? (a, b) => a.name.localeCompare(b.name)
       : (a, b) => rank[a.verdict] - rank[b.verdict] || b.pct - a.pct || a.name.localeCompare(b.name);
     if (!rows.length) { list.innerHTML = '<p class="raids-empty">Nothing matches. Clear the search or pick another profession.</p>'; return; }
+    const closed = new Set(query ? [] : prefs.closed); // a search opens everything
+    const cheaper = (g) => g.filter((r) => r.verdict === "craft" || r.verdict === "craft-only").length;
+    const count = (g, k) => `${g.length} item${g.length === 1 ? "" : "s"}${k !== "Not craftable" ? ` · ${cheaper(g)} cheaper to craft` : ""}`;
     list.innerHTML = keys.map((k) => {
-      const g = groups.get(k).sort(sorter);
-      const worth = g.filter((r) => r.verdict === "craft" || r.verdict === "craft-only").length;
-      return `<section class="craft-group">
-        <h2 class="craft-group-head">${img(CONFIG.profIcons[k] || "inv_misc_bag_10", 26)}<span>${esc(k)}</span>
-          <small>${g.length} item${g.length === 1 ? "" : "s"}${k !== "Not craftable" ? ` · ${worth} worth crafting` : ""}</small></h2>
-        <div class="crow-head" aria-hidden="true"><span></span><span>Item</span><span>Auction house</span><span>Craft cost</span><span>Verdict</span></div>
-        <ul class="craft-list">${g.map(rowHtml).join("")}</ul>
-      </section>`;
+      const g = groups.get(k);
+      const types = new Map();
+      for (const r of g) { const t = typeOf(r); if (!types.has(t)) types.set(t, []); types.get(t).push(r); }
+      const tkeys = [...types.keys()].sort((a, b) => TYPE_ORDER.indexOf(a) - TYPE_ORDER.indexOf(b));
+      const pk = `p:${k}`;
+      return `<details class="craft-group" data-key="${esc(pk)}"${closed.has(pk) ? "" : " open"}>
+        <summary class="craft-group-head"><span class="chev" aria-hidden="true"></span>${img(CONFIG.profIcons[k] || "inv_misc_bag_10", 26)}<span>${esc(k)}</span><small>${count(g, k)}</small></summary>
+        <div class="crow-head" aria-hidden="true"><span></span><span>Item</span><span>Auction house</span><span>Craft cost</span></div>
+        ${tkeys.map((t) => {
+          const sub = types.get(t).sort(sorter), sk = `${pk}/${t}`;
+          return `<details class="craft-sub" data-key="${esc(sk)}"${closed.has(sk) ? "" : " open"}>
+            <summary class="craft-sub-head"><span class="chev" aria-hidden="true"></span><span>${esc(t)}</span><small>${count(sub, k)}</small></summary>
+            <ul class="craft-list">${sub.map(rowHtml).join("")}</ul>
+          </details>`;
+        }).join("")}
+      </details>`;
     }).join("");
     if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
   }
@@ -296,7 +326,7 @@
     $("[data-meta]").innerHTML = `${prices.map.size ? `Prices: ${esc(CONFIG.prices.label)}${updated ? `, updated ${updated}` : ""}` : "Auction house prices couldn't be loaded right now"} · <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>
       · Recipes from <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>${recipes ? `, ${esc(recipes)}` : ""}.
       Reagents use the cheaper of the auction house and a vendor. Recipe costs aren't included in the craft cost.`;
-    $("[data-footer]").innerHTML = `<p>Item icons and tooltips: <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>. Prices: ${esc(CONFIG.prices.label)}, <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>. "Craft it" means at least ${Math.round(CONFIG.craftAt * 100)}% cheaper than buying.</p>`;
+    $("[data-footer]").innerHTML = `<p>Item icons and tooltips: <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>. Prices: ${esc(CONFIG.prices.label)}, <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>. The cheaper of buying and crafting is highlighted green.</p>`;
   }
 
   // ------------------------------------------------------------------ events
@@ -305,21 +335,39 @@
       const b = e.target.closest("[data-prof]"); if (!b) return;
       prefs.prof = b.dataset.prof; store.set(CONFIG.prefsKey, prefs); renderChips(); render();
     });
+    // Remember which professions and sub-groups are folded.
+    $("[data-list]").addEventListener("toggle", (e) => {
+      const d = e.target; if (!d.matches?.("details[data-key]") || query) return;
+      const set = new Set(prefs.closed);
+      d.open ? set.delete(d.dataset.key) : set.add(d.dataset.key);
+      prefs.closed = [...set]; store.set(CONFIG.prefsKey, prefs);
+    }, true);
     const worth = $("[data-worth]"); worth.checked = prefs.worth;
     worth.addEventListener("change", () => { prefs.worth = worth.checked; store.set(CONFIG.prefsKey, prefs); render(); });
     const sort = $("[data-sort]"); sort.value = prefs.sort;
     sort.addEventListener("change", () => { prefs.sort = sort.value; store.set(CONFIG.prefsKey, prefs); render(); });
     $("[data-search]").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
-    // Tap or click a row (not a link) to pin its breakdown open; that's how phones see it.
-    $("[data-list]").addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      const row = e.target.closest(".crow"); if (!row || !row.querySelector(".bd")) return;
+    // Mouse: the breakdown shows on hover, so clicks don't pin it.
+    // Touch: tap a row to open it, tap it again, the ×, or anywhere else to close it.
+    const hoverable = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const closeAll = () => document.querySelectorAll(".crow.open").forEach((r) => r.classList.remove("open"));
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]")) { e.stopPropagation(); closeAll(); return; }
+      const row = e.target.closest(".crow");
+      if (!row) { closeAll(); return; }
+      if (e.target.closest("a") || e.target.closest(".bd") || hoverable.matches) return;
+      if (!row.querySelector(".bd")) return;
       const open = !row.classList.contains("open");
-      document.querySelectorAll(".crow.open").forEach((r) => r.classList.remove("open"));
+      closeAll();
       row.classList.toggle("open", open);
     });
     $("[data-list]").addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("crow")) { e.preventDefault(); e.target.click(); }
+      if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("crow")) {
+        e.preventDefault();
+        const open = !e.target.classList.contains("open");
+        document.querySelectorAll(".crow.open").forEach((r) => r.classList.remove("open"));
+        e.target.classList.toggle("open", open);
+      }
       if (e.key === "Escape") document.querySelectorAll(".crow.open").forEach((r) => r.classList.remove("open"));
     });
   }

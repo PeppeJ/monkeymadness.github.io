@@ -688,13 +688,25 @@ details.howto .legend { margin-top: 4px; }
 .craft-sort select { font: inherit; font-size: 14px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); }
 .craft-meta { margin: 6px 0 4px; font-size: 12.5px; color: var(--text-3); }
 
-.craft-group { margin-top: 26px; }
-.craft-group-head { display: flex; align-items: center; gap: 10px; font-size: 19px; margin: 0 0 8px; }
+.craft-group { margin-top: 22px; }
+.craft-group-head, .craft-sub-head { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; user-select: none; }
+.craft-group-head::-webkit-details-marker, .craft-sub-head::-webkit-details-marker { display: none; }
+.craft-group-head {
+  font-size: 19px; font-weight: 700; padding: 8px 12px; border-radius: 10px;
+  background: var(--bg-subtle); border: 1px solid var(--line);
+}
+.craft-group-head:hover, .craft-sub-head:hover { background: var(--bg-hover); }
+.craft-group[open] > .craft-group-head { margin-bottom: 8px; }
+.craft-sub { margin: 4px 0 10px 14px; }
+.craft-sub-head { font-size: 14px; font-weight: 700; letter-spacing: .02em; color: var(--text-2); padding: 5px 8px; border-radius: 8px; margin-bottom: 6px; }
+.craft-sub-head small { font-size: 12.5px; font-weight: 500; color: var(--text-3); letter-spacing: 0; }
+.chev { width: 9px; height: 9px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease; opacity: .7; margin: 0 4px; }
+details[open] > summary > .chev { transform: rotate(45deg); }
 .craft-group-head img { border-radius: 5px; border: 1px solid #2b2b2b; }
 .craft-group-head small { font-size: 13px; font-weight: 500; color: var(--text-3); }
-.crow-head, .crow { display: grid; grid-template-columns: 36px minmax(0, 1fr) 150px 120px 230px; gap: 14px; align-items: center; }
-.crow-head { padding: 0 14px 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-.crow-head span:nth-child(3), .crow-head span:nth-child(4) { text-align: right; }
+.crow-head, .crow { display: grid; grid-template-columns: 36px minmax(0, 1fr) 210px 210px; gap: 14px; align-items: center; }
+.crow-head { padding: 0 14px 2px 28px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.crow-head span:nth-child(3), .crow-head span:nth-child(4) { text-align: right; padding-right: 10px; }
 .craft-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .crow {
   position: relative; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
@@ -702,8 +714,6 @@ details.howto .legend { margin-top: 4px; }
 }
 .crow:has(.bd) { cursor: pointer; }
 .crow:hover, .crow:focus-visible, .crow.open { background: var(--bg-subtle); border-color: var(--line-strong); outline: none; }
-.crow.v-craft, .crow.v-craft-only { border-left: 4px solid var(--done); }
-.crow.v-buy { border-left: 4px solid var(--min); }
 .cicon { line-height: 0; }
 .cicon img, .bd img, .cmeta img { border-radius: 4px; border: 1px solid #2b2b2b; background: #1a1a1a; }
 .cicon img { width: 36px; height: 36px; border-radius: 5px; }
@@ -714,7 +724,20 @@ details.howto .legend { margin-top: 4px; }
 .prof-tag { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text-2); }
 .prof-tag img { width: 16px; height: 16px; }
 .prof-tag.none { font-weight: 500; color: var(--text-3); }
-.cah, .ccraft { display: flex; justify-content: flex-end; }
+.cah, .ccraft {
+  position: relative; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px;
+  min-height: 52px; padding: 6px 10px; border-radius: 9px; border: 1px solid transparent;
+}
+.cah.wins, .ccraft.wins { background: var(--done-soft); border-color: color-mix(in srgb, var(--done) 45%, transparent); }
+.win-tag {
+  position: absolute; top: -8px; left: 10px; padding: 0 6px; border-radius: 4px;
+  font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 16px;
+  color: #fff; background: var(--done);
+}
+@media (prefers-color-scheme: dark) { .win-tag { color: #0d1f13; } }
+.cdiff { font-size: 12px; font-weight: 700; color: var(--done); white-space: nowrap; }
+.cdiff.muted { color: var(--text-3); font-weight: 500; }
+.cah:not(.wins) .price-link, .ccraft:not(.wins) .craft-cost { opacity: .85; }
 .craft-cost .money { font-size: 15px; font-weight: 700; }
 .cell-note { font-size: 12.5px; color: var(--text-3); display: inline-flex; align-items: center; gap: 5px; }
 .verdict { display: grid; gap: 1px; padding: 5px 10px; border-radius: 8px; border: 1px solid transparent; line-height: 1.25; }
@@ -736,7 +759,13 @@ details.howto .legend { margin-top: 4px; }
 }
 .crow.open .bd { display: block; }
 .crow:hover, .crow:focus-visible, .crow.open { z-index: 5; }
-.bd-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; font-size: 14px; }
+.bd-close {
+  display: none; position: absolute; top: 6px; right: 8px; width: 30px; height: 30px; border: 0; border-radius: 8px;
+  font-size: 22px; line-height: 1; cursor: pointer; color: var(--text-2); background: transparent;
+}
+.bd-close:hover { background: var(--bg-hover); }
+.crow.open .bd-close { display: block; }
+.bd-head { padding-right: 30px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 10px; font-size: 14px; }
 .bd-head img { width: 22px; height: 22px; }
 .bd-head span { color: var(--text-3); font-size: 13px; }
 .bd-head span::before { content: "·"; margin-right: 10px; }
@@ -773,23 +802,22 @@ details.howto .legend { margin-top: 4px; }
 @media (max-width: 900px) {
   .crow-head { display: none; }
   .crow {
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-    grid-template-areas: "icon name name" "verdict verdict verdict" "ah ah craft";
-    row-gap: 8px; column-gap: 12px;
+    grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "icon name name" "ah ah craft";
+    row-gap: 10px; column-gap: 10px;
   }
   .cicon { grid-area: icon; align-self: start; }
   .cname { grid-area: name; }
-  .cverdict { grid-area: verdict; }
-  .cah { grid-area: ah; justify-content: flex-start; }
-  .ccraft { grid-area: craft; justify-content: flex-end; }
-  .cah, .ccraft { flex-direction: column; gap: 3px; }
-  .cah { align-items: flex-start; } .ccraft { align-items: flex-end; }
+  .cah { grid-area: ah; align-items: flex-start; }
+  .ccraft { grid-area: craft; align-items: flex-end; }
   .cah::before, .ccraft::before { content: attr(data-label); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
-  .verdict { grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; }
+  .cah.wins::before, .ccraft.wins::before { color: var(--done); }
+  .win-tag { display: none; }
   .bd { position: static; width: auto; min-width: 0; overflow-x: auto; grid-column: 1 / -1; grid-row: 4; margin-top: 2px; box-shadow: none; }
 }
 @media (max-width: 520px) {
   .craft-head h1 { font-size: 28px; }
+  .craft-sub { margin-left: 0; }
   .craft-tools input[type="search"] { flex: 1 1 100%; }
   .bd { padding: 10px; }
   .bd-table { font-size: 12px; }
