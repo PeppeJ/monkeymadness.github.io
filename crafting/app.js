@@ -194,7 +194,7 @@
       : '<span class="cell-note">missing prices</span>';
     return `<li class="crow v-${r.verdict}" tabindex="0" data-id="${r.id}" aria-label="${esc(r.name)}">
       <a class="cicon" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener" tabindex="-1">${img(r.icon, 36)}</a>
-      <div class="cname"><a class="wh q${r.q || 1}" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}</div></div>
+      <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}</div></div>
       <div class="cah" data-label="Auction house">${ahCell}</div>
       <div class="ccraft" data-label="Craft cost">${craftCell}</div>
       <div class="cverdict">${verdictHtml(r)}</div>
@@ -235,7 +235,7 @@
       const payback = rc.value && k.complete && r.ah && perCraftSaving > 0
         ? `<span class="bd-payback">Pays for itself after ${Math.ceil(rc.value / perCraftSaving)} craft${Math.ceil(rc.value / perCraftSaving) === 1 ? "" : "s"}.</span>` : "";
       recipe = `<div class="bd-recipe"><span class="bd-label">Recipe</span>
-        <a class="wh q${rc.q || 1}" href="${CONFIG.wowhead(rc.id)}" target="_blank" rel="noopener">${img(rc.icon, 20)}<span>${esc(rc.name)}</span></a>
+        <a class="wh recipe-link${rc.q >= 2 ? " uncommon" : ""}" href="${CONFIG.wowhead(rc.id)}" target="_blank" rel="noopener">${img(rc.icon, 20)}<span>${esc(rc.name)}</span></a>
         <span class="bd-recipe-price">${price}</span>${rc.how === "Drop" && rc.value !== rc.vendor ? ' <span class="bd-hint">drops in the world</span>' : ""}${payback}</div>`;
     } else {
       recipe = `<div class="bd-recipe"><span class="bd-label">Recipe</span><span>${c.trainer ? "Learned from a profession trainer" : "No recipe item needed"}</span>
