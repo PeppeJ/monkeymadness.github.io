@@ -317,9 +317,14 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 .tier-pill.tier-extra { color: var(--ext); background: var(--ext-soft); }
 
 /* ---------- Item rows ---------- */
-.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+/* Rows share one set of columns per tier (subgrid), so the price column fits the widest price
+   and every cost button lines up without clipping. */
+.items {
+  list-style: none; margin: 0; padding: 0; display: grid; row-gap: 6px; column-gap: 12px;
+  grid-template-columns: 34px 36px minmax(0, 1fr) max-content max-content; /* first track = 12px row padding + 22px checkbox */
+}
 .item {
-  display: grid; grid-template-columns: 22px 36px minmax(0, 1fr) 150px 56px; align-items: center; gap: 12px;
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 12px;
   padding: 6px 14px 6px 12px;
   background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -344,7 +349,7 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 .item .price { display: flex; justify-content: flex-end; font-size: 14px; line-height: 1.25; min-width: 0; }
 /* Cost button: amounts on the left, an "AH ↗" stub on the right. Two lines at most. */
 .item .price-link {
-  display: inline-flex; align-items: stretch; color: inherit; border-radius: 9px; overflow: hidden;
+  flex: none; display: inline-flex; align-items: stretch; color: inherit; border-radius: 9px; overflow: hidden;
   background: var(--bg); border: 1px solid var(--line-strong);
   box-shadow: 0 1px 0 var(--line-strong), 0 2px 6px rgba(16, 24, 40, .06);
   transition: background .12s ease, border-color .12s ease, box-shadow .12s ease, transform .12s ease;
@@ -488,7 +493,8 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
   .switcher, .switcher select { width: 100%; min-width: 0; }
   .section h2 { font-size: 19px; }
   .section-ico { width: 32px; height: 32px; }
-  .item { grid-template-columns: 22px 34px minmax(0, 1fr) auto; padding: 8px 12px; row-gap: 6px; align-items: start; }
+  .items { grid-template-columns: minmax(0, 1fr); }
+  .item { grid-template-columns: 22px 34px minmax(0, 1fr) auto; column-gap: 12px; padding: 8px 12px; row-gap: 6px; align-items: start; }
   .item .icon, .item .icon img { width: 34px; height: 34px; }
   .item .body { grid-column: 3 / 5; }
   .item .price { grid-column: 3; text-align: left; }
@@ -608,3 +614,8 @@ details.howto .legend { margin-top: 4px; }
 }
 .section.no-head { margin-top: 26px; }
 .section.no-head > .desc:first-child { margin-top: 0; }
+
+@supports not (grid-template-columns: subgrid) {
+  .item { grid-template-columns: 22px 36px minmax(0, 1fr) auto 56px; }
+}
+.item .qty { min-width: 44px; }
