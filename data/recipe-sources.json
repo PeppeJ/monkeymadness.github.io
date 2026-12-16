@@ -1,0 +1,188 @@
+{
+ "_note": "Which recipe item teaches each crafting spell, read from Wowhead's spell pages. The recipe builder uses this when Wowhead blocks its spell pages. Add a spell here if a new craft shows no recipe.",
+ "spells": {
+  "3175": {
+   "recipe": 3395
+  },
+  "3449": {
+   "recipe": 6068
+  },
+  "3454": {
+   "recipe": 14634
+  },
+  "6624": {
+   "recipe": 5642
+  },
+  "9513": {
+   "recipe": 18160
+  },
+  "11453": {
+   "recipe": 9293
+  },
+  "11466": {
+   "recipe": 9296
+  },
+  "11472": {
+   "recipe": 9298
+  },
+  "11476": {
+   "recipe": 9301
+  },
+  "11477": {
+   "recipe": 9300
+  },
+  "15906": {
+   "recipe": 12239
+  },
+  "17552": {
+   "recipe": 13476
+  },
+  "17570": {
+   "recipe": 13490
+  },
+  "17571": {
+   "recipe": 13491
+  },
+  "17573": {
+   "recipe": 13493
+  },
+  "17574": {
+   "recipe": 13494
+  },
+  "17576": {
+   "recipe": 13496
+  },
+  "17577": {
+   "recipe": 13497
+  },
+  "17578": {
+   "recipe": 13499
+  },
+  "17579": {
+   "recipe": 13500
+  },
+  "17580": {
+   "recipe": 13501
+  },
+  "17635": {
+   "recipe": 13519
+  },
+  "17636": {
+   "recipe": 13520
+  },
+  "17637": {
+   "recipe": 13521
+  },
+  "18245": {
+   "recipe": 13947
+  },
+  "19814": {
+   "recipe": 16046
+  },
+  "25127": {
+   "recipe": 20754
+  },
+  "25128": {
+   "recipe": 20755
+  },
+  "26277": {
+   "recipe": 21547
+  },
+  "1249962": {
+   "recipe": 249884
+  },
+  "1250143": {
+   "recipe": 250174
+  },
+  "1250144": {
+   "recipe": 250175
+  },
+  "1250145": {
+   "recipe": 250176
+  },
+  "1250147": {
+   "recipe": 250178
+  },
+  "1250149": {
+   "recipe": 250180
+  },
+  "1250778": {
+   "recipe": 250365
+  },
+  "1250782": {
+   "recipe": 250369
+  },
+  "1250784": {
+   "recipe": 250371
+  },
+  "1250786": {
+   "recipe": 250373
+  },
+  "1250787": {
+   "recipe": 250374
+  },
+  "1250790": {
+   "recipe": 250377
+  },
+  "1250792": {
+   "recipe": 250379
+  },
+  "1251734": {
+   "recipe": 250981
+  },
+  "1251740": {
+   "recipe": 250987
+  },
+  "1251752": {
+   "recipe": 250998
+  },
+  "1251753": {
+   "recipe": 250999
+  },
+  "1266927": {
+   "recipe": 264224
+  },
+  "1266929": {
+   "recipe": 264226
+  },
+  "1266930": {
+   "recipe": 264227
+  },
+  "3932": {
+   "recipe": null,
+   "trainer": true,
+   "skill": 202,
+   "at": 85
+  },
+  "3965": {
+   "recipe": null,
+   "trainer": true,
+   "skill": 202,
+   "at": 185
+  },
+  "12760": {
+   "recipe": null,
+   "trainer": true,
+   "skill": 202,
+   "at": 205
+  },
+  "16640": {
+   "recipe": null,
+   "trainer": true,
+   "skill": 164,
+   "at": 225
+  },
+  "16641": {
+   "recipe": null,
+   "trainer": true,
+   "skill": 164,
+   "at": 225
+  },
+  "23070": {
+   "recipe": null,
+   "trainer": true,
+   "skill": 202,
+   "at": 250
+  }
+ }
+}

@@ -25,8 +25,8 @@ const PROFESSIONS = {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let requests = 0;
 
-async function get(url) {
-  for (let attempt = 1; attempt <= 4; attempt++) {
+async function get(url, tries = 4) {
+  for (let attempt = 1; attempt <= tries; attempt++) {
     if (requests++) await sleep(PAUSE_MS);
     const res = await fetch(url, { headers: { "User-Agent": "MonkeyMadnessGuildSite/1.0 (+https://raid.peppej.se)" } });
     if (res.ok) return res.text();
@@ -87,10 +87,26 @@ async function item(id, depth = 0) {
   return o;
 }
 
+// Wowhead blocks its spell pages for some networks (GitHub's included). Then we fall back to
+// data/recipe-sources.json, which lists the recipe item for every craft we already know.
+let known = {};
+try { known = JSON.parse(await readFile("data/recipe-sources.json", "utf8")).spells || {}; } catch {}
+let spellPagesBlocked = false;
+const missingSources = [];
+
 const spells = {};
 async function spell(id) {
   if (spells[id]) return spells[id];
-  const html = await get(`${WH}/spell=${id}`);
+  const k0 = known[id];
+  let html = "";
+  if (!spellPagesBlocked) {
+    try { html = await get(`${WH}/spell=${id}`, 2); }
+    catch { spellPagesBlocked = true; console.warn("Wowhead is blocking spell pages here; using data/recipe-sources.json."); }
+  }
+  if (!html.includes("g_spells")) {
+    if (!k0) missingSources.push(id);
+    return spells[id] = { skill: k0?.skill || 0, at: k0?.at || 0, trainer: !!k0?.trainer, taught: k0?.recipe ? [k0.recipe] : [] };
+  }
   const k = html.indexOf(`$.extend(g_spells[${id}]`);
   let s = {};
   if (k >= 0) {
@@ -143,4 +159,5 @@ if (previous) {
 }
 await mkdir("data", { recursive: true });
 await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), ...body }) + "\n");
+if (missingSources.length) console.warn(`No recipe info for spells ${missingSources.join(", ")}. Add them to data/recipe-sources.json.`);
 console.log(`Wrote ${OUT}: ${Object.keys(crafts).length} craftable of ${ids.length}, ${Object.keys(items).length} items, ${requests} requests.`);
