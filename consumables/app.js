@@ -324,17 +324,23 @@
   function itemHtml(it) {
     const first = it.alts[0];
     const checked = state.checked.has(it.key);
-    const img = `<img src="${esc(CONFIG.icon(first.icon || "inv_misc_questionmark"))}" alt="" loading="lazy" width="40" height="40" ${imgFallback}>`;
-    const icon = first.id
-      ? `<a class="icon" href="${CONFIG.wowhead(first.id)}" target="_blank" rel="noopener" tabindex="-1">${img}</a>`
-      : `<span class="icon">${img}</span>`;
-    // Alternatives: one per line, each extra one led by an OR label.
+    const imgOf = (a, size) => `<img src="${esc(CONFIG.icon(a.icon || "inv_misc_questionmark"))}" alt="" loading="lazy" width="${size}" height="${size}" ${imgFallback}>`;
     const multi = it.alts.length > 1;
+    // One icon, or for either/or items every option's icon fanned out like a hand of cards.
+    const icon = multi
+      ? `<span class="icon fan n${Math.min(it.alts.length, 3)}">${it.alts.slice(0, 3).map((a, i) => a.id
+          ? `<a class="fan-${i}" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener" tabindex="-1">${imgOf(a, 40)}</a>`
+          : `<span class="fan-${i}">${imgOf(a, 40)}</span>`).join("")}</span>`
+      : first.id
+        ? `<a class="icon" href="${CONFIG.wowhead(first.id)}" target="_blank" rel="noopener" tabindex="-1">${imgOf(first, 40)}</a>`
+        : `<span class="icon">${imgOf(first, 40)}</span>`;
+    // Alternatives: one per line, each extra one led by an OR label and its own small icon.
     const src = it.from ? `<span class="src" title="Specific to ${esc(it.from)}">${esc(it.from)}</span>` : "";
     const names = it.alts.map((a, i) => {
+      const mini = multi ? `<span class="mini">${imgOf(a, 20)}</span>` : "";
       const name = a.id
-        ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
-        : `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>`;
+        ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${mini}${esc(a.name)}</a>`
+        : `<span class="missing" title="Add this item to the Guild Items tab">${mini}${esc(a.name)}</span>`;
       return `<span class="alt"${a.id ? ` data-alt="${a.id}"` : ""}>${i ? '<span class="or">or</span>' : ""}${name}${multi && i === 0 ? src : ""}</span>`;
     }).join("");
     const qty = it.qty

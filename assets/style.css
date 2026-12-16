@@ -632,3 +632,24 @@ details.howto .legend { margin-top: 4px; }
 .item .qty { min-width: 44px; }
 .item .price-group .pg-row .pl-ah { display: flex; gap: 3px; padding: 0 8px; }
 .item .price-group .pg-row .pl-ah i { font-size: 11px; }
+
+/* Either/or items: every option's icon. Fanned in the icon column, small next to each name. */
+.item .icon.fan { position: relative; }
+.item .icon.fan > * { position: absolute; line-height: 0; }
+.item .icon.fan img { width: 26px; height: 26px; border-radius: 4px; box-shadow: 0 0 0 1.5px var(--bg), 0 1px 3px rgba(0,0,0,.35); }
+.item .icon.fan.n2 .fan-0 { left: 0; top: 0; z-index: 2; }
+.item .icon.fan.n2 .fan-1 { left: 10px; top: 10px; z-index: 1; }
+.item .icon.fan.n3 .fan-0 { left: 0; top: 0; z-index: 3; }
+.item .icon.fan.n3 .fan-1 { left: 5px; top: 5px; z-index: 2; }
+.item .icon.fan.n3 .fan-2 { left: 10px; top: 10px; z-index: 1; }
+.item .icon.fan > *:hover { z-index: 5; }
+.item:hover .icon.fan img { box-shadow: 0 0 0 1.5px var(--bg-subtle), 0 1px 3px rgba(0,0,0,.35); }
+.item .names a.wh, .item .names .missing { display: inline-flex; align-items: center; gap: 6px; }
+.item .names .mini { line-height: 0; flex: none; }
+.item .names .mini img {
+  width: 20px; height: 20px; border-radius: 3px; display: block;
+  border: 1px solid #2b2b2b; background: #1a1a1a;
+}
+@media (max-width: 640px) {
+  .item .icon.fan img { width: 24px; height: 24px; }
+}
