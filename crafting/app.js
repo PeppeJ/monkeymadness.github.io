@@ -252,10 +252,10 @@
   // Sub-groups: Wowhead's item class/subclass, with a name-based fallback for older data.
   const TYPES = {
     "0:1": "Potions", "0:2": "Elixirs", "0:3": "Flasks", "0:4": "Scrolls", "0:5": "Food & Drink",
-    "0:6": "Weapon enhancements", "0:7": "Bandages", "0:0": "Other", "0:8": "Other",
+    "0:6": "Weapon enhancements", "0:-3": "Weapon enhancements", "0:7": "Bandages", "0:14": "Explosives & Devices",
     "7:2": "Explosives & Devices", "7:3": "Explosives & Devices",
-  };
-  const TYPE_ORDER = ["Flasks", "Elixirs", "Potions", "Food & Drink", "Weapon enhancements", "Explosives & Devices", "Scrolls", "Bandages", "Other"];
+  };   // anything else (plain consumables, quest items, trade goods) is sorted by name below
+  const TYPE_ORDER = ["Flasks", "Elixirs", "Potions", "Runes", "Food & Drink", "Weapon enhancements", "Explosives & Devices", "Scrolls", "Bandages", "Other"];
   function typeOf(r) {
     const it = item(r.id);
     const t = it.c != null && TYPES[`${it.c}:${it.sc}`];
@@ -264,6 +264,7 @@
     if (/^Flask/.test(n)) return "Flasks";
     if (/Elixir/.test(n)) return "Elixirs";
     if (/Potion/.test(n)) return "Potions";
+    if (/Rune$/.test(n)) return "Runes";
     if (/(Oil|Sharpening Stone|Weightstone)$/.test(n)) return "Weapon enhancements";
     if (/Dummy|Dynamite|Grenade|Bomb|Sapper|Charge/.test(n)) return "Explosives & Devices";
     if (/^Scroll/.test(n)) return "Scrolls";
