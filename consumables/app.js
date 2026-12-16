@@ -328,14 +328,15 @@
     const icon = first.id
       ? `<a class="icon" href="${CONFIG.wowhead(first.id)}" target="_blank" rel="noopener" tabindex="-1">${img}</a>`
       : `<span class="icon">${img}</span>`;
-    const names = it.alts.map((a) => {
+    // Alternatives: one per line, each extra one led by an OR label.
+    const multi = it.alts.length > 1;
+    const src = it.from ? `<span class="src" title="Specific to ${esc(it.from)}">${esc(it.from)}</span>` : "";
+    const names = it.alts.map((a, i) => {
       const name = a.id
         ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
         : `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>`;
-      // With alternatives, each name gets its own small price tag (filled in by paintPrices).
-      const tag = it.alts.length > 1 && a.id ? `<a class="alt-tag" data-alt-tag="${a.id}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener"></a>` : "";
-      return `<span class="alt">${name}${tag}</span>`;
-    }).join('<span class="or">or</span>');
+      return `<span class="alt"${a.id ? ` data-alt="${a.id}"` : ""}>${i ? '<span class="or">or</span>' : ""}${name}${multi && i === 0 ? src : ""}</span>`;
+    }).join("");
     const qty = it.qty
       ? `<div class="qty" title="Keep this many in your bags"><b>×${it.qty.n}</b>${it.qty.label ? `<small>${esc(it.qty.label)}</small>` : ""}</div>`
       : '<div class="qty"></div>';
@@ -343,7 +344,7 @@
     return `<li class="item${checked ? " checked" : ""}" data-key="${esc(it.key)}">
       <input type="checkbox"${checked ? " checked" : ""} aria-label="Packed: ${esc(label)}">
       ${icon}
-      <div class="body"><div class="names">${names}${it.from ? `<span class="src" title="Specific to ${esc(it.from)}">${esc(it.from)}</span>` : ""}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
+      <div class="body"><div class="names${multi ? " multi" : ""}">${names}${multi ? "" : src}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
       <div class="price" data-price-key="${esc(it.key)}"></div>
       ${qty}
     </li>`;
@@ -568,16 +569,24 @@
       const listed = it.alts.filter((a) => a.id);
       const ahStub = '<span class="pl-ah" aria-hidden="true">AH<i>↗</i></span>';
 
-      // Price tags next to each alternative's name; the cheapest is marked.
+      // Mark the cheapest alternative's name.
       const row = el.closest(".item");
-      for (const tag of row ? row.querySelectorAll("[data-alt-tag]") : []) {
-        const p = prices.map.get(Number(tag.dataset.altTag));
-        const isBest = best && p && best.alt.id === Number(tag.dataset.altTag);
-        tag.className = "alt-tag" + (isBest ? " best" : "") + (p ? "" : " none");
-        tag.title = p
-          ? `${isBest ? "Cheapest option. " : ""}About ${moneyText(p.value * n)}${n > 1 ? ` for ${n}` : ""} on the ${CONFIG.prices.label}. Opens the live price page.`
-          : `No ${CONFIG.prices.label} listing right now. Opens the live price page.`;
-        tag.innerHTML = p ? moneyHtml(p.value * n, { short: true }) : "no listing";
+      for (const alt of row ? row.querySelectorAll(".alt[data-alt]") : []) {
+        alt.classList.toggle("best", listed.length > 1 && !!best && best.alt.id === Number(alt.dataset.alt));
+      }
+
+      // Either/or items: one AH button per alternative, in the same order as the names.
+      if (listed.length > 1) {
+        el.innerHTML = `<div class="price-group">${listed.map((a, i) => {
+          const p = prices.map.get(a.id);
+          const isBest = !!best && best.alt === a;
+          const title = p
+            ? `${a.name}${isBest ? " (cheapest)" : ""}: about ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""} on the ${CONFIG.prices.label}${p.qty ? `, ${p.qty} listed` : ""}. Opens the live price page.`
+            : `${a.name}: no ${CONFIG.prices.label} listing right now. Opens the live price page.`;
+          return `${i ? '<span class="pg-or">or</span>' : ""}<a class="price-link pg-row${isBest ? " best" : ""}${p ? "" : " empty"}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(title)}">
+            <span class="pl-amt">${p ? moneyHtml(p.value * n) : "no listing"}</span>${ahStub}</a>`;
+        }).join("")}</div>`;
+        continue;
       }
 
       if (!best) {
