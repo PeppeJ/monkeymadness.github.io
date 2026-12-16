@@ -606,3 +606,5 @@ details.howto .legend { margin-top: 4px; }
   .raid-side .raid-links { flex: 1; }
   .raid-count .cd-val { font-size: 19px; }
 }
+.section.no-head { margin-top: 26px; }
+.section.no-head > .desc:first-child { margin-top: 0; }

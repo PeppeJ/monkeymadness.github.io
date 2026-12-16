@@ -349,22 +349,22 @@
     </li>`;
   }
 
-  function sectionHtml(s, { kicker = "", id, title, icon }) {
+  function sectionHtml(s, { kicker = "", id, title, icon, head = true }) {
     const c = classColor(s.name) || classColor(title || "");
     const tiers = CONFIG.tiers.filter((t) => s.tiers[t].length).map((t) => `
       <div class="tier tier-${slug(t)}">
         <h3><span class="tier-name">${esc(t)}</span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span><span class="tier-count" data-tier-count></span></h3>
         <ul class="items">${s.tiers[t].map(itemHtml).join("")}</ul>
       </div>`).join("");
-    return `<section class="section" id="${id}" data-section ${c ? `style="--c:${c}"` : ""}>
-      <div class="section-head">
+    return `<section class="section${head ? "" : " no-head"}" id="${id}" data-section ${c ? `style="--c:${c}"` : ""}>
+      ${head ? `<div class="section-head">
         ${icon ? `<img class="section-ico" src="${esc(icon)}" alt="" ${imgFallback}>` : ""}
         <div class="section-title">
           ${kicker ? `<div class="kicker">${esc(kicker)}</div>` : ""}
           <h2>${esc(title || s.name)}</h2>
         </div>
         <span class="count" data-count></span>
-      </div>
+      </div>` : ""}
       ${s.desc ? `<p class="desc">${esc(s.desc)}</p>` : ""}
       ${tiers || (s.desc ? "" : '<p class="empty">Nothing listed yet.</p>')}
     </section>`;
@@ -505,7 +505,7 @@
             <span class="p-count"><b data-p-done>0</b> / <span data-p-total>0</span></span>
           </div>`).join("")}
       </div>
-      ${sectionHtml(merged, { id: "sec-your-list", title: `${title} list`, kicker: `${r.name}${s ? " · " + s.name : ""}`, icon: s ? specIcon(s) : roleIcon(r.name) })}
+      ${sectionHtml(merged, { id: "sec-your-list", title: `${title} list`, head: false })}
       ${raidSecs.map((x) => sectionHtml(x, { id: `raid-${x.slug}`, kicker: CONFIG.raidWideRole, title: x.name, icon: roleIcon(CONFIG.raidWideRole) })).join("")}
       ${hasEngSection ? `<label class="eng-toggle"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}> I have Engineering (show sappers, dynamite and target dummies)</label>` : ""}`;
 
