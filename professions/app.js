@@ -56,9 +56,9 @@
     if (q) list = list.filter((m) => m.name.toLowerCase().includes(q) || m.class.toLowerCase().includes(q));
     const top = (m) => Math.max(...m.professions.filter((p) => prof === "All" || p.name === prof).map((p) => p.skill), 0);
     list.sort((a, b) => top(b) - top(a) || a.name.localeCompare(b.name));
+    const hits = renderHits();
     $("[data-list]").innerHTML = list.length ? list.map(memberCard).join("")
-      : `<p class="raids-empty">${q ? "No member matches. The recipe search above may still find something." : "Nobody here yet."}</p>`;
-    renderHits();
+      : hits ? "" : `<p class="raids-empty">${q ? "No member or recipe matches." : "Nobody here yet."}</p>`;
     if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
   }
 
@@ -66,20 +66,21 @@
   function renderHits() {
     const el = $("[data-hits]");
     const q = query.trim().toLowerCase();
-    if (q.length < 3) { el.innerHTML = ""; return; }
+    if (q.length < 3) { el.innerHTML = ""; return 0; }
     const hits = [];
     for (const [id, list] of D.crafters) {
       const n = D.names[id]?.n || "";
       if (n.toLowerCase().includes(q) && (prof === "All" || list.some((c) => c.prof === prof))) hits.push([id, list]);
     }
     hits.sort((a, b) => (D.names[a[0]].n).localeCompare(D.names[b[0]].n));
-    if (!hits.length) { el.innerHTML = ""; return; }
+    if (!hits.length) { el.innerHTML = ""; return 0; }
     el.innerHTML = `<section class="hits"><h2 class="craft-sub-head">Recipes matching “${esc(query.trim())}” <small>${hits.length}</small></h2>
       <ul class="hit-list">${hits.slice(0, 30).map(([id, list]) => {
         const r = D.names[id];
         return `<li><a class="wh hit-item rq${r.q}" href="${wowhead(id)}" target="_blank" rel="noopener">${img(r.i, 22)}<span>${esc(r.n)}</span></a>
           <span class="hit-who">${list.map((c) => `<a href="#m-${esc(c.member?.slug || "")}" class="who" style="--cc:${G.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}</a>`).join("")}</span></li>`;
       }).join("")}</ul>${hits.length > 30 ? `<p class="craft-meta">…and ${hits.length - 30} more. Type more of the name.</p>` : ""}</section>`;
+    return hits.length;
   }
 
   function chips() {
