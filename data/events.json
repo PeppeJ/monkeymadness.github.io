@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T20:59:44.041Z",
+  "updated": "2026-12-17T01:34:25.344Z",
   "serverId": "1567892877030326392",
   "events": [
     {
@@ -15,6 +15,20 @@
       "image": null,
       "softres": null,
       "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1581791421151715349"
+    },
+    {
+      "id": "1582885746896011405",
+      "title": "The Barrow Deeps (10man)",
+      "description": "",
+      "start": 1798052400,
+      "end": 1798063200,
+      "close": 1798052400,
+      "leader": "Peppski Kong",
+      "signUps": 7,
+      "color": "#d1d339",
+      "image": null,
+      "softres": null,
+      "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1582885746896011405"
     }
   ]
 }
