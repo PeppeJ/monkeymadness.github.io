@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:04:00.154Z",
+ "updated": "2026-12-17T11:58:14.748Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -360,7 +360,7 @@
   {
    "name": "Sogeking Nakama",
    "slug": "sogeking-nakama",
-   "level": 59,
+   "level": 60,
    "rank": 1,
    "class": "Hunter",
    "classSlug": "hunter",
@@ -568,7 +568,7 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 187,
+     "skill": 188,
      "max": 225
     },
     {
@@ -863,7 +863,7 @@
   {
    "name": "Telegrab Sama",
    "slug": "telegrab-sama",
-   "level": 53,
+   "level": 55,
    "rank": 2,
    "class": "Warlock",
    "classSlug": "warlock",
@@ -1565,7 +1565,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 26,
+   "level": 28,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1582,7 +1582,7 @@
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 166,
+     "skill": 167,
      "max": 225
     },
     {
