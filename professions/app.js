@@ -16,7 +16,7 @@
   };
 
   let D = null;
-  let prof = "All", query = "";
+  let query = "";
 
   function members() {
     return D.guild.members.filter((m) => m.professions.some((p) => p.skill >= G.MIN_SKILL));
@@ -53,13 +53,12 @@
     const pool = members().filter((m) => !q || m.name.toLowerCase().includes(q) || m.class.toLowerCase().includes(q));
     const groups = new Map();
     for (const m of pool) for (const p of m.professions) {
-      if (prof !== "All" && p.name !== prof) continue;
       if (!groups.has(p.name)) groups.set(p.name, []);
       groups.get(p.name).push([m, p]);
     }
     const names = [...groups.keys()].sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
     const hits = renderHits();
-    const forceOpen = !!q || prof !== "All"; // a search or a single profession shows its rows straight away
+    const forceOpen = !!q; // a search shows its rows straight away
     const html = names.map((n) => {
       const rows = groups.get(n).sort((a, b) => b[1].skill - a[1].skill || a[0].name.localeCompare(b[0].name));
       const top = rows.filter(([, p]) => p.skill >= G.MIN_SKILL).length;
@@ -88,8 +87,8 @@
   // Open the group that holds a member row and bring the row into view
   function reveal(id) {
     let row = document.getElementById(id);
-    if (!row && (query || prof !== "All")) { // hidden by the search or a filter: clear them and try again
-      query = ""; prof = "All"; $("[data-search]").value = ""; chips(); render();
+    if (!row && query) { // hidden by the search: clear it and try again
+      query = ""; $("[data-search]").value = ""; render();
       row = document.getElementById(id);
     }
     if (!row) return;
@@ -107,7 +106,7 @@
     const hits = [];
     for (const [id, list] of D.crafters) {
       const n = D.names[id]?.n || "";
-      if (n.toLowerCase().includes(q) && (prof === "All" || list.some((c) => c.prof === prof))) hits.push([id, list]);
+      if (n.toLowerCase().includes(q)) hits.push([id, list]);
     }
     hits.sort((a, b) => (D.names[a[0]].n).localeCompare(D.names[b[0]].n));
     if (!hits.length) { el.innerHTML = ""; return 0; }
@@ -118,12 +117,6 @@
           <span class="hit-who">${list.map((c) => `<a href="#${c.member ? rowId(c.prof, c.member.slug) : ""}" data-reveal class="who" style="--cc:${G.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}</a>`).join("")}</span></li>`;
       }).join("")}</ul>${hits.length > 30 ? `<p class="craft-meta">…and ${hits.length - 30} more. Type more of the name.</p>` : ""}</section>`;
     return hits.length;
-  }
-
-  function chips() {
-    const present = new Set(members().flatMap((m) => m.professions.map((p) => p.name)));
-    const list = ["All", ...Object.keys(G.PROF_ICONS).filter((p) => present.has(p))];
-    $("[data-chips]").innerHTML = list.map((p) => `<button type="button" class="chip${p === prof ? " on" : ""}" data-chip="${esc(p)}" aria-pressed="${p === prof}">${p !== "All" ? img(G.PROF_ICONS[p], 16) : ""}${esc(p)}</button>`).join("");
   }
 
   // Recipe list panel
@@ -152,13 +145,12 @@
   function closePanel() { $("[data-panel]").hidden = true; document.body.classList.remove("panel-open"); }
 
   function bind() {
-    $("[data-chips]").addEventListener("click", (e) => { const b = e.target.closest("[data-chip]"); if (!b) return; prof = b.dataset.chip; chips(); render(); });
     $("[data-search]").addEventListener("input", (e) => { query = e.target.value; render(); });
     $("[data-list]").addEventListener("click", (e) => { const b = e.target.closest("button[data-member]"); if (b) openPanel(b.dataset.member, b.dataset.prof); });
     // remember which groups were opened by hand, so re-renders (filter, search) keep them open
     $("[data-list]").addEventListener("toggle", (e) => {
       const d = e.target; if (!d.matches?.("[data-prof-group]")) return;
-      if (!query.trim() && prof === "All") d.open ? opened.add(d.dataset.profGroup) : opened.delete(d.dataset.profGroup);
+      if (!query.trim()) d.open ? opened.add(d.dataset.profGroup) : opened.delete(d.dataset.profGroup);
       syncToggle();
     }, true);
     $("[data-toggle-all]").addEventListener("click", () => {
@@ -184,7 +176,7 @@
     $("[data-footer]").innerHTML = `<p>Want your recipes listed? Install <a href="https://www.curseforge.com/wow/addons/recipe-registry" target="_blank" rel="noopener">Recipe Registry</a> and open each profession window once; the addon shares it with the guild, and the next upload brings it here.</p>`;
     const q0 = new URLSearchParams(location.search).get("q");
     if (q0) { query = q0; $("[data-search]").value = q0; }
-    chips(); bind(); render();
+    bind(); render();
     if (location.hash.startsWith("#p-")) reveal(location.hash.slice(1));
     else if (location.hash.startsWith("#m-")) { // old member links: search for that member instead
       const m = D.guild.members.find((x) => x.slug === location.hash.slice(3));
