@@ -55,7 +55,8 @@
   let data = null;               // recipes.json
   let guild = null;              // MMGuild data: who in the guild knows which recipe
   const prices = { map: new Map(), at: 0, ready: false };
-  const prefs = Object.assign({ prof: "All", worth: false, sort: "save", closed: [] }, store.get(CONFIG.prefsKey, {}));
+  const prefs = Object.assign({ prof: "All", worth: false, sort: "name", closed: [] }, store.get(CONFIG.prefsKey, {}));
+  if (!prefs.sortPicked) prefs.sort = "name"; // Name is the default unless the visitor picked a sort themselves
   let query = "";
 
   async function loadRecipes() {
@@ -206,7 +207,7 @@
   const crafterList = (id) => guild?.crafters.get(+id) || [];
   const HAMMER = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.1 1.3 9.3 4.5l-1.1 1.1 1.4 1.4-1.1 1.1-1.4-1.4-5 5a.9.9 0 0 1-1.3-1.3l5-5L4.4 4l1.1-1.1-.6-.6zM9 8.4l5.6 5.6a.9.9 0 0 1-1.3 1.3L7.7 9.7z"/></svg>';
   // A crafter's name as a button that copies it, ready for /w in game
-  const copyBtn = (c) => `<button type="button" class="who gc-name" data-copy="${esc(c.name)}" title="Copy “${esc(c.name)}” to whisper them in game${c.skill ? ` (${esc(c.prof)} ${c.skill})` : ""}" style="--cc:${window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}${c.skill ? ` <small>${c.skill}</small>` : ""}</button>`;
+  const copyBtn = (c) => `<button type="button" class="who gc-name" data-copy="/w ${esc(c.name)} " title="Copy “/w ${esc(c.name)}” to whisper them in game${c.skill ? ` (${esc(c.prof)} ${c.skill})` : ""}" style="--cc:${window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}${c.skill ? ` <small>${c.skill}</small>` : ""}</button>`;
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch {
       const t = Object.assign(document.createElement("textarea"), { value: text }); t.style.cssText = "position:fixed;opacity:0";
@@ -218,7 +219,7 @@
     const who = crafterList(r.id);
     if (!who.length) return guild ? `<div class="bd-crafters"><span class="bd-label">Guild crafters</span><span class="bd-hint">Nobody has shared this recipe yet (Recipe Registry addon).</span></div>` : "";
     return `<div class="bd-crafters"><span class="bd-label">Guild crafters</span>${who.map(copyBtn).join("")}
-      <a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}">See on Professions ↗</a><span class="bd-hint">Click a name to copy it.</span></div>`;
+      <a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}">See on Professions ↗</a><span class="bd-hint">Click a name to copy a whisper to them.</span></div>`;
   }
 
   function breakdownHtml(r) {
@@ -373,7 +374,7 @@
     const worth = $("[data-worth]"); worth.checked = prefs.worth;
     worth.addEventListener("change", () => { prefs.worth = worth.checked; store.set(CONFIG.prefsKey, prefs); render(); });
     const sort = $("[data-sort]"); sort.value = prefs.sort;
-    sort.addEventListener("change", () => { prefs.sort = sort.value; store.set(CONFIG.prefsKey, prefs); render(); });
+    sort.addEventListener("change", () => { prefs.sort = sort.value; prefs.sortPicked = true; store.set(CONFIG.prefsKey, prefs); render(); });
     $("[data-search]").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
     // Mouse: the breakdown shows on hover, so clicks don't pin it.
     // Touch: tap a row to open it, tap it again, the ×, or anywhere else to close it.
