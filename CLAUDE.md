@@ -57,6 +57,8 @@ When two pages could look different, pick the **more compact** option or the one
 - **Groups:** `<details class="craft-group">` with `summary.craft-group-head` (chevron, 26px icon, name, then the
   stats in a `<small>` right after the name, not pushed to the right). Sub-groups use `craft-sub`.
   Professions groups start folded; offer an "Expand all / Collapse all" button when there are many groups.
+  Group stats are counts only (items, members, recipe lists, how many are cheaper to craft); no "best skill"
+  figure, since the top people are assumed to be at max level.
 - **Rows:** white card, 1px `--line` border, 10px radius, `--shadow`, padding `6px 12px`. A coloured 4px left
   border marks something (class colour for a person, green for "guild can craft").
 - **Highlighting a winner:** green (`--done`, `--done-soft` background, a small uppercase tag). Don't add extra

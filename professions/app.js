@@ -65,11 +65,10 @@
     const html = names.map((n) => {
       const rows = groups.get(n).sort((a, b) => b[1].skill - a[1].skill || a[0].name.localeCompare(b[0].name));
       const lists = G.CRAFTING.includes(n) ? rows.filter(([m]) => known(m, n)).length : 0;
-      const best = rows[0][1].skill;
       return `<details class="craft-group prof-group" data-prof-group="${esc(n)}"${forceOpen || opened.has(n) ? " open" : ""}>
         <summary class="craft-group-head"><span class="chev" aria-hidden="true"></span>${img(G.PROF_ICONS[n], 26)}<span>${esc(n)}</span>
           ${KIND[n] ? `<span class="pg-kind">${KIND[n]}</span>` : ""}
-          <small class="pg-stats"><b>${rows.length}</b> member${rows.length === 1 ? "" : "s"} · best ${best}${lists ? ` · ${lists} recipe list${lists === 1 ? "" : "s"}` : ""}</small></summary>
+          <small class="pg-stats"><b>${rows.length}</b> member${rows.length === 1 ? "" : "s"}${lists ? ` · ${lists} recipe list${lists === 1 ? "" : "s"}` : ""}</small></summary>
         <ul class="prow-list">${rows.map(([m, p]) => memberRow(m, p)).join("")}</ul>
       </details>`;
     }).join("");
