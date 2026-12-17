@@ -844,7 +844,7 @@ details[open] > summary > .chev { transform: rotate(45deg); }
 .pg-stats b { color: var(--done); }
 .prow-list { list-style: none; margin: 0 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 6px 10px; }
 .prow {
-  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(40px, 1fr) 62px 140px; align-items: center; gap: 12px;
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(36px, .8fr) 62px 140px; align-items: center; gap: 12px;
   padding: 7px 12px; border: 1px solid var(--line); border-left: 4px solid var(--cc); border-radius: 10px; background: var(--bg);
   font-size: 13.5px; scroll-margin-top: calc(var(--topbar-h) + 20px);
 }
