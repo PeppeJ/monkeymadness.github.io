@@ -334,14 +334,16 @@
       : first.id
         ? `<a class="icon" href="${CONFIG.wowhead(first.id)}" target="_blank" rel="noopener" tabindex="-1">${imgOf(first, 40)}</a>`
         : `<span class="icon">${imgOf(first, 40)}</span>`;
-    // Alternatives: one per line, each extra one led by an OR label and its own small icon.
-    const src = it.from ? `<span class="src" title="Specific to ${esc(it.from)}">${esc(it.from)}</span>` : "";
+    // Alternatives: one per line, every line but the last ending in an OR label.
+    // Spec-specific items get a small spec icon instead of a text tag
+    const src = it.from ? (it.fromIcon
+      ? `<img class="src" src="${esc(it.fromIcon)}" alt="${esc(it.from)} only" title="For ${esc(it.from)}" width="16" height="16" ${imgFallback}>`
+      : `<span class="src" title="For ${esc(it.from)}">${esc(it.from)}</span>`) : "";
     const names = it.alts.map((a, i) => {
-      const mini = multi ? `<span class="mini">${imgOf(a, 20)}</span>` : "";
       const name = a.id
-        ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${mini}${esc(a.name)}</a>`
-        : `<span class="missing" title="Add this item to the Guild Items tab">${mini}${esc(a.name)}</span>`;
-      return `<span class="alt"${a.id ? ` data-alt="${a.id}"` : ""}>${i ? '<span class="or">or</span>' : ""}${name}${multi && i === 0 ? src : ""}</span>`;
+        ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
+        : `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>`;
+      return `<span class="alt"${a.id ? ` data-alt="${a.id}"` : ""}>${name}${multi && i === 0 ? src : ""}${i < it.alts.length - 1 ? '<span class="or">or</span>' : ""}</span>`;
     }).join("");
     const qty = it.qty
       ? `<div class="qty" title="Keep this many in your bags"><b>×${it.qty.n}</b>${it.qty.label ? `<small>${esc(it.qty.label)}</small>` : ""}</div>`
@@ -477,7 +479,7 @@
       name: title, slug: "your-list", essentials: false, role: r,
       desc: [s && s.desc && !/^nothing extra/i.test(s.desc) ? s.desc : ""].filter(Boolean).join(" "),
       tiers: Object.fromEntries(CONFIG.tiers.map((t) => [t, parts.flatMap((p) =>
-        p.tiers[t].map((it) => (p.essentials || !s ? it : { ...it, from: s.name })))])),
+        p.tiers[t].map((it) => (p.essentials || !s ? it : { ...it, from: s.name, fromIcon: specIcon(s) })))])),
     };
     const sections = [merged];
     document.title = `${title} · Raid Consumables`;
