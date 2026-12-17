@@ -9,17 +9,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=35">
+  <link rel="stylesheet" href="../assets/style.css?v=36">
   <!-- Wowhead tooltips: hover an item for the in-game tooltip -->
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
   <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
-  <script src="app.js?v=20" defer></script>
+  <script src="../assets/guild-data.js?v=26" defer></script>
+  <script src="../assets/craft-cost.js?v=1" defer></script>
+  <script src="app.js?v=21" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
     <a class="brand" href="../">
       <img class="brand-crest" src="../assets/crest.png" alt="" width="34" height="34">
       <span class="brand-text"><span class="brand-guild" data-guild></span><span class="brand-title">Raid Consumables</span></span>
@@ -33,14 +32,6 @@
   </header>
 
   <div class="layout">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-filter">
-        <input type="search" placeholder="Filter" aria-label="Filter the menu" data-filter>
-      </div>
-      <nav class="tree" data-tree aria-label="Roles and specs"></nav>
-    </aside>
-    <div class="scrim" data-scrim></div>
-
     <main class="main" id="main" tabindex="-1">
       <div class="content" data-content>
         <div class="loading">Loading the list…</div>

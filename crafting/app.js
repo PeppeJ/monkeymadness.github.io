@@ -60,12 +60,7 @@
   if (!prefs.sortPicked) prefs.sort = "name"; // Name is the default unless the visitor picked a sort themselves
   let query = "";
 
-  async function loadRecipes() {
-    const bucket = Math.floor(Date.now() / 600000); // Pages caches for 10 minutes
-    const res = await fetch(`${CONFIG.recipesUrl}?b=${bucket}`, { cache: "no-cache" });
-    if (!res.ok) throw new Error(`recipes.json: HTTP ${res.status}`);
-    return res.json();
-  }
+  const loadRecipes = () => window.MMCraft.load("../");
 
   async function loadPrices(ids) {
     const P = CONFIG.prices;
@@ -98,37 +93,11 @@
   }
 
   // ------------------------------------------------------------------ pricing
-  const item = (id) => data.items[id] || { n: `Item ${id}`, i: "inv_misc_questionmark", src: [], buy: 0, sp: [] };
-  // Wowhead lists a vendor for some herbs and drops that only a limited-stock NPC sells (or that
-  // nobody really sells), so a vendor price only counts as "always available" for items that come
-  // from vendors and aren't also dropped, gathered, mined or skinned (vials, spices, water...).
-  const vendorPrice = (id) => { const it = item(id); return it.src?.includes(5) && it.buy > 0 ? it.buy : 0; };
-  const trustedVendor = (id) => { const s = item(id).src || []; return s.includes(5) && ![2, 17, 19, 23].some((x) => s.includes(x)); };
   const ahPrice = (id) => prices.map.get(+id)?.value || 0;
-
-  /** Cheapest way to get one of a reagent: AH, vendor, or (if neither) crafting it. */
-  function unitCost(id, depth = 0) {
-    const ah = ahPrice(id), vendor = vendorPrice(id);
-    if (vendor && trustedVendor(id) && (!ah || vendor <= ah)) return { value: vendor, how: "Vendor" };
-    if (ah) return { value: ah, how: "AH" };
-    if (vendor) return { value: vendor, how: "Vendor" }; // limited-stock vendor, only when the AH has none
-    const sp = item(id).sp?.[0];
-    if (sp && depth < 3) {
-      const c = craftCost(sp[3], sp[1], sp[2], depth + 1);
-      if (c.complete) return { value: c.perItem, how: "Crafted", sub: c };
-    }
-    return { value: 0, how: "none" };
-  }
-
-  function craftCost(reagents, min, max, depth = 0) {
-    const lines = reagents.map(([id, count]) => {
-      const u = unitCost(id, depth);
-      return { id, count, unit: u.value, how: u.how, total: u.value * count };
-    });
-    const perCraft = lines.reduce((s, l) => s + l.total, 0);
-    const makes = ((min || 1) + (max || min || 1)) / 2;
-    return { lines, perCraft, makes, min: min || 1, max: max || min || 1, perItem: perCraft / makes, complete: lines.every((l) => l.unit > 0) };
-  }
+  let C = null; // MMCraft.calc(data, ahPrice), set once recipes.json has loaded
+  const item = (id) => C.item(id);
+  const vendorPrice = (id) => C.vendorPrice(id);
+  const trustedVendor = (id) => C.trustedVendor(id);
 
   function recipeCost(recipeId) {
     if (!recipeId) return null;
@@ -146,23 +115,15 @@
   /** Everything the row and breakdown need for one consumable. */
   function analyse(id) {
     const it = item(id);
-    const craft = data.crafts[id];
-    const ah = ahPrice(id);
-    const r = { id, name: it.n, icon: it.i, q: it.q, ah, craft: null, prof: "Not craftable", verdict: "none", saving: 0, pct: 0 };
-    if (!craft) {
+    const cmp = C.compare(id);
+    const r = { id, name: it.n, icon: it.i, q: it.q, ah: cmp.ah, craft: cmp.craft, prof: cmp.prof, verdict: cmp.verdict, saving: cmp.saving, pct: cmp.pct };
+    if (!cmp.info) {
       r.vendor = trustedVendor(id) ? vendorPrice(id) : 0;
       r.origin = it.src?.includes(5) ? "Sold by vendors" : it.src?.includes(4) ? "Quest reward" : it.src?.includes(2) ? "Drops in the world" : "Can't be crafted";
       return r;
     }
-    r.prof = data.professions[craft.skill] || "Other";
-    r.craftInfo = craft;
-    r.craft = craftCost(craft.reagents, craft.min, craft.max);
-    r.recipe = recipeCost(craft.recipe);
-    if (!r.craft.complete) { r.verdict = ah ? "buy-missing" : "unknown"; return r; }
-    if (!ah) { r.verdict = "craft-only"; return r; }
-    r.saving = ah - r.craft.perItem;
-    r.pct = r.saving / ah;
-    r.verdict = r.saving > 0 ? "craft" : "buy";
+    r.craftInfo = cmp.info;
+    r.recipe = recipeCost(cmp.info.recipe);
     return r;
   }
 
@@ -402,6 +363,7 @@
   async function start() {
     try {
       data = await loadRecipes();
+      C = window.MMCraft.calc(data, ahPrice);
     } catch (err) {
       $("[data-list]").innerHTML = `<p class="raids-empty">The recipe list couldn't be loaded (${esc(err.message)}). Try again in a minute.</p>`;
       return;

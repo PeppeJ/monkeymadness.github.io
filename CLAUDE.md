@@ -20,7 +20,7 @@ commit**, without being asked:
 | Page | Folder | What it is |
 |---|---|---|
 | Home | `/` | Hero, upcoming raids (Raid-Helper), page cards |
-| Raid Consumables | `consumables/` | Docs layout: spec outliner left, list, "on this page" right |
+| Raid Consumables | `consumables/` | Spec list with an "on this page" column on the right (no left sidebar), 1180px wide |
 | Craft or Buy | `crafting/` | Every consumable: AH price, craft cost, guild crafters |
 | Professions | `professions/` | Members with 225+ in a profession, grouped by profession, with recipe lists |
 
@@ -63,6 +63,15 @@ When two pages could look different, pick the **more compact** option or the one
   border marks something (class colour for a person, green for "guild can craft").
 - **Highlighting a winner:** green (`--done`, `--done-soft` background, a small uppercase tag). Don't add extra
   text bubbles when a highlight or a column already says it.
+- **Buy or craft:** wherever a consumable's price shows, the auction house price **always** shows (some players
+  just buy). Green marks the cheaper way: the AH button turns green when buying wins; when crafting wins, a green
+  `craft-line` ("CRAFT", reagent cost, crafter) sits right under the price it beats and links to Professions
+  (`?q=<item name>`), or to Craft or Buy (`#item-<id>`) when no guild crafter is known. Both pages use the same
+  maths from `assets/craft-cost.js` (`MMCraft`); never copy the calculation into a page.
+- **No left sidebars or outliners.** Navigation is the top bar, breadcrumbs and in-page controls.
+- **Dropdowns with icons:** a native `<select>` can't show images, so pickers whose options have icons (the spec
+  switcher) use the `spec-pick` button + menu: 20px icons, grouped with small uppercase group labels, current
+  option in `--accent-soft`, arrow keys, Escape and a click outside close it. Plain text options can stay `<select>`.
 - **Small labels:** column headers and mobile cell labels are 10.5–11px, 700 weight, uppercase, `.05–.06em` spacing,
   `--text-3`.
 - **Chips for people:** `.who` with `--cc` set to the class colour from `MMGuild.CLASS_COLORS`.
@@ -88,12 +97,14 @@ Raid-Helper, the armory and Recipe Registry where used.
 - Prices: Umbral Market, `region=eu&set=B&faction=alliance`, cached 60 min in `localStorage`.
 - Guild roster and profession levels: `data/guild.json` (armory, daily). Recipes people know:
   `data/known-recipes.json` and `data/recipe-names.json` (Recipe Registry upload). Crafting data: `data/recipes.json`.
-  Load guild data through `assets/guild-data.js` (`MMGuild.load()`), don't fetch it again per page.
+  Load guild data through `assets/guild-data.js` (`MMGuild.load()`) and recipes through `assets/craft-cost.js`
+  (`MMCraft.load()`); don't fetch them again per page. A page that compares buying and crafting needs AH prices
+  for every reagent in `recipes.json` too, not only for its own items.
 - Never put API keys or tokens in the site, the repo or the chat. Secrets go in GitHub Actions secrets.
 
 ## Shipping a change
 
-1. Bump the `?v=` number on every `style.css`, `app.js` and `guild-data.js` link you changed, on **every** page
-   that loads it (Pages caches for 10 minutes).
+1. Bump the `?v=` number on every `style.css`, `app.js`, `guild-data.js` and `craft-cost.js` link you changed, on
+   **every** page that loads it (Pages caches for 10 minutes).
 2. Check the page at desktop (about 1300px) and phone (390px) widths, light and dark, with no console errors.
 3. Push to `main`, wait for the Pages build to finish, then look at the live page on raid.peppej.se.

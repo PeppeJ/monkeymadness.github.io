@@ -76,7 +76,7 @@
     ],
     keys: {
       checked: "raid-consumables:checked:v1",
-      prices: "raid-consumables:prices:v1",
+      prices: "raid-consumables:prices:v2",
       spec: "raid-consumables:spec:v1",          // last picked spec ("role/spec")
       roleSpec: "raid-consumables:role-spec:v1", // last picked spec per role
       engineer: "raid-consumables:engineer:v1",
@@ -256,7 +256,8 @@
     if (!P.enabled || !ids.length) return;
     const cacheId = `${P.region}/${P.set}/${P.faction}`;
     const cached = store.get(CONFIG.keys.prices);
-    if (cached && cached.id === cacheId && Date.now() - cached.at < P.cacheMinutes * 60000) {
+    const fresh = cached && cached.id === cacheId && Date.now() - cached.at < P.cacheMinutes * 60000;
+    if (fresh && ids.every((id) => cached.ids?.includes(id))) {
       prices.map = new Map(cached.rows); prices.at = cached.at; prices.ready = true; return;
     }
     try {
@@ -273,7 +274,7 @@
         if (value > 0) rows.push([id, { value, qty: +get(row, "qty") || 0 }]);
       }
       prices.map = new Map(rows); prices.at = Date.now(); prices.ready = true;
-      store.set(CONFIG.keys.prices, { id: cacheId, at: prices.at, rows });
+      store.set(CONFIG.keys.prices, { id: cacheId, at: prices.at, ids, rows });
     } catch (err) {
       console.info("Auction house prices unavailable:", err.message);
       if (cached && cached.id === cacheId) { prices.map = new Map(cached.rows); prices.at = cached.at; prices.ready = true; }
@@ -290,13 +291,43 @@
     return best;
   }
 
+  // ------------------------------------------------------------------ crafting (shared with Craft or Buy)
+  let craftCalc = null; // MMCraft.calc(recipes.json, AH price) once both have loaded
+  let guild = null;     // MMGuild data: who in the guild knows which recipe
+  const HAMMER = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M6.1 1.3 9.3 4.5l-1.1 1.1 1.4 1.4-1.1 1.1-1.4-1.4-5 5a.9.9 0 0 1-1.3-1.3l5-5L4.4 4l1.1-1.1-.6-.6zM9 8.4l5.6 5.6a.9.9 0 0 1-1.3 1.3L7.7 9.7z"/></svg>';
+
+  /** The cheapest alternative to craft, from reagents at AH or vendor prices: { alt, value } or null. */
+  function craftPick(it) {
+    if (!craftCalc) return null;
+    let best = null;
+    for (const a of it.alts) {
+      if (!a.id) continue;
+      const c = craftCalc.compare(a.id);
+      if (c.craft?.complete && (!best || c.craft.perItem < best.value)) best = { alt: a, value: c.craft.perItem };
+    }
+    return best;
+  }
+
+  /** Green line under the AH price when crafting is cheaper: links to the guild's crafters for it. */
+  function craftLineHtml(craft, buy, n) {
+    const who = guild?.crafters.get(craft.alt.id) || [];
+    const total = craft.value * n;
+    const saving = buy ? (buy.value - craft.value) * n : 0;
+    const whoText = who.length === 1 ? who[0].name : who.length ? `${who.length} crafters` : "no guild crafter yet";
+    const href = who.length ? `../professions/?q=${encodeURIComponent(craft.alt.name)}` : `../crafting/#item-${craft.alt.id}`;
+    const title = `Cheaper to craft ${craft.alt.name}: about ${moneyText(total)}${n > 1 ? ` for ${n} (${moneyText(craft.value)} each)` : ""} in reagents`
+      + (buy ? `, ${moneyText(saving)} less than the auction house` : ", and it isn't on the auction house right now") + ". "
+      + (who.length ? `Guild crafters: ${who.map((c) => c.name).join(", ")}. Opens Professions.` : "Nobody in the guild has shared this recipe yet. Opens Craft or Buy.");
+    return `<a class="craft-line${who.length ? "" : " nobody"}" href="${href}" title="${esc(title)}">
+      <span class="cl-tag">${HAMMER}Craft</span>${moneyHtml(total)}<span class="cl-who">${esc(whoText)}</span></a>`;
+  }
+
   // ------------------------------------------------------------------ state
   const state = {
     model: null, source: "", generated: "",
     checked: new Set(store.get(CONFIG.keys.checked, [])),
     roleSpec: store.get(CONFIG.keys.roleSpec, {}),
     engineer: !!store.get(CONFIG.keys.engineer, false),
-    open: new Set(),
     page: null, // { role, spec, items: [...] } for the current spec page
   };
   const saveChecked = () => store.set(CONFIG.keys.checked, [...state.checked]);
@@ -379,32 +410,6 @@
     </section>`;
   }
 
-  function renderSidebar(active) {
-    const { roles } = state.model;
-    const filter = norm($("[data-filter]").value);
-    let html = `<a class="node${!active.role ? " active" : ""}" href="#/">Pick your spec</a><div class="tree-label">Roles</div>`;
-    for (const r of roles) {
-      const isActive = active.role === r.slug;
-      const open = isActive || state.open.has(r.slug) || !!filter;
-      const roleMatch = !filter || norm(r.name).includes(filter);
-      const specHits = r.specs.filter((s) => !filter || roleMatch || norm(s.name).includes(filter));
-      if (filter && !roleMatch && !specHits.length) continue;
-      html += `<div class="group${open ? " open" : ""}" data-group="${r.slug}">
-        <div class="role-row">
-          <button class="twisty" type="button" aria-label="Show ${esc(r.name)} specs" aria-expanded="${open}" data-twisty="${r.slug}">
-            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <a class="node${isActive && !active.sec ? " active" : ""}" href="#/${r.slug}">
-            <img class="role-ico" src="${esc(roleIconFor(r))}" alt="" ${imgFallback}>${esc(r.name)}
-          </a>
-        </div>
-        <div class="children">${specHits.map((s) => `<a class="node${isActive && active.sec === s.slug ? " active" : ""}" href="${specHref(r, s)}">
-            <img class="spec-ico" src="${esc(specIcon(s))}" alt="" ${imgFallback}>${esc(s.name)}</a>`).join("")}</div>
-      </div>`;
-    }
-    $("[data-tree]").innerHTML = html;
-  }
-
   // ------------------------------------------------------------------ pages
   function specButton(r, s) {
     const icon = s ? specIcon(s) : roleIcon(r.name);
@@ -463,6 +468,7 @@
         <li><b>Reset checkboxes</b> in the top bar clears every tick before the next raid.</li>
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
         <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
+        <li>Green marks the cheaper way to get it. When crafting wins, a green <b>Craft</b> line shows the reagent cost and who in the guild can make it.</li>
       </ul>
     </details>`;
   }
@@ -484,13 +490,25 @@
     const sections = [merged];
     document.title = `${title} · Raid Consumables`;
 
-    const switcher = `<label class="switcher">
-        <span>Switch spec</span>
-        <select data-switch aria-label="Switch spec">
-          ${roles.map((rr) => `<optgroup label="${esc(rr.name)}">${(rr.specs.length ? rr.specs : [null]).map((ss) =>
-            `<option value="${specHref(rr, ss)}"${rr === r && ss === s ? " selected" : ""}>${esc(ss ? ss.name : rr.name)}</option>`).join("")}</optgroup>`).join("")}
-        </select>
-      </label>`;
+    // Spec switcher: a dropdown with each spec's icon (a native <select> can't show images).
+    const opt = (rr, ss) => {
+      const on = rr === r && ss === s;
+      return `<a class="sp-opt${on ? " on" : ""}" href="${specHref(rr, ss)}"${on ? ' aria-current="page"' : ""}>
+        <img src="${esc(ss ? specIcon(ss) : roleIcon(rr.name))}" alt="" ${imgFallback}><span>${esc(ss ? ss.name : rr.name)}</span></a>`;
+    };
+    const switcher = `<div class="switcher">
+        <span id="sp-label">Switch spec</span>
+        <div class="spec-pick" data-specpick>
+          <button type="button" class="sp-btn" data-sp-btn aria-haspopup="true" aria-expanded="false" aria-labelledby="sp-label sp-cur">
+            <img src="${esc(s ? specIcon(s) : roleIcon(r.name))}" alt="" ${imgFallback}><span id="sp-cur">${esc(title)}</span>
+            <svg class="sp-chev" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sp-menu" data-sp-menu hidden>
+            ${roles.map((rr) => `<div class="sp-group" role="group" aria-label="${esc(rr.name)}"><div class="sp-group-label">${esc(rr.name)}</div>
+              ${(rr.specs.length ? rr.specs : [null]).map((ss) => opt(rr, ss)).join("")}</div>`).join("")}
+          </div>
+        </div>
+      </div>`;
     const siblings = r.specs.length > 1 ? `<div class="chips" aria-label="Other ${esc(r.name)} specs">
         <span class="chips-label">Other ${esc(r.name.toLowerCase())}:</span>
         ${r.specs.filter((x) => x !== s).map((x) => `<a class="chip" href="${specHref(r, x)}"><img src="${esc(specIcon(x))}" alt="" ${imgFallback}>${esc(x.name)}</a>`).join("")}
@@ -544,14 +562,12 @@
     const active = route();
     const r = state.model.roles.find((x) => x.slug === active.role);
     if (active.role && !r) { location.hash = "#/"; return; }
-    renderSidebar(active);
     if (!r) renderPicker(null);
     else if (!active.sec) renderPicker(r);
     else {
       const s = findSpec(r, active.sec);
       if (!s && r.specs.length) { location.hash = `#/${r.slug}`; return; }
       renderSpec(r, s || null);
-      renderSidebar(active); // role icon follows the spec that was just picked
     }
     updateCounts();
     paintPrices();
@@ -559,8 +575,6 @@
     if (window.$WowheadPower && typeof window.$WowheadPower.refreshLinks === "function") {
       try { window.$WowheadPower.refreshLinks(); } catch { /* ignore */ }
     }
-    document.body.classList.remove("nav-open");
-    $(".nav-toggle").setAttribute("aria-expanded", "false");
   }
 
   // ------------------------------------------------------------------ prices, summary, counts
@@ -575,6 +589,11 @@
       const best = cheapest(it);
       const n = it.qty ? it.qty.n : 1;
       const listed = it.alts.filter((a) => a.id);
+      // Buy or craft? The AH price always shows; green marks whichever is cheaper.
+      const craft = craftPick(it);
+      const craftWins = !!craft && (!best || craft.value < best.value);
+      const buyWins = !!craft && !!best && !craftWins;
+      const craftLine = craftWins ? craftLineHtml(craft, best, n) : "";
       const ahStub = '<span class="pl-ah" aria-hidden="true">AH<i>↗</i></span>';
 
       // Mark the cheapest alternative's name.
@@ -587,27 +606,27 @@
       if (listed.length > 1) {
         el.innerHTML = `<div class="price-group">${listed.map((a, i) => {
           const p = prices.map.get(a.id);
-          const isBest = !!best && best.alt === a;
+          const isBest = !!best && best.alt === a && !craftWins;
           const title = p
             ? `${a.name}${isBest ? " (cheapest)" : ""}: about ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""} on the ${CONFIG.prices.label}${p.qty ? `, ${p.qty} listed` : ""}. Opens the live price page.`
             : `${a.name}: no ${CONFIG.prices.label} listing right now. Opens the live price page.`;
           return `${i ? '<span class="pg-or">or</span>' : ""}<a class="price-link pg-row${isBest ? " best" : ""}${p ? "" : " empty"}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(title)}">
-            <span class="pl-amt">${p ? moneyHtml(p.value * n) : "no listing"}</span>${ahStub}</a>`;
+            <span class="pl-amt">${p ? moneyHtml(p.value * n) : "no listing"}</span>${ahStub}</a>${craftWins && craft.alt === a ? craftLine : ""}`;
         }).join("")}</div>`;
         continue;
       }
 
       if (!best) {
         const a = listed[0];
-        el.innerHTML = a
+        el.innerHTML = `<div class="price-stack">${a
           ? `<a class="price-link empty" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="No ${esc(CONFIG.prices.label)} listing right now. Opens the live price page."><span class="pl-amt">no listing</span>${ahStub}</a>`
-          : '<span class="no-price">no price</span>';
+          : '<span class="no-price">no price</span>'}${craftLine}</div>`;
         continue;
       }
-      el.innerHTML = `<a class="price-link" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
-          title="${esc(best.alt.name)}: about ${moneyText(best.value * n)}${n > 1 ? ` for ${n} (${moneyText(best.value)} each)` : ""} on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}. Opens the live price page.">
+      el.innerHTML = `<div class="price-stack"><a class="price-link${buyWins ? " best" : ""}" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
+          title="${esc(best.alt.name)}: about ${moneyText(best.value * n)}${n > 1 ? ` for ${n} (${moneyText(best.value)} each)` : ""} on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}.${buyWins ? " Cheaper than crafting it." : ""} Opens the live price page.">
           <span class="pl-amt">${moneyHtml(best.value * n)}${n > 1 ? `<span class="pl-each">${moneyHtml(best.value)} each</span>` : ""}</span>${ahStub}
-        </a>`;
+        </a>${craftLine}</div>`;
     }
     paintSummary();
   }
@@ -719,7 +738,6 @@
     window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
     document.addEventListener("change", (e) => {
-      if (e.target.matches("[data-switch]")) { location.hash = e.target.value; return; }
       if (e.target.matches("[data-engineer]")) {
         state.engineer = e.target.checked; store.set(CONFIG.keys.engineer, state.engineer);
         const y = window.scrollY; render(); window.scrollTo(0, y); return;
@@ -739,13 +757,6 @@
       const li = e.target.closest(".item");
       if (li && !e.target.closest("a, input, button")) { $("input", li).click(); return; }
 
-      const tw = e.target.closest("[data-twisty]");
-      if (tw) {
-        const g = tw.closest(".group"); const open = !g.classList.contains("open");
-        g.classList.toggle("open", open); tw.setAttribute("aria-expanded", open);
-        open ? state.open.add(tw.dataset.twisty) : state.open.delete(tw.dataset.twisty);
-        return;
-      }
       const sc = e.target.closest("[data-scroll]");
       if (sc) {
         e.preventDefault();
@@ -754,15 +765,35 @@
         return;
       }
       if (e.target.closest("[data-reset]")) { resetAll(); return; }
-      if (e.target.closest(".nav-toggle")) {
-        const open = document.body.classList.toggle("nav-open");
-        $(".nav-toggle").setAttribute("aria-expanded", String(open));
-        return;
-      }
-      if (e.target.closest("[data-scrim]")) document.body.classList.remove("nav-open");
     });
 
-    $("[data-filter]").addEventListener("input", () => renderSidebar(route()));
+    // Spec switcher: open/close, arrow keys between specs, Escape or a click elsewhere closes it.
+    const menu = () => $("[data-sp-menu]");
+    const setMenu = (open, focus) => {
+      const m = menu(), btn = $("[data-sp-btn]");
+      if (!m || !btn) return;
+      m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+      if (open && focus) (m.querySelector(".sp-opt.on") || m.querySelector(".sp-opt")).focus();
+      if (open) m.querySelector(".sp-opt.on")?.scrollIntoView({ block: "nearest" });
+    };
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("[data-sp-btn]")) { setMenu(menu().hidden, false); return; }
+      if (!e.target.closest("[data-specpick]")) setMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      const m = menu();
+      if (!m) return;
+      const inPick = e.target.closest?.("[data-specpick]");
+      if (e.key === "Escape" && !m.hidden) { setMenu(false); $("[data-sp-btn]").focus(); return; }
+      if (!inPick) return;
+      if (e.target.matches("[data-sp-btn]") && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); setMenu(true, true); return; }
+      if (e.target.matches(".sp-opt") && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        const opts = [...m.querySelectorAll(".sp-opt")], i = opts.indexOf(e.target);
+        opts[(i + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length].focus();
+      }
+      if (e.key === "Tab" && !m.hidden) setMenu(false);
+    });
     document.addEventListener("toggle", (e) => {
       if (e.target.matches && e.target.matches("[data-howto]")) store.set(CONFIG.keys.howto, e.target.open);
     }, true);
@@ -794,8 +825,16 @@
     }
     renderFooter();
     render();
-    const ids = [...new Set([...state.model.items.values()].map((i) => i.id).filter(Boolean))];
-    loadPrices(ids).then(paintPrices);
+    const [recipes, g] = await Promise.all([
+      window.MMCraft ? window.MMCraft.load("../").catch(() => null) : null,
+      window.MMGuild ? window.MMGuild.load("../") : null,
+    ]);
+    guild = g;
+    const ids = [...new Set([...state.model.items.values()].map((i) => i.id).filter(Boolean)
+      .concat(recipes ? Object.keys(recipes.items).map(Number) : []))];
+    await loadPrices(ids);
+    if (recipes) craftCalc = window.MMCraft.calc(recipes, (id) => prices.map.get(+id)?.value || 0);
+    paintPrices();
   }
 
   start();
