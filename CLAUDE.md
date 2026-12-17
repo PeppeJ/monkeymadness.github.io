@@ -71,6 +71,11 @@ When two pages could look different, pick the **more compact** option or the one
     Click an AH amount to open the live AH page; the per-item price and listing count live in the tooltip.
   - **Amounts are left-aligned** and start at the same left edge in every row of the page (the price column has a
     shared minimum width), so the coins line up down the list.
+  - **Hovering the craft amount** (tap on touch; it has a dotted underline) shows a **reagent list**: each reagent's
+    icon, how many you need for the listed quantity, where it's cheapest (AH, vendor, crafted) and its cost, then
+    the total and how much more or less that is than buying. Amounts in the list are left-aligned too.
+  - Popovers on a page share one behaviour: wrap them in `[data-pop]` with a `[data-pop-btn]` trigger; hover on a
+    mouse, tap to toggle on touch, a tap elsewhere or Escape closes, and they never tick the row's checkbox.
   - When crafting wins, the craft row ends in a **crafter card**: a "Name ▾" / "3 crafters ▾" pill that opens on
     hover (mouse) or tap (touch) and lists each crafter (class-colour bar, skill, **Copy /w** button) plus
     "See on Professions →". With no known crafter it says "no guild crafter yet" and links to Craft or Buy.

@@ -365,21 +365,38 @@ a.pt-v:hover { text-decoration: underline; text-decoration-color: var(--line-str
 .pt-x { min-width: 0; font-size: 12px; }
 .cc-none { font-size: 12px; color: var(--text-3); }
 /* Crafter card: "3 crafters ▾" opens a card on hover (mouse) or tap (touch) */
-.ccw { position: relative; display: inline-block; }
+.ccw, .rgw { position: relative; display: inline-block; }
 .cc-btn {
   display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--accent);
   padding: 0 8px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); cursor: pointer; white-space: nowrap;
 }
 .cc-btn span { font-size: 9px; }
 .cc-btn:hover, .ccw.open .cc-btn { border-color: var(--accent); background: var(--accent-soft); }
-.cc-card {
-  display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 240px; padding: 8px;
+.cc-card, .rg-card {
+  display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 240px; padding: 8px; text-align: left;
   background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(16, 24, 40, .18); cursor: default;
 }
-.cc-card::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; } /* keeps the hover while moving onto the card */
-.ccw.open .cc-card { display: block; }
-@media (hover: hover) and (pointer: fine) { .ccw:hover .cc-card, .ccw:has(:focus-visible) .cc-card { display: block; } }
-.item:has(.ccw:hover), .item:has(.ccw.open), .item:has(.ccw :focus-visible) { position: relative; z-index: 6; } /* the card sits above the rows below */
+.cc-card::before, .rg-card::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; } /* keeps the hover while moving onto the card */
+[data-pop].open > .pop-card, .ccw.open .cc-card { display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .ccw:hover .cc-card, .ccw:has(:focus-visible) .cc-card, .rgw:hover .rg-card, .rgw:has(:focus-visible) .rg-card { display: block; }
+}
+.item:has([data-pop]:hover), .item:has([data-pop].open), .item:has([data-pop] :focus-visible) { position: relative; z-index: 6; } /* the card sits above the rows below */
+/* Reagent list under the craft price */
+.rg-btn { font: inherit; padding: 0; border: 0; background: none; color: inherit; cursor: help; text-decoration: underline dotted var(--line-strong); text-underline-offset: 3px; }
+.rg-card { left: 0; right: auto; width: 300px; cursor: default; }
+.rg-list { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto max-content; column-gap: 8px; row-gap: 3px; align-items: center; font-size: 12.5px; }
+.rg-ic { line-height: 0; }
+.rg-ic img { width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .45); }
+.rg-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-n b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rg-src { font-size: 10.5px; font-weight: 600; color: var(--text-3); }
+.rg-v .money { font-size: 12.5px; gap: 4px; }
+.rg-tot { grid-column: 1 / 4; margin-top: 3px; padding-top: 4px; border-top: 1px solid var(--line); font-weight: 700; font-size: 12px; }
+.rg-sum { margin-top: 3px; padding-top: 4px; border-top: 1px solid var(--line); }
+.rg-sum .money { font-weight: 700; }
+.rg-note { display: block; margin-top: 5px; font-size: 11.5px; color: var(--done); font-weight: 600; }
+.rg-note.more { color: var(--text-3); }
 .cc-h { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
 .cc-h small { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--text-2); }
 .cc-p { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 3px 0; font-size: 13px; }
@@ -499,6 +516,7 @@ body:has(.craft-page) .front-footer { max-width: 1180px; }
   .item .price { grid-column: 3; text-align: left; }
   .item .qty { grid-column: 4; }
   .cc-card { width: min(240px, calc(100vw - 60px)); }
+  .rg-card { left: -40px; width: min(290px, calc(100vw - 40px)); }
   .item .qty small { display: inline; margin-left: 4px; }
   .front { padding: calc(var(--topbar-h) + 16px) 14px 10px; }
   .hero { padding: 28px 20px; }

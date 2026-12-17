@@ -303,7 +303,7 @@
     for (const a of it.alts) {
       if (!a.id) continue;
       const c = craftCalc.compare(a.id);
-      if (c.craft?.complete && (!best || c.craft.perItem < best.value)) best = { alt: a, value: c.craft.perItem };
+      if (c.craft?.complete && (!best || c.craft.perItem < best.value)) best = { alt: a, value: c.craft.perItem, craft: c.craft };
     }
     return best;
   }
@@ -321,14 +321,33 @@
       return `<a class="cc-none" href="${href}" title="Nobody in the guild has shared this recipe yet. Opens Craft or Buy.">no guild crafter yet</a>`;
     }
     const color = (c) => window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)";
-    return `<span class="ccw" data-ccw>
-      <button type="button" class="cc-btn" aria-expanded="false" aria-haspopup="true">${esc(who.length === 1 ? who[0].name : `${who.length} crafters`)}<span aria-hidden="true">▾</span></button>
+    return `<span class="ccw" data-pop>
+      <button type="button" class="cc-btn" data-pop-btn aria-expanded="false" aria-haspopup="true">${esc(who.length === 1 ? who[0].name : `${who.length} crafters`)}<span aria-hidden="true">▾</span></button>
       <span class="cc-card" role="group" aria-label="Guild crafters">
         <span class="cc-h">Guild crafters${names.length > 1 ? `<small>${esc(craft.alt.name)}</small>` : ""}</span>
         ${who.map((c) => `<span class="cc-p" style="--cc:${color(c)}"><b>${esc(c.name)}</b><small>${c.skill || ""}</small>
           <button type="button" class="cc-copy" data-copy="/w ${esc(c.name)} " title="Copy “/w ${esc(c.name)}” to whisper them in game">Copy /w</button></span>`).join("")}
         <a class="cc-all" href="../professions/?q=${encodeURIComponent(names.join(", "))}">See on Professions →</a>
       </span>
+    </span>`;
+  }
+
+  /** Reagents for the amount you need, each with where it's cheapest and what it costs. */
+  function reagentCardHtml(craft, best, n) {
+    const c = craft.craft, crafts = n / c.makes;
+    const qty = (count) => { const q = count * crafts; return Number.isInteger(q) ? String(q) : `≈${Math.round(q * 10) / 10}`; };
+    const from = { AH: "AH", Vendor: "vendor", Crafted: "crafted" };
+    const lines = c.lines.map((l) => {
+      const it = craftCalc.item(l.id);
+      return `<span class="rg-ic">${imgIcon(it.i)}</span><span class="rg-n"><b>${qty(l.count)}×</b> ${esc(it.n)}</span>
+        <span class="rg-src">${from[l.how] || ""}</span><span class="rg-v">${moneyHtml(Math.round(l.unit * l.count * crafts))}</span>`;
+    }).join("");
+    const saving = best ? (best.value - craft.value) * n : 0;
+    return `<span class="rg-card pop-card" role="group" aria-label="Reagents">
+      <span class="cc-h">Reagents${n > 1 ? ` for ${n}` : ""}${c.makes !== 1 ? `<small>${c.min === c.max ? c.min : `${c.min}–${c.max}`} per craft</small>` : ""}</span>
+      <span class="rg-list">${lines}
+        <span class="rg-tot">Total</span><span class="rg-v rg-sum">${moneyHtml(Math.round(craft.value * n))}</span></span>
+      ${saving > 0 ? `<span class="rg-note">${moneyText(saving)} less than buying</span>` : best ? `<span class="rg-note more">${moneyText(-saving)} more than buying</span>` : ""}
     </span>`;
   }
 
@@ -351,13 +370,18 @@
     }).join("");
     const craftRow = craft
       ? `<span class="pt-k" title="Craft">${imgIcon(CRAFT_ICON)}</span>
-        <span class="pt-v${craftWins ? " win" : ""}" title="${esc(`Crafting ${craft.alt.name}: about ${moneyText(craft.value * n)}${n > 1 ? ` for ${n} (${moneyText(craft.value)} each)` : ""} in reagents from the AH and vendors${craftWins && best ? `, ${moneyText((best.value - craft.value) * n)} less than buying` : ""}.`)}">${moneyHtml(craft.value * n)}</span>
+        <span class="rgw" data-pop><button type="button" class="pt-v rg-btn${craftWins ? " win" : ""}" data-pop-btn aria-expanded="false" aria-haspopup="true"
+          aria-label="${esc(`Cost to craft ${craft.alt.name}: ${moneyText(craft.value * n)}. Show reagents`)}">${moneyHtml(craft.value * n)}</button>${reagentCardHtml(craft, best, n)}</span>
         <span class="pt-w">${craftWins ? "✓" : ""}</span><span class="pt-x">${craftWins ? crafterCardHtml(it, craft) : ""}</span>`
       : "";
     if (!listed.length && !craft) return '<span class="no-price">no price</span>';
     return `<div class="ptab">${rows}${craftRow}</div>`;
   }
   const imgIcon = (name) => `<img src="${esc(CONFIG.icon(name || "inv_misc_questionmark"))}" alt="" width="18" height="18" loading="lazy" ${imgFallback}>`;
+
+  function closePops(except) {
+    for (const w of $$("[data-pop].open")) if (w !== except) { w.classList.remove("open"); $("[data-pop-btn]", w).setAttribute("aria-expanded", "false"); }
+  }
 
   // ------------------------------------------------------------------ state
   const state = {
@@ -763,14 +787,14 @@
       const li = e.target.closest(".item");
       const cp = e.target.closest("[data-copy]");
       if (cp) { window.MMGuild.copyFrom(cp); return; }
-      // Crafter card: hover shows it with a mouse; on touch a tap opens it, a tap elsewhere closes it.
-      const ccw = e.target.closest("[data-ccw]");
-      for (const w of $$("[data-ccw].open")) if (w !== ccw) { w.classList.remove("open"); $(".cc-btn", w).setAttribute("aria-expanded", "false"); }
-      if (ccw && e.target.closest(".cc-btn") && !matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        const open = ccw.classList.toggle("open");
-        $(".cc-btn", ccw).setAttribute("aria-expanded", String(open));
+      // Popovers (crafter card, reagent list): hover shows them with a mouse; on touch a tap opens one, a tap elsewhere closes it.
+      const pop = e.target.closest("[data-pop]");
+      closePops(pop);
+      if (pop && e.target.closest("[data-pop-btn]") && !matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const open = pop.classList.toggle("open");
+        $("[data-pop-btn]", pop).setAttribute("aria-expanded", String(open));
       }
-      if (ccw) return;
+      if (pop) return;
       if (li && !e.target.closest("a, input, button")) { $("input", li).click(); return; }
 
       const sc = e.target.closest("[data-scroll]");
@@ -800,7 +824,7 @@
       const m = menu();
       if (!m) return;
       const inPick = e.target.closest?.("[data-specpick]");
-      if (e.key === "Escape") for (const w of $$("[data-ccw].open")) { w.classList.remove("open"); $(".cc-btn", w).setAttribute("aria-expanded", "false"); }
+      if (e.key === "Escape") closePops();
       if (e.key === "Escape" && !m.hidden) { setMenu(false); $("[data-sp-btn]").focus(); return; }
       if (!inPick) return;
       if (e.target.matches("[data-sp-btn]") && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); setMenu(true, true); return; }
