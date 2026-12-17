@@ -16,6 +16,7 @@
   };
 
   let D = null;
+  let onList = () => null; // recipe id -> item id on the Craft or Buy page, or null
   let query = "";
 
   function members() {
@@ -54,6 +55,7 @@
     const pool = members().filter((m) => !q || m.name.toLowerCase().includes(q) || m.class.toLowerCase().includes(q));
     const groups = new Map();
     for (const m of pool) for (const p of m.professions) {
+      if (p.skill < G.MIN_SKILL) continue; // a profession only lists people at or above the cutoff
       if (!groups.has(p.name)) groups.set(p.name, []);
       groups.get(p.name).push([m, p]);
     }
@@ -62,13 +64,12 @@
     const forceOpen = !!q; // a search shows its rows straight away
     const html = names.map((n) => {
       const rows = groups.get(n).sort((a, b) => b[1].skill - a[1].skill || a[0].name.localeCompare(b[0].name));
-      const top = rows.filter(([, p]) => p.skill >= G.MIN_SKILL).length;
       const lists = G.CRAFTING.includes(n) ? rows.filter(([m]) => known(m, n)).length : 0;
       const best = rows[0][1].skill;
       return `<details class="craft-group prof-group" data-prof-group="${esc(n)}"${forceOpen || opened.has(n) ? " open" : ""}>
         <summary class="craft-group-head"><span class="chev" aria-hidden="true"></span>${img(G.PROF_ICONS[n], 26)}<span>${esc(n)}</span>
           ${KIND[n] ? `<span class="pg-kind">${KIND[n]}</span>` : ""}
-          <small class="pg-stats">${rows.length} member${rows.length === 1 ? "" : "s"} · <b>${top}</b> at ${G.MIN_SKILL}+ · best ${best}${lists ? ` · ${lists} recipe list${lists === 1 ? "" : "s"}` : ""}</small></summary>
+          <small class="pg-stats"><b>${rows.length}</b> member${rows.length === 1 ? "" : "s"} · best ${best}${lists ? ` · ${lists} recipe list${lists === 1 ? "" : "s"}` : ""}</small></summary>
         <ul class="prow-list">${rows.map(([m, p]) => memberRow(m, p)).join("")}</ul>
       </details>`;
     }).join("");
@@ -114,7 +115,7 @@
     el.innerHTML = `<section class="hits"><h2 class="craft-sub-head">Recipes matching “${esc(query.trim())}” <small>${hits.length}</small></h2>
       <ul class="hit-list">${hits.slice(0, 30).map(([id, list]) => {
         const r = D.names[id];
-        return `<li><a class="wh hit-item rq${r.q}" href="${wowhead(id)}" target="_blank" rel="noopener">${img(r.i, 22)}<span>${esc(r.n)}</span></a>
+        return `<li><a class="wh hit-item rq${r.q}" href="${wowhead(id)}" target="_blank" rel="noopener">${img(r.i, 22)}<span>${esc(r.n)}</span></a>${cobLink(id)}
           <span class="hit-who">${list.map((c) => `<a href="#${c.member ? rowId(c.prof, c.member.slug) : ""}" data-reveal class="who" style="--cc:${G.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}</a>`).join("")}</span></li>`;
       }).join("")}</ul>${hits.length > 30 ? `<p class="craft-meta">…and ${hits.length - 30} more. Type more of the name.</p>` : ""}</section>`;
     return hits.length;
@@ -136,10 +137,14 @@
     document.body.classList.add("panel-open");
     $("[data-rp-filter]").focus();
   }
+  const cobLink = (id) => {
+    const item = onList(id);
+    return item ? `<a class="cob-link" href="../crafting/#item-${item}" title="Craft or Buy: auction house price against the cost to craft">Craft or Buy →</a>` : "";
+  };
   function fillPanel(f) {
     const q = f.toLowerCase();
     const list = panelItems.filter((r) => !q || r.n.toLowerCase().includes(q));
-    $("[data-rp-list]").innerHTML = list.map((r) => `<li><a class="wh rq${r.q}" href="${wowhead(r.id)}" target="_blank" rel="noopener">${img(r.i, 24)}<span>${esc(r.n)}</span></a></li>`).join("")
+    $("[data-rp-list]").innerHTML = list.map((r) => `<li><a class="wh rq${r.q}" href="${wowhead(r.id)}" target="_blank" rel="noopener">${img(r.i, 24)}<span>${esc(r.n)}</span></a>${cobLink(r.id)}</li>`).join("")
       || '<li class="rp-empty">No recipe matches.</li>';
     if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
   }
@@ -170,6 +175,13 @@
 
   async function start() {
     D = await G.load("../");
+    // Which recipes make an item on the Craft or Buy page (enchants are stored as negative spell ids)
+    const rec = await fetch(`../data/recipes.json?b=${Math.floor(Date.now() / 600000)}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (rec) {
+      const listed = new Set(rec.list || []);
+      const bySpell = new Map(Object.entries(rec.crafts || {}).map(([item, c]) => [c.spell, +item]));
+      onList = (id) => { const item = id > 0 ? id : bySpell.get(-id); return item && listed.has(item) ? item : null; };
+    }
     $("[data-min]").textContent = G.MIN_SKILL;
     const shared = Object.keys(D.known.members || {}).length;
     $("[data-meta]").innerHTML = `Skill levels from the <a href="https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/guild/monkey-madness/" target="_blank" rel="noopener">WoW Forever armory</a>${D.guild.updated ? `, updated ${ago(D.guild.updated)}` : ""}.

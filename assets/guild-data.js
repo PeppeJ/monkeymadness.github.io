@@ -17,7 +17,7 @@ window.MMGuild = (() => {
     shaman: "#0070DD", mage: "#3FC7EB", warlock: "#8788EE", druid: "#FF7C0A",
   };
   const RANKS = ["Guild Master", "Officer", "Member", "Member", "Initiate"];
-  const MIN_SKILL = 250; // the Professions page lists people with at least this in one profession
+  const MIN_SKILL = 225; // the Professions page lists people at or above this in a profession
 
   const bucket = () => Math.floor(Date.now() / 600000); // Pages caches for 10 minutes
   const get = (path) => fetch(`${path}?b=${bucket()}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);

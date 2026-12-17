@@ -424,6 +424,24 @@
     render(); // without prices first, so the list shows straight away
     await loadPrices(Object.keys(data.items).map(Number));
     renderMeta(); render();
+    revealHash();
+    window.addEventListener("hashchange", revealHash);
+  }
+
+  // #item-<id> (from the Professions page): open its groups, scroll to the row and highlight it
+  function revealHash() {
+    const id = (location.hash.match(/^#item-(\d+)$/) || [])[1];
+    if (!id) return;
+    let row = document.querySelector(`.crow[data-id="${id}"]`);
+    if (!row) { // hidden by a filter or the search: show everything for this visit
+      query = ""; $("[data-search]").value = ""; prefs.prof = "All"; prefs.worth = false; prefs.guild = false;
+      $("[data-worth]").checked = false; $("[data-guildcraft]").checked = false; renderChips(); render();
+      row = document.querySelector(`.crow[data-id="${id}"]`);
+    }
+    if (!row) return;
+    for (let d = row.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    row.scrollIntoView({ block: "center" });
+    row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
   }
   start();
 })();
