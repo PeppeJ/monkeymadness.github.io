@@ -64,13 +64,17 @@ When two pages could look different, pick the **more compact** option or the one
 - **Highlighting a winner:** green (`--done`, `--done-soft` background, a small uppercase tag). Don't add extra
   text bubbles when a highlight or a column already says it.
 - **Buy or craft (price table):** wherever a consumable's price shows, the auction house price **always** shows
-  (some players just buy). Prices are a small `ptab` table: icon | amount | ✓ | crafter.
+  (some players just buy). Prices are a small `ptab` table with **one line per option**:
+  AH icon | AH amount | gear icon | craft amount | ✓ | crafter.
   - Icons, not words: `inv_misc_coin_02` (gold coins) = auction house, `trade_engineering` (the gear on the
-    Professions card on Home) = craft. Either/or items use each option's own icon on its AH row.
-  - One AH row per option, then a craft row when it can be crafted. The cheaper way gets a green amount and a ✓.
+    Professions card on Home) = craft. Either/or items use each option's own icon in place of the coins.
+  - **Every option shows both its AH price and its craft cost** (when it can be crafted). The single cheapest way
+    across all options gets a green amount and a ✓ (a single item only gets a ✓ when it can also be crafted).
     Click an AH amount to open the live AH page; the per-item price and listing count live in the tooltip.
-  - **Amounts are left-aligned** and start at the same left edge in every row of the page (the price column has a
-    shared minimum width), so the coins line up down the list.
+  - **Each price line sits level with its name** on the left: names and price lines share one line height
+    (`--line-h`, 22px) and the price cell is top-aligned. On phones the price table goes under the name instead.
+  - **Amounts are left-aligned** and line up down the whole page: the price column is a fixed 390px (qty 48px) in
+    every list, and each amount column is at least 106px (fits "5g 42s 60c").
   - **Hovering the craft amount** (tap on touch; it has a dotted underline) shows a **reagent list**: each reagent's
     icon, how many you need for the listed quantity, where it's cheapest (AH, vendor, crafted) and its cost, then
     the total and how much more or less that is than buying. Amounts in the list are left-aligned too.
@@ -101,7 +105,9 @@ When two pages could look different, pick the **more compact** option or the one
 ## Writing on the page
 
 Plain, short English. Say what something is for, not how it was built. Buttons and labels: a few words.
-Numbers as the game shows them (gold/silver/copper coins via the shared money helpers).
+Numbers as the game shows them (gold/silver/copper coins via the shared money helpers). A price shows **every
+coin from the largest one down, zeros included** ("5g 0s 0c", "65g 8s 0c", "12s 0c"); never leave a coin out.
+The only exception is the rounded totals in the cost estimate box.
 Credit sources in the footer: Wowhead for icons and tooltips, "Data by Umbral Market" (linked) for prices,
 Raid-Helper, the armory and Recipe Registry where used.
 

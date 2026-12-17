@@ -34,21 +34,22 @@
   const img = (icon, size) => `<img src="${esc(CONFIG.icon(icon || "inv_misc_questionmark"))}" alt="" width="${size}" height="${size}" loading="lazy" onerror="this.onerror=null;this.src='${QMARK}'">`;
 
   // ------------------------------------------------------------------ money
+  // Every coin from the largest one down, zeros included ("5g 0s 0c", "65g 8s 0c"), like the game shows it.
   function moneyHtml(copper) {
     if (!Number.isFinite(copper) || copper <= 0) return "";
     copper = Math.round(copper);
     const g = Math.floor(copper / 10000), s = Math.floor((copper % 10000) / 100), c = copper % 100;
     const parts = [];
     if (g) parts.push(`<span class="coin gold">${g.toLocaleString("en-US")}</span>`);
-    if (s) parts.push(`<span class="coin silver">${s}</span>`);
-    if (c && g < 10) parts.push(`<span class="coin copper">${c}</span>`);
-    if (!parts.length) parts.push(`<span class="coin copper">0</span>`);
+    if (g || s) parts.push(`<span class="coin silver">${s}</span>`);
+    parts.push(`<span class="coin copper">${c}</span>`);
     return `<span class="money">${parts.join("")}</span>`;
   }
   const moneyText = (copper) => {
     if (!Number.isFinite(copper) || copper <= 0) return "0c";
-    const g = Math.floor(copper / 10000), s = Math.floor((copper % 10000) / 100), c = Math.round(copper % 100);
-    return [g && `${g}g`, s && `${s}s`, !g && c && `${c}c`].filter(Boolean).join(" ") || "0c";
+    copper = Math.round(copper);
+    const g = Math.floor(copper / 10000), s = Math.floor((copper % 10000) / 100), c = copper % 100;
+    return g ? `${g.toLocaleString("en-US")}g ${s}s ${c}c` : s ? `${s}s ${c}c` : `${c}c`;
   };
 
   // ------------------------------------------------------------------ data

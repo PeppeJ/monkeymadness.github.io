@@ -292,7 +292,7 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
    and every cost button lines up without clipping. */
 .items {
   list-style: none; margin: 0; padding: 0; display: grid; row-gap: 6px; column-gap: 12px;
-  grid-template-columns: 34px 36px minmax(0, 1fr) minmax(250px, max-content) minmax(48px, max-content); /* first track = 12px row padding + 22px checkbox */
+  grid-template-columns: 34px 36px minmax(0, 1fr) 390px 48px; /* fixed price and qty columns: every list on the page lines up */ /* first track = 12px row padding + 22px checkbox */
 }
 .item {
   display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 12px;
@@ -309,13 +309,14 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
   border: 1px solid #2b2b2b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); background: #1a1a1a;
 }
 .item .body { min-width: 0; }
-.item .names { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.item .names { font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: var(--line-h); line-height: 20px; }
+.item { --line-h: 22px; }
 .item .names a.wh { color: var(--text); }
 .item .names a.wh:hover { color: var(--accent); }
 .item .names .missing { color: var(--min); text-decoration: underline dotted; }
 .item .note { font-size: 13px; line-height: 1.4; color: var(--text-2); margin-top: 1px; }
 
-.item .price { display: flex; justify-content: flex-start; font-size: 14px; line-height: 1.25; min-width: 0; }
+.item .price { display: flex; justify-content: flex-start; align-self: start; font-size: 14px; line-height: 1.25; min-width: 0; } /* level with the names */
 /* Cost button: amounts on the left, an "AH ↗" stub on the right. Two lines at most. */
 :is(.item, .crow) .price-link {
   flex: none; display: inline-flex; align-items: stretch; color: inherit; border-radius: 9px; overflow: hidden;
@@ -345,7 +346,7 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 
 /* Either/or items: names stacked, one per line, with an OR label */
 .item .names.multi { display: grid; justify-items: start; gap: 3px; }
-.item .names.multi .alt { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.item .names.multi .alt { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: var(--line-h); }
 .item .names .or {
   font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; line-height: 1;
   padding: 3px 6px; border-radius: 5px; color: var(--text-2); background: var(--bg-hover); border: 1px solid var(--line-strong);
@@ -353,7 +354,11 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 
 
 /* Price table: icon | amount | tick | crafter. Amounts start at one left edge in every row (the column is shared). */
-.ptab { display: grid; grid-template-columns: 18px max-content 12px max-content; column-gap: 8px; row-gap: 3px; align-items: center; }
+/* One line per option, each line as tall as a name line so they sit level with the names on the left (--line-h). */
+.ptab {
+  display: grid; grid-auto-rows: var(--line-h); row-gap: 3px; column-gap: 6px; align-items: center;
+  grid-template-columns: 18px minmax(106px, max-content) 18px minmax(106px, max-content) 12px minmax(0, 1fr); /* 106px fits "5g 42s 60c" */
+}
 .pt-k { line-height: 0; }
 .pt-k img { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .45); }
 .pt-v { color: inherit; white-space: nowrap; }
@@ -366,11 +371,14 @@ a.pt-v:hover { text-decoration: underline; text-decoration-color: var(--line-str
 .cc-none { font-size: 12px; color: var(--text-3); }
 /* Crafter card: "3 crafters ▾" opens a card on hover (mouse) or tap (touch) */
 .ccw, .rgw { position: relative; display: inline-block; }
+.ccw { max-width: 100%; vertical-align: middle; }
+.cc-btn { max-width: 100%; }
+.cc-btn .cc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .cc-btn {
   display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--accent);
   padding: 0 8px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); cursor: pointer; white-space: nowrap;
 }
-.cc-btn span { font-size: 9px; }
+.cc-btn > span[aria-hidden] { font-size: 9px; flex: none; }
 .cc-btn:hover, .ccw.open .cc-btn { border-color: var(--accent); background: var(--accent-soft); }
 .cc-card, .rg-card {
   display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 240px; padding: 8px; text-align: left;
@@ -512,9 +520,14 @@ body:has(.craft-page) .front-footer { max-width: 1180px; }
   .items { grid-template-columns: minmax(0, 1fr); }
   .item { grid-template-columns: 22px 34px minmax(0, 1fr) auto; column-gap: 12px; padding: 8px 12px; row-gap: 6px; align-items: start; }
   .item .icon, .item .icon img { width: 34px; height: 34px; }
-  .item .body { grid-column: 3 / 5; }
-  .item .price { grid-column: 3; text-align: left; }
-  .item .qty { grid-column: 4; }
+  .item .body { grid-column: 3; grid-row: 1; }
+  .item .qty { grid-column: 4; grid-row: 1; }
+  .item .price { grid-column: 2 / -1; grid-row: 2; text-align: left; } /* the price table gets the full width under the name */
+  .ptab { grid-template-columns: 18px max-content 18px max-content 12px; grid-auto-rows: auto; row-gap: 4px; column-gap: 5px; }
+  .ptab .pt-x:empty { display: none; }
+  .ptab .pt-x { grid-column: 2 / -1; } /* the crafter button / "no guild crafter yet" gets its own line on phones */
+  .ptab .pt-v .money { gap: 3px; }
+  .ptab { column-gap: 4px; }
   .cc-card { width: min(240px, calc(100vw - 60px)); }
   .rg-card { left: -40px; width: min(290px, calc(100vw - 40px)); }
   .item .qty small { display: inline; margin-left: 4px; }
@@ -635,7 +648,7 @@ details.howto .legend { margin-top: 4px; }
 .section.no-head > .desc:first-child { margin-top: 0; }
 
 @supports not (grid-template-columns: subgrid) {
-  .item { grid-template-columns: 22px 36px minmax(0, 1fr) auto 56px; }
+  .item { grid-template-columns: 22px 36px minmax(0, 1fr) 390px 56px; }
 }
 .item .qty { min-width: 44px; }
 
