@@ -1,0 +1,43 @@
+# Copies the guild roster and everyone's profession levels from the WoW Forever armory into
+# data/guild.json, which the Professions page shows. Runs daily, and by hand: Actions → Guild → Run workflow.
+name: Guild
+
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guild
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch roster and professions from the armory
+        run: node scripts/build-guild.mjs
+
+      - name: Commit if anything changed
+        run: |
+          git add -N data/guild.json 2>/dev/null || true
+          if git diff --quiet -- data/guild.json; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/guild.json
+          git commit -m "Update guild professions from the armory"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
