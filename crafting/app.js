@@ -172,12 +172,6 @@
   const HAMMER = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.1 1.3 9.3 4.5l-1.1 1.1 1.4 1.4-1.1 1.1-1.4-1.4-5 5a.9.9 0 0 1-1.3-1.3l5-5L4.4 4l1.1-1.1-.6-.6zM9 8.4l5.6 5.6a.9.9 0 0 1-1.3 1.3L7.7 9.7z"/></svg>';
   // A crafter's name as a button that copies it, ready for /w in game
   const copyBtn = (c) => `<button type="button" class="who gc-name" data-copy="/w ${esc(c.name)} " title="Copy “/w ${esc(c.name)}” to whisper them in game${c.skill ? ` (${esc(c.prof)} ${c.skill})` : ""}" style="--cc:${window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}${c.skill ? ` <small>${c.skill}</small>` : ""}</button>`;
-  async function copyText(text) {
-    try { await navigator.clipboard.writeText(text); return true; } catch {
-      const t = Object.assign(document.createElement("textarea"), { value: text }); t.style.cssText = "position:fixed;opacity:0";
-      document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); return ok;
-    }
-  }
 
   function craftersHtml(r) {
     const who = crafterList(r.id);
@@ -265,7 +259,7 @@
     const list = $("[data-list]");
     const rows = data.list.map(analyse).filter((r) => {
       if (prefs.worth && !(r.verdict === "craft" || r.verdict === "craft-only")) return false; // cheaper to craft
-      if (query && !r.name.toLowerCase().includes(query)) return false;
+      if (query && !window.MMGuild.matchesAny(r.name, window.MMGuild.searchTerms(query))) return false;
       if (prefs.guild && !crafterList(r.id).length) return false;
       return true;
     });
@@ -334,10 +328,7 @@
     document.addEventListener("click", (e) => {
       const cp = e.target.closest("[data-copy]");
       if (cp) {
-        copyText(cp.dataset.copy).then((ok) => {
-          cp.dataset.copied = ok ? "Copied!" : "Couldn't copy";
-          cp.classList.add("copied"); clearTimeout(cp._t); cp._t = setTimeout(() => cp.classList.remove("copied"), 1400);
-        });
+        window.MMGuild.copyFrom(cp);
         return;
       }
       if (e.target.closest("[data-close]")) { e.stopPropagation(); closeAll(); return; }
@@ -372,6 +363,8 @@
     bind();
     render(); // without prices first, so the list shows straight away
     await loadPrices(Object.keys(data.items).map(Number));
+    const q0 = new URLSearchParams(location.search).get("q"); // e.g. from Raid Consumables: every option of an either/or item
+    if (q0) { $("[data-search]").value = q0; query = q0.trim().toLowerCase(); }
     renderMeta(); render();
     revealHash();
     window.addEventListener("hashchange", revealHash);

@@ -308,19 +308,56 @@
     return best;
   }
 
-  /** Green line under the AH price when crafting is cheaper: links to the guild's crafters for it. */
-  function craftLineHtml(craft, buy, n) {
+  const AH_ICON = "inv_misc_coin_02";      // auction house
+  const CRAFT_ICON = "trade_engineering";  // crafting: the same gear as the Professions card on Home
+  const optionNames = (it) => it.alts.filter((a) => a.id).map((a) => a.name);
+
+  /** "Green Gang ▾" / "3 crafters ▾": a card with each crafter, Copy /w, and every option on Professions. */
+  function crafterCardHtml(it, craft) {
     const who = guild?.crafters.get(craft.alt.id) || [];
-    const total = craft.value * n;
-    const saving = buy ? (buy.value - craft.value) * n : 0;
-    const whoText = who.length === 1 ? who[0].name : who.length ? `${who.length} crafters` : "no guild crafter yet";
-    const href = who.length ? `../professions/?q=${encodeURIComponent(craft.alt.name)}` : `../crafting/#item-${craft.alt.id}`;
-    const title = `Cheaper to craft ${craft.alt.name}: about ${moneyText(total)}${n > 1 ? ` for ${n} (${moneyText(craft.value)} each)` : ""} in reagents`
-      + (buy ? `, ${moneyText(saving)} less than the auction house` : ", and it isn't on the auction house right now") + ". "
-      + (who.length ? `Guild crafters: ${who.map((c) => c.name).join(", ")}. Opens Professions.` : "Nobody in the guild has shared this recipe yet. Opens Craft or Buy.");
-    return `<a class="craft-line${who.length ? "" : " nobody"}" href="${href}" title="${esc(title)}">
-      <span class="cl-tag">${HAMMER}Craft</span>${moneyHtml(total)}<span class="cl-who">${esc(whoText)}</span></a>`;
+    const names = optionNames(it);
+    if (!who.length) {
+      const href = names.length > 1 ? `../crafting/?q=${encodeURIComponent(names.join(", "))}` : `../crafting/#item-${craft.alt.id}`;
+      return `<a class="cc-none" href="${href}" title="Nobody in the guild has shared this recipe yet. Opens Craft or Buy.">no guild crafter yet</a>`;
+    }
+    const color = (c) => window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)";
+    return `<span class="ccw" data-ccw>
+      <button type="button" class="cc-btn" aria-expanded="false" aria-haspopup="true">${esc(who.length === 1 ? who[0].name : `${who.length} crafters`)}<span aria-hidden="true">▾</span></button>
+      <span class="cc-card" role="group" aria-label="Guild crafters">
+        <span class="cc-h">Guild crafters${names.length > 1 ? `<small>${esc(craft.alt.name)}</small>` : ""}</span>
+        ${who.map((c) => `<span class="cc-p" style="--cc:${color(c)}"><b>${esc(c.name)}</b><small>${c.skill || ""}</small>
+          <button type="button" class="cc-copy" data-copy="/w ${esc(c.name)} " title="Copy “/w ${esc(c.name)}” to whisper them in game">Copy /w</button></span>`).join("")}
+        <a class="cc-all" href="../professions/?q=${encodeURIComponent(names.join(", "))}">See on Professions →</a>
+      </span>
+    </span>`;
   }
+
+  /** Price table: one AH row per option (coins icon, or the option's own icon), then the craft row (gear icon). */
+  function priceTableHtml(it, best, craft, n) {
+    const listed = it.alts.filter((a) => a.id);
+    const multi = listed.length > 1;
+    const craftWins = !!craft && (!best || craft.value < best.value);
+    const label = CONFIG.prices.label;
+    const rows = listed.map((a) => {
+      const p = prices.map.get(a.id);
+      const win = !!best && best.alt === a && !craftWins;
+      const tick = win && (craft || multi);
+      const title = p
+        ? `${a.name} on the ${label}: about ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}${p.qty ? `, ${p.qty} listed` : ""}.${win && craft ? " Cheaper than crafting it." : ""} Opens the live price page.`
+        : `${a.name}: no ${label} listing right now. Opens the live price page.`;
+      return `<span class="pt-k" title="${esc(multi ? `${a.name} on the auction house` : "Auction house")}">${multi ? imgIcon(a.icon) : imgIcon(AH_ICON)}</span>
+        <a class="pt-v${win ? " win" : ""}${p ? "" : " empty"}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(title)}">${p ? moneyHtml(p.value * n) : "no listing"}</a>
+        <span class="pt-w">${tick ? "✓" : ""}</span><span class="pt-x"></span>`;
+    }).join("");
+    const craftRow = craft
+      ? `<span class="pt-k" title="Craft">${imgIcon(CRAFT_ICON)}</span>
+        <span class="pt-v${craftWins ? " win" : ""}" title="${esc(`Crafting ${craft.alt.name}: about ${moneyText(craft.value * n)}${n > 1 ? ` for ${n} (${moneyText(craft.value)} each)` : ""} in reagents from the AH and vendors${craftWins && best ? `, ${moneyText((best.value - craft.value) * n)} less than buying` : ""}.`)}">${moneyHtml(craft.value * n)}</span>
+        <span class="pt-w">${craftWins ? "✓" : ""}</span><span class="pt-x">${craftWins ? crafterCardHtml(it, craft) : ""}</span>`
+      : "";
+    if (!listed.length && !craft) return '<span class="no-price">no price</span>';
+    return `<div class="ptab">${rows}${craftRow}</div>`;
+  }
+  const imgIcon = (name) => `<img src="${esc(CONFIG.icon(name || "inv_misc_questionmark"))}" alt="" width="18" height="18" loading="lazy" ${imgFallback}>`;
 
   // ------------------------------------------------------------------ state
   const state = {
@@ -468,7 +505,7 @@
         <li><b>Reset checkboxes</b> in the top bar clears every tick before the next raid.</li>
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
         <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
-        <li>Green marks the cheaper way to get it. When crafting wins, a green <b>Craft</b> line shows the reagent cost and who in the guild can make it.</li>
+        <li>The coins are the auction house price, the gear is the cost to craft it yourself. A green ✓ marks the cheaper way; when crafting wins, the crafter button shows who in the guild can make it.</li>
       </ul>
     </details>`;
   }
@@ -589,44 +626,13 @@
       const best = cheapest(it);
       const n = it.qty ? it.qty.n : 1;
       const listed = it.alts.filter((a) => a.id);
-      // Buy or craft? The AH price always shows; green marks whichever is cheaper.
-      const craft = craftPick(it);
-      const craftWins = !!craft && (!best || craft.value < best.value);
-      const buyWins = !!craft && !!best && !craftWins;
-      const craftLine = craftWins ? craftLineHtml(craft, best, n) : "";
-      const ahStub = '<span class="pl-ah" aria-hidden="true">AH<i>↗</i></span>';
-
-      // Mark the cheapest alternative's name.
+      // Mark the cheapest alternative's name (used by tooltips and screen readers).
       const row = el.closest(".item");
       for (const alt of row ? row.querySelectorAll(".alt[data-alt]") : []) {
         alt.classList.toggle("best", listed.length > 1 && !!best && best.alt.id === Number(alt.dataset.alt));
       }
-
-      // Either/or items: one AH button per alternative, in the same order as the names.
-      if (listed.length > 1) {
-        el.innerHTML = `<div class="price-group">${listed.map((a, i) => {
-          const p = prices.map.get(a.id);
-          const isBest = !!best && best.alt === a && !craftWins;
-          const title = p
-            ? `${a.name}${isBest ? " (cheapest)" : ""}: about ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""} on the ${CONFIG.prices.label}${p.qty ? `, ${p.qty} listed` : ""}. Opens the live price page.`
-            : `${a.name}: no ${CONFIG.prices.label} listing right now. Opens the live price page.`;
-          return `${i ? '<span class="pg-or">or</span>' : ""}<a class="price-link pg-row${isBest ? " best" : ""}${p ? "" : " empty"}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(title)}">
-            <span class="pl-amt">${p ? moneyHtml(p.value * n) : "no listing"}</span>${ahStub}</a>${craftWins && craft.alt === a ? craftLine : ""}`;
-        }).join("")}</div>`;
-        continue;
-      }
-
-      if (!best) {
-        const a = listed[0];
-        el.innerHTML = `<div class="price-stack">${a
-          ? `<a class="price-link empty" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="No ${esc(CONFIG.prices.label)} listing right now. Opens the live price page."><span class="pl-amt">no listing</span>${ahStub}</a>`
-          : '<span class="no-price">no price</span>'}${craftLine}</div>`;
-        continue;
-      }
-      el.innerHTML = `<div class="price-stack"><a class="price-link${buyWins ? " best" : ""}" href="${CONFIG.ah(best.alt.id)}" target="_blank" rel="noopener"
-          title="${esc(best.alt.name)}: about ${moneyText(best.value * n)}${n > 1 ? ` for ${n} (${moneyText(best.value)} each)` : ""} on the ${esc(CONFIG.prices.label)}${best.qty ? `, ${best.qty} listed` : ""}.${buyWins ? " Cheaper than crafting it." : ""} Opens the live price page.">
-          <span class="pl-amt">${moneyHtml(best.value * n)}${n > 1 ? `<span class="pl-each">${moneyHtml(best.value)} each</span>` : ""}</span>${ahStub}
-        </a>${craftLine}</div>`;
+      // Buy or craft? Every AH price always shows; green and a tick mark whichever is cheaper.
+      el.innerHTML = priceTableHtml(it, best, craftPick(it), n);
     }
     paintSummary();
   }
@@ -755,6 +761,16 @@
 
     document.addEventListener("click", (e) => {
       const li = e.target.closest(".item");
+      const cp = e.target.closest("[data-copy]");
+      if (cp) { window.MMGuild.copyFrom(cp); return; }
+      // Crafter card: hover shows it with a mouse; on touch a tap opens it, a tap elsewhere closes it.
+      const ccw = e.target.closest("[data-ccw]");
+      for (const w of $$("[data-ccw].open")) if (w !== ccw) { w.classList.remove("open"); $(".cc-btn", w).setAttribute("aria-expanded", "false"); }
+      if (ccw && e.target.closest(".cc-btn") && !matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const open = ccw.classList.toggle("open");
+        $(".cc-btn", ccw).setAttribute("aria-expanded", String(open));
+      }
+      if (ccw) return;
       if (li && !e.target.closest("a, input, button")) { $("input", li).click(); return; }
 
       const sc = e.target.closest("[data-scroll]");
@@ -784,6 +800,7 @@
       const m = menu();
       if (!m) return;
       const inPick = e.target.closest?.("[data-specpick]");
+      if (e.key === "Escape") for (const w of $$("[data-ccw].open")) { w.classList.remove("open"); $(".cc-btn", w).setAttribute("aria-expanded", "false"); }
       if (e.key === "Escape" && !m.hidden) { setMenu(false); $("[data-sp-btn]").focus(); return; }
       if (!inPick) return;
       if (e.target.matches("[data-sp-btn]") && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); setMenu(true, true); return; }

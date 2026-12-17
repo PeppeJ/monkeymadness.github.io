@@ -63,18 +63,28 @@ When two pages could look different, pick the **more compact** option or the one
   border marks something (class colour for a person, green for "guild can craft").
 - **Highlighting a winner:** green (`--done`, `--done-soft` background, a small uppercase tag). Don't add extra
   text bubbles when a highlight or a column already says it.
-- **Buy or craft:** wherever a consumable's price shows, the auction house price **always** shows (some players
-  just buy). Green marks the cheaper way: the AH button turns green when buying wins; when crafting wins, a green
-  `craft-line` ("CRAFT", reagent cost, crafter) sits right under the price it beats and links to Professions
-  (`?q=<item name>`), or to Craft or Buy (`#item-<id>`) when no guild crafter is known. Both pages use the same
-  maths from `assets/craft-cost.js` (`MMCraft`); never copy the calculation into a page.
+- **Buy or craft (price table):** wherever a consumable's price shows, the auction house price **always** shows
+  (some players just buy). Prices are a small `ptab` table: icon | amount | ✓ | crafter.
+  - Icons, not words: `inv_misc_coin_02` (gold coins) = auction house, `trade_engineering` (the gear on the
+    Professions card on Home) = craft. Either/or items use each option's own icon on its AH row.
+  - One AH row per option, then a craft row when it can be crafted. The cheaper way gets a green amount and a ✓.
+    Click an AH amount to open the live AH page; the per-item price and listing count live in the tooltip.
+  - **Amounts are left-aligned** and start at the same left edge in every row of the page (the price column has a
+    shared minimum width), so the coins line up down the list.
+  - When crafting wins, the craft row ends in a **crafter card**: a "Name ▾" / "3 crafters ▾" pill that opens on
+    hover (mouse) or tap (touch) and lists each crafter (class-colour bar, skill, **Copy /w** button) plus
+    "See on Professions →". With no known crafter it says "no guild crafter yet" and links to Craft or Buy.
+  - Links from an either/or item search for **every** option, comma-separated (`?q=A, B, C`); Professions and Craft
+    or Buy both read `?q=` and match any of the comma-separated names.
+  - All buy/craft maths comes from `assets/craft-cost.js` (`MMCraft`); never copy the calculation into a page.
 - **No left sidebars or outliners.** Navigation is the top bar, breadcrumbs and in-page controls.
 - **Dropdowns with icons:** a native `<select>` can't show images, so pickers whose options have icons (the spec
   switcher) use the `spec-pick` button + menu: 20px icons, grouped with small uppercase group labels, current
   option in `--accent-soft`, arrow keys, Escape and a click outside close it. Plain text options can stay `<select>`.
 - **Small labels:** column headers and mobile cell labels are 10.5–11px, 700 weight, uppercase, `.05–.06em` spacing,
   `--text-3`.
-- **Chips for people:** `.who` with `--cc` set to the class colour from `MMGuild.CLASS_COLORS`.
+- **Chips for people:** `.who` with `--cc` set to the class colour from `MMGuild.CLASS_COLORS`. A crafter's name
+  copies `/w Name ` when clicked; use `MMGuild.copyFrom(button)` on a `[data-copy]` button (shows "Copied!").
   Item quality colours: `.rq2` green, `.rq3` blue, `.rq4` purple; never Wowhead's `q1` (white, invisible on light).
 - **Icons:** Wowhead's CDN, `https://wow.zamimg.com/images/wow/icons/large/<name>.jpg`, 4–5px radius,
   1px dark border. A spec-specific item gets a 16px round spec icon with a class-colour ring, not a text tag.

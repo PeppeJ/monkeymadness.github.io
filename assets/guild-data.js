@@ -1,4 +1,4 @@
-// Shared guild data for the Professions and Craft or Buy pages.
+// Shared guild data for the Professions, Craft or Buy and Raid Consumables pages.
 //   data/guild.json          – roster and profession levels from the armory (Guild workflow, daily)
 //   data/known-recipes.json  – who knows which recipe, from the Recipe Registry addon (Recipe Registry workflow)
 //   data/recipe-names.json   – names and icons for those recipes
@@ -46,5 +46,23 @@ window.MMGuild = (() => {
     return loading;
   }
 
-  return { load, PROF_ICONS, CRAFTING, CLASS_COLORS, RANKS, MIN_SKILL };
+  /** Copy text (a "/w Name " whisper) to the clipboard; resolves to true when it worked. */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {
+      const t = Object.assign(document.createElement("textarea"), { value: text }); t.style.cssText = "position:fixed;opacity:0";
+      document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); return ok;
+    }
+  }
+  /** Show "Copied!" on a [data-copy] button after copying its text. */
+  function copyFrom(btn) {
+    copyText(btn.dataset.copy).then((ok) => {
+      btn.dataset.copied = ok ? "Copied!" : "Couldn't copy";
+      btn.classList.add("copied"); clearTimeout(btn._t); btn._t = setTimeout(() => btn.classList.remove("copied"), 1400);
+    });
+  }
+  /** A search box value split into terms: "Elixir of the Mongoose, Elixir of Sages" matches either name. */
+  const searchTerms = (q) => String(q || "").toLowerCase().split(",").map((t) => t.trim()).filter(Boolean);
+  const matchesAny = (text, terms) => { const t = String(text).toLowerCase(); return terms.some((x) => t.includes(x)); };
+
+  return { load, PROF_ICONS, CRAFTING, CLASS_COLORS, RANKS, MIN_SKILL, copyText, copyFrom, searchTerms, matchesAny };
 })();

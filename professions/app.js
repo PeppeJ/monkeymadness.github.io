@@ -51,8 +51,8 @@
   }
 
   function render() {
-    const q = query.trim().toLowerCase();
-    const pool = members().filter((m) => !q || m.name.toLowerCase().includes(q) || m.class.toLowerCase().includes(q));
+    const terms = G.searchTerms(query), q = terms.length;
+    const pool = members().filter((m) => !q || G.matchesAny(m.name, terms) || G.matchesAny(m.class, terms));
     const groups = new Map();
     for (const m of pool) for (const p of m.professions) {
       if (p.skill < G.MIN_SKILL) continue; // a profession only lists people at or above the cutoff
@@ -102,12 +102,11 @@
   // Recipe search: "who can make X?"
   function renderHits() {
     const el = $("[data-hits]");
-    const q = query.trim().toLowerCase();
-    if (q.length < 3) { el.innerHTML = ""; return 0; }
+    const terms = G.searchTerms(query).filter((t) => t.length >= 3); // several names, comma-separated, match any of them
+    if (!terms.length) { el.innerHTML = ""; return 0; }
     const hits = [];
     for (const [id, list] of D.crafters) {
-      const n = D.names[id]?.n || "";
-      if (n.toLowerCase().includes(q)) hits.push([id, list]);
+      if (G.matchesAny(D.names[id]?.n || "", terms)) hits.push([id, list]);
     }
     hits.sort((a, b) => (D.names[a[0]].n).localeCompare(D.names[b[0]].n));
     if (!hits.length) { el.innerHTML = ""; return 0; }
