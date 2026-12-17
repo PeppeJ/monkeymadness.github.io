@@ -1,0 +1,42 @@
+# Imports a Recipe Registry addon file (who knows which recipe) uploaded to raw/.
+# Upload RecipeRegistry_Forever.lua into the raw/ folder (Add file → Upload files on GitHub, or the
+# sync script), and this turns it into data/known-recipes.json and removes the raw file again.
+name: Recipe Registry
+
+on:
+  push:
+    branches: [main]
+    paths: ["raw/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recipe-registry
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Import the addon file
+        run: node scripts/import-recipe-registry.mjs
+
+      - name: Commit the result and remove the raw file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch raw/*.lua raw/*.lua.bak || true
+          git add data/known-recipes.json data/recipe-names.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "Import Recipe Registry data"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
