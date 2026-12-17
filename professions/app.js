@@ -8,7 +8,6 @@
   const icon = (name) => `https://wow.zamimg.com/images/wow/icons/large/${name || "inv_misc_questionmark"}.jpg`;
   const img = (name, size) => `<img src="${esc(icon(name))}" alt="" width="${size}" height="${size}" loading="lazy">`;
   const wowhead = (id) => (id > 0 ? `https://www.wowhead.com/forever/item=${id}` : `https://www.wowhead.com/forever/spell=${-id}`);
-  const rankName = (r) => (r === 0 ? "Guild Master" : r == null ? "" : `Rank ${r + 1}`);
   const ago = (iso) => {
     if (!iso) return "";
     const s = typeof iso === "number" ? iso * 1000 : Date.parse(iso);
@@ -24,42 +23,77 @@
   }
   const known = (m, profName) => D.known.members?.[m.name]?.[profName] || null;
 
-  function memberCard(m) {
+  const ORDER = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring",
+    "Herbalism", "Mining", "Skinning", "Cooking", "First Aid", "Fishing"];
+  const KIND = { Herbalism: "Gathering", Mining: "Gathering", Skinning: "Gathering", Cooking: "Secondary", "First Aid": "Secondary", Fishing: "Secondary" };
+  const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const rowId = (profName, memberSlug) => `p-${slug(profName)}-${memberSlug}`;
+  const opened = new Set(); // groups the visitor opened this visit; everything starts folded
+
+  function memberRow(m, p) {
     const color = G.CLASS_COLORS[m.classSlug] || "var(--line-strong)";
-    const profs = [...m.professions]
-      .filter((p) => prof === "All" || p.name === prof)
-      .sort((a, b) => (a.kind === b.kind ? b.skill - a.skill : a.kind === "primary" ? -1 : 1));
-    return `<article class="pcard" id="m-${esc(m.slug)}" style="--cc:${color}">
-      <header class="pcard-head">
-        <a class="pcard-name" href="https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/${esc(m.slug)}" target="_blank" rel="noopener">${esc(m.name)}</a>
-        <span class="pcard-sub">${m.level} ${esc(m.class)}${rankName(m.rank) ? ` · ${esc(rankName(m.rank))}` : ""}</span>
-      </header>
-      <ul class="pcard-profs">${profs.map((p) => {
-        const k = G.CRAFTING.includes(p.name) ? known(m, p.name) : null; // gathering skills have no real recipes
-        const pct = p.max ? Math.min(100, Math.round((p.skill / 300) * 100)) : 0;
-        const high = p.skill >= G.MIN_SKILL;
-        const inner = `${img(G.PROF_ICONS[p.name], 22)}<span class="pp-name">${esc(p.name)}</span>
-          <span class="pp-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
-          <span class="pp-skill">${p.skill}<small>/${p.max || 300}</small></span>
-          ${k ? `<span class="pp-recipes">${k.count} recipe${k.count === 1 ? "" : "s"}</span>` : ""}`;
-        return `<li class="pp${high ? " high" : ""}${p.kind === "secondary" ? " secondary" : ""}">${k
-          ? `<button type="button" class="pp-btn" data-member="${esc(m.name)}" data-prof="${esc(p.name)}" title="Show the ${k.count} ${esc(p.name)} recipes ${esc(m.name)} knows">${inner}</button>`
-          : `<div class="pp-btn static" title="${G.CRAFTING.includes(p.name) ? `No recipe list for ${esc(m.name)} yet: they don't use the Recipe Registry addon` : ""}">${inner}</div>`}</li>`;
-      }).join("")}</ul>
-    </article>`;
+    const k = G.CRAFTING.includes(p.name) ? known(m, p.name) : null; // gathering skills have no real recipes
+    const pct = Math.min(100, Math.round((p.skill / 300) * 100));
+    const high = p.skill >= G.MIN_SKILL;
+    return `<li class="prow${high ? " high" : ""}" id="${rowId(p.name, m.slug)}" style="--cc:${color}">
+      <span class="prow-who"><a class="prow-name" href="https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/${esc(m.slug)}" target="_blank" rel="noopener">${esc(m.name)}</a>
+        <small>${m.level} ${esc(m.class)}${m.rank === 0 ? " · Guild Master" : ""}</small></span>
+      <span class="pp-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+      <span class="pp-skill">${p.skill}<small>/${p.max || 300}</small></span>
+      ${k ? `<button type="button" class="pp-recipes" data-member="${esc(m.name)}" data-prof="${esc(p.name)}" title="Show the ${k.count} ${esc(p.name)} recipes ${esc(m.name)} knows">${k.count} recipe${k.count === 1 ? "" : "s"}</button>`
+        : `<span class="pp-norec"${G.CRAFTING.includes(p.name) ? ` title="No recipe list for ${esc(m.name)} yet: they don't use the Recipe Registry addon"` : ""}></span>`}
+    </li>`;
   }
 
   function render() {
-    let list = members();
-    if (prof !== "All") list = list.filter((m) => m.professions.some((p) => p.name === prof));
-    const q = query.toLowerCase();
-    if (q) list = list.filter((m) => m.name.toLowerCase().includes(q) || m.class.toLowerCase().includes(q));
-    const top = (m) => Math.max(...m.professions.filter((p) => prof === "All" || p.name === prof).map((p) => p.skill), 0);
-    list.sort((a, b) => top(b) - top(a) || a.name.localeCompare(b.name));
+    const q = query.trim().toLowerCase();
+    const pool = members().filter((m) => !q || m.name.toLowerCase().includes(q) || m.class.toLowerCase().includes(q));
+    const groups = new Map();
+    for (const m of pool) for (const p of m.professions) {
+      if (prof !== "All" && p.name !== prof) continue;
+      if (!groups.has(p.name)) groups.set(p.name, []);
+      groups.get(p.name).push([m, p]);
+    }
+    const names = [...groups.keys()].sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
     const hits = renderHits();
-    $("[data-list]").innerHTML = list.length ? list.map(memberCard).join("")
-      : hits ? "" : `<p class="raids-empty">${q ? "No member or recipe matches." : "Nobody here yet."}</p>`;
+    const forceOpen = !!q || prof !== "All"; // a search or a single profession shows its rows straight away
+    const html = names.map((n) => {
+      const rows = groups.get(n).sort((a, b) => b[1].skill - a[1].skill || a[0].name.localeCompare(b[0].name));
+      const top = rows.filter(([, p]) => p.skill >= G.MIN_SKILL).length;
+      const lists = G.CRAFTING.includes(n) ? rows.filter(([m]) => known(m, n)).length : 0;
+      const best = rows[0][1].skill;
+      return `<details class="craft-group prof-group" data-prof-group="${esc(n)}"${forceOpen || opened.has(n) ? " open" : ""}>
+        <summary class="craft-group-head"><span class="chev" aria-hidden="true"></span>${img(G.PROF_ICONS[n], 26)}<span>${esc(n)}</span>
+          ${KIND[n] ? `<span class="pg-kind">${KIND[n]}</span>` : ""}
+          <small class="pg-stats">${rows.length} member${rows.length === 1 ? "" : "s"} · <b>${top}</b> at ${G.MIN_SKILL}+ · best ${best}${lists ? ` · ${lists} recipe list${lists === 1 ? "" : "s"}` : ""}</small></summary>
+        <ul class="prow-list">${rows.map(([m, p]) => memberRow(m, p)).join("")}</ul>
+      </details>`;
+    }).join("");
+    $("[data-list]").innerHTML = html
+      || (hits ? "" : `<p class="raids-empty">${q ? "No member or recipe matches." : "Nobody here yet."}</p>`);
+    $("[data-toggle-all]").hidden = !names.length || forceOpen;
+    syncToggle();
     if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
+  }
+
+  function syncToggle() {
+    const all = [...document.querySelectorAll("[data-prof-group]")];
+    const anyClosed = all.some((d) => !d.open);
+    $("[data-toggle-all]").textContent = anyClosed ? "Expand all" : "Collapse all";
+  }
+
+  // Open the group that holds a member row and bring the row into view
+  function reveal(id) {
+    let row = document.getElementById(id);
+    if (!row && (query || prof !== "All")) { // hidden by the search or a filter: clear them and try again
+      query = ""; prof = "All"; $("[data-search]").value = ""; chips(); render();
+      row = document.getElementById(id);
+    }
+    if (!row) return;
+    const d = row.closest("details");
+    if (d && !d.open) { d.open = true; opened.add(d.dataset.profGroup); }
+    row.scrollIntoView({ block: "center", behavior: "smooth" });
+    row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
   }
 
   // Recipe search: "who can make X?"
@@ -78,7 +112,7 @@
       <ul class="hit-list">${hits.slice(0, 30).map(([id, list]) => {
         const r = D.names[id];
         return `<li><a class="wh hit-item rq${r.q}" href="${wowhead(id)}" target="_blank" rel="noopener">${img(r.i, 22)}<span>${esc(r.n)}</span></a>
-          <span class="hit-who">${list.map((c) => `<a href="#m-${esc(c.member?.slug || "")}" class="who" style="--cc:${G.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}</a>`).join("")}</span></li>`;
+          <span class="hit-who">${list.map((c) => `<a href="#${c.member ? rowId(c.prof, c.member.slug) : ""}" data-reveal class="who" style="--cc:${G.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}</a>`).join("")}</span></li>`;
       }).join("")}</ul>${hits.length > 30 ? `<p class="craft-meta">…and ${hits.length - 30} more. Type more of the name.</p>` : ""}</section>`;
     return hits.length;
   }
@@ -118,6 +152,21 @@
     $("[data-chips]").addEventListener("click", (e) => { const b = e.target.closest("[data-chip]"); if (!b) return; prof = b.dataset.chip; chips(); render(); });
     $("[data-search]").addEventListener("input", (e) => { query = e.target.value; render(); });
     $("[data-list]").addEventListener("click", (e) => { const b = e.target.closest("button[data-member]"); if (b) openPanel(b.dataset.member, b.dataset.prof); });
+    // remember which groups were opened by hand, so re-renders (filter, search) keep them open
+    $("[data-list]").addEventListener("toggle", (e) => {
+      const d = e.target; if (!d.matches?.("[data-prof-group]")) return;
+      if (!query.trim() && prof === "All") d.open ? opened.add(d.dataset.profGroup) : opened.delete(d.dataset.profGroup);
+      syncToggle();
+    }, true);
+    $("[data-toggle-all]").addEventListener("click", () => {
+      const all = [...document.querySelectorAll("[data-prof-group]")];
+      const open = all.some((d) => !d.open);
+      for (const d of all) d.open = open;
+    });
+    $("[data-hits]").addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-reveal]"); if (!a || a.getAttribute("href") === "#") return;
+      e.preventDefault(); history.replaceState(null, "", a.getAttribute("href")); reveal(a.getAttribute("href").slice(1));
+    });
     $("[data-rp-filter]").addEventListener("input", (e) => fillPanel(e.target.value));
     $("[data-panel]").addEventListener("click", (e) => { if (e.target === e.currentTarget || e.target.closest("[data-rp-close]")) closePanel(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("[data-panel]").hidden) closePanel(); });
@@ -133,7 +182,11 @@
     const q0 = new URLSearchParams(location.search).get("q");
     if (q0) { query = q0; $("[data-search]").value = q0; }
     chips(); bind(); render();
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
+    if (location.hash.startsWith("#p-")) reveal(location.hash.slice(1));
+    else if (location.hash.startsWith("#m-")) { // old member links: search for that member instead
+      const m = D.guild.members.find((x) => x.slug === location.hash.slice(3));
+      if (m) { query = m.name; $("[data-search]").value = m.name; render(); }
+    }
   }
   start();
 })();

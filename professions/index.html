@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=24">
+  <link rel="stylesheet" href="../assets/style.css?v=25">
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
   <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
   <script src="../assets/guild-data.js?v=24" defer></script>
-  <script src="app.js?v=25" defer></script>
+  <script src="app.js?v=26" defer></script>
 </head>
 <body class="home">
   <header class="topbar">
@@ -28,17 +28,17 @@
     <div class="craft-head">
       <p class="hero-kicker craft-kicker">Guild crafters</p>
       <h1>Who can make it?</h1>
-      <p class="craft-lede">Everyone in the guild with at least <span data-min>250</span> skill in a profession. Click a profession to see the recipes that person knows, or search for a recipe to see who can make it.</p>
+      <p class="craft-lede">Everyone in the guild with at least <span data-min>250</span> skill in a profession, grouped by profession. Open a profession to see who has it, click a recipe count to see what that person knows, or search for a recipe to see who can make it.</p>
     </div>
 
     <div class="craft-tools" role="search">
       <input type="search" placeholder="Find a member or a recipe" aria-label="Find a member or a recipe" data-search>
       <div class="craft-chips" data-chips role="group" aria-label="Profession"></div>
     </div>
-    <p class="craft-meta" data-meta>Loading the guild…</p>
+    <div class="prof-meta-row"><p class="craft-meta" data-meta>Loading the guild…</p><button type="button" class="toggle-all" data-toggle-all hidden>Expand all</button></div>
 
     <div data-hits></div>
-    <div class="prof-grid" data-list><div class="loading">Loading the guild…</div></div>
+    <div class="prof-groups" data-list><div class="loading">Loading the guild…</div></div>
   </main>
 
   <div class="recipe-panel" data-panel hidden>
