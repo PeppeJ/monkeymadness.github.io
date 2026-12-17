@@ -55,7 +55,8 @@
   let data = null;               // recipes.json
   let guild = null;              // MMGuild data: who in the guild knows which recipe
   const prices = { map: new Map(), at: 0, ready: false };
-  const prefs = Object.assign({ prof: "All", worth: false, sort: "name", closed: [] }, store.get(CONFIG.prefsKey, {}));
+  const prefs = Object.assign({ worth: false, sort: "name", closed: [] }, store.get(CONFIG.prefsKey, {}));
+  delete prefs.prof; // the profession buttons are gone; the collapsible groups do that job
   if (!prefs.sortPicked) prefs.sort = "name"; // Name is the default unless the visitor picked a sort themselves
   let query = "";
 
@@ -302,7 +303,6 @@
   function render() {
     const list = $("[data-list]");
     const rows = data.list.map(analyse).filter((r) => {
-      if (prefs.prof !== "All" && r.prof !== prefs.prof) return false;
       if (prefs.worth && !(r.verdict === "craft" || r.verdict === "craft-only")) return false; // cheaper to craft
       if (query && !r.name.toLowerCase().includes(query)) return false;
       if (prefs.guild && !crafterList(r.id).length) return false;
@@ -341,14 +341,6 @@
     if (window.$WowheadPower) window.$WowheadPower.refreshLinks();
   }
 
-  function renderChips() {
-    const profs = ["All", ...new Set(data.list.map((id) => {
-      const c = data.crafts[id]; return c ? data.professions[c.skill] || "Other" : "Not craftable";
-    }))].sort((a, b) => (a === "All" ? -1 : b === "All" ? 1 : a === "Not craftable" ? 1 : b === "Not craftable" ? -1 : a.localeCompare(b)));
-    if (!profs.includes(prefs.prof)) prefs.prof = "All";
-    $("[data-chips]").innerHTML = profs.map((p) => `<button type="button" class="chip${p === prefs.prof ? " on" : ""}" data-prof="${esc(p)}" aria-pressed="${p === prefs.prof}">${p !== "All" ? img(CONFIG.profIcons[p] || "inv_misc_bag_10", 16) : ""}${esc(p)}</button>`).join("");
-  }
-
   function renderMeta() {
     const updated = prices.at ? new Date(prices.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
     const recipes = data.updated ? new Date(data.updated).toLocaleDateString([], { day: "numeric", month: "short" }) : "";
@@ -360,10 +352,6 @@
 
   // ------------------------------------------------------------------ events
   function bind() {
-    $("[data-chips]").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-prof]"); if (!b) return;
-      prefs.prof = b.dataset.prof; store.set(CONFIG.prefsKey, prefs); renderChips(); render();
-    });
     // Remember which professions and sub-groups are folded.
     $("[data-list]").addEventListener("toggle", (e) => {
       const d = e.target; if (!d.matches?.("details[data-key]") || query) return;
@@ -419,7 +407,7 @@
       return;
     }
     if (window.MMGuild) guild = await window.MMGuild.load("../");
-    renderChips(); bind();
+    bind();
     render(); // without prices first, so the list shows straight away
     await loadPrices(Object.keys(data.items).map(Number));
     renderMeta(); render();
@@ -433,8 +421,8 @@
     if (!id) return;
     let row = document.querySelector(`.crow[data-id="${id}"]`);
     if (!row) { // hidden by a filter or the search: show everything for this visit
-      query = ""; $("[data-search]").value = ""; prefs.prof = "All"; prefs.worth = false; prefs.guild = false;
-      $("[data-worth]").checked = false; $("[data-guildcraft]").checked = false; renderChips(); render();
+      query = ""; $("[data-search]").value = ""; prefs.worth = false; prefs.guild = false;
+      $("[data-worth]").checked = false; $("[data-guildcraft]").checked = false; render();
       row = document.querySelector(`.crow[data-id="${id}"]`);
     }
     if (!row) return;
