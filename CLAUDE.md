@@ -1,0 +1,86 @@
+# Monkey Madness guild site: house rules
+
+Static site for the WoW: Forever guild Monkey Madness (EU, Alliance), served by GitHub Pages at raid.peppej.se.
+Read this before adding or changing a page. When a rule here and the code disagree, make the code follow the rule,
+or update this file in the same change.
+
+## Pages
+
+| Page | Folder | What it is |
+|---|---|---|
+| Home | `/` | Hero, upcoming raids (Raid-Helper), page cards |
+| Raid Consumables | `consumables/` | Docs layout: spec outliner left, list, "on this page" right |
+| Craft or Buy | `crafting/` | Every consumable: AH price, craft cost, guild crafters |
+| Professions | `professions/` | Members with 225+ in a profession, grouped by profession, with recipe lists |
+
+Nav order is always **Home, Raid Consumables, Craft or Buy, Professions**, and the Home page cards follow the same
+order. A new page gets a link in the `topnav` of **every** page (with `class="current"` on its own page) and a card
+on Home, in the same position.
+
+## New page skeleton
+
+Copy `crafting/index.html` or `professions/index.html`; don't invent a new layout. The parts:
+
+- `<body class="home">`, the shared `topbar`: crest, `brand-guild` "Monkey Madness", `brand-title` = page name, then `topnav`.
+- `<main class="front craft-page">` (1180px wide; Home uses 1040px).
+- `craft-head`: kicker (`hero-kicker craft-kicker`, short, uppercase via CSS), `h1`, one `craft-lede` paragraph.
+- `craft-tools` toolbar, then a `craft-meta` line saying where the data comes from and when it was updated.
+- Content in collapsible groups, then `<footer class="front-footer footer" data-footer>` with attributions.
+- Title tag: `Page name · Monkey Madness`. Favicon `assets/crest-64.png`. Inter from Google Fonts.
+
+## Styling rules
+
+All styles live in `assets/style.css`. Use its variables, never hard-coded colours or sizes:
+`--bg --bg-subtle --bg-hover --line --line-strong --text --text-2 --text-3 --accent --accent-soft --done --done-soft
+--min --rec --ext --gold --radius --shadow --ctl-h`. Every colour must work in dark mode too (the variables handle it).
+
+When two pages could look different, pick the **more compact** option or the one **most pages already use**.
+
+- **Titles:** `h1` 32px (the global rule; 26px on phones). No per-page title sizes. The Home hero is the only exception.
+- **Lede:** one paragraph, 16px, `--text-2`, max 760px wide.
+- **Controls:** search boxes, selects and the toggle buttons next to them are all `height: var(--ctl-h)` (36px),
+  14px text (13px in pills), 8px radius for boxes, pill radius for buttons.
+- **Toolbar order:** search, then Sort, then toggle filters. Filters are `toggle-chip` pill buttons (hidden checkbox,
+  empty circle off, green tick on) with **short labels** ("Cheaper to craft", "Guild can craft") and the long
+  explanation in `title`. No plain checkboxes, no profession filter buttons: collapsible groups do that job.
+- **Groups:** `<details class="craft-group">` with `summary.craft-group-head` (chevron, 26px icon, name, then the
+  stats in a `<small>` right after the name, not pushed to the right). Sub-groups use `craft-sub`.
+  Professions groups start folded; offer an "Expand all / Collapse all" button when there are many groups.
+- **Rows:** white card, 1px `--line` border, 10px radius, `--shadow`, padding `6px 12px`. A coloured 4px left
+  border marks something (class colour for a person, green for "guild can craft").
+- **Highlighting a winner:** green (`--done`, `--done-soft` background, a small uppercase tag). Don't add extra
+  text bubbles when a highlight or a column already says it.
+- **Small labels:** column headers and mobile cell labels are 10.5–11px, 700 weight, uppercase, `.05–.06em` spacing,
+  `--text-3`.
+- **Chips for people:** `.who` with `--cc` set to the class colour from `MMGuild.CLASS_COLORS`.
+  Item quality colours: `.rq2` green, `.rq3` blue, `.rq4` purple; never Wowhead's `q1` (white, invisible on light).
+- **Icons:** Wowhead's CDN, `https://wow.zamimg.com/images/wow/icons/large/<name>.jpg`, 4–5px radius,
+  1px dark border. A spec-specific item gets a 16px round spec icon with a class-colour ring, not a text tag.
+- **Mobile:** test at 390px wide. Grids switch to named `grid-template-areas`; labels come from `data-label`
+  via `::before`. Breakpoints in use: 900px (table rows stack), 560px and 520px (phone tweaks).
+- **Hover popovers:** show on hover only for `(hover: hover) and (pointer: fine)`. On touch, tap toggles, tapping
+  outside, × or Escape closes. A click never pins a popover on a mouse device.
+
+## Writing on the page
+
+Plain, short English. Say what something is for, not how it was built. Buttons and labels: a few words.
+Numbers as the game shows them (gold/silver/copper coins via the shared money helpers).
+Credit sources in the footer: Wowhead for icons and tooltips, "Data by Umbral Market" (linked) for prices,
+Raid-Helper, the armory and Recipe Registry where used.
+
+## Data and scripts
+
+- Data lives in `data/*.json`, written by GitHub Actions in `.github/workflows/` with scripts in `scripts/`.
+  Workflows commit only when the data changed, as `github-actions[bot]`.
+- Prices: Umbral Market, `region=eu&set=B&faction=alliance`, cached 60 min in `localStorage`.
+- Guild roster and profession levels: `data/guild.json` (armory, daily). Recipes people know:
+  `data/known-recipes.json` and `data/recipe-names.json` (Recipe Registry upload). Crafting data: `data/recipes.json`.
+  Load guild data through `assets/guild-data.js` (`MMGuild.load()`), don't fetch it again per page.
+- Never put API keys or tokens in the site, the repo or the chat. Secrets go in GitHub Actions secrets.
+
+## Shipping a change
+
+1. Bump the `?v=` number on every `style.css`, `app.js` and `guild-data.js` link you changed, on **every** page
+   that loads it (Pages caches for 10 minutes).
+2. Check the page at desktop (about 1300px) and phone (390px) widths, light and dark, with no console errors.
+3. Push to `main`, wait for the Pages build to finish, then look at the live page on raid.peppej.se.

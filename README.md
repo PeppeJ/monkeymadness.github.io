@@ -10,6 +10,8 @@ Alliance AH prices shown with WoW coin icons, and a cost estimate for Minimum an
 - **AH button** shows the current Alliance auction house price (EU, PvE realm type) and opens the item on
   [Umbral Market](https://umbralmarket.com/forever). Data by Umbral Market.
 
+Style and page conventions for new pages are in [CLAUDE.md](CLAUDE.md).
+
 ## Editing the list
 
 Officers edit the Google Sheet, tabs **Guild List**, **Guild Items** and **Lists** (which feeds the dropdowns). The site reads them every time it loads,
