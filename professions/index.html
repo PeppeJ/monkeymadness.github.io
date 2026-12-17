@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professions · Monkey Madness</title>
+  <meta name="description" content="Who in Monkey Madness has which profession, their skill level and the recipes they know.">
+  <link rel="icon" type="image/png" href="../assets/crest-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=24">
+  <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
+  <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
+  <script src="../assets/guild-data.js?v=24" defer></script>
+  <script src="app.js?v=24" defer></script>
+</head>
+<body class="home">
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img class="brand-crest" src="../assets/crest.png" alt="" width="34" height="34">
+      <span class="brand-text"><span class="brand-guild">Monkey Madness</span><span class="brand-title">Professions</span></span>
+    </a>
+    <nav class="topnav" aria-label="Site"><a href="../">Home</a><a href="../consumables/">Raid Consumables</a><a href="../crafting/">Craft or Buy</a><a href="./" class="current">Professions</a></nav>
+  </header>
+
+  <main class="front craft-page">
+    <div class="craft-head">
+      <p class="hero-kicker craft-kicker">Guild crafters</p>
+      <h1>Who can make it?</h1>
+      <p class="craft-lede">Everyone in the guild with at least <span data-min>250</span> skill in a profession. Click a profession to see the recipes that person knows, or search for a recipe to see who can make it.</p>
+    </div>
+
+    <div class="craft-tools" role="search">
+      <input type="search" placeholder="Find a member or a recipe" aria-label="Find a member or a recipe" data-search>
+      <div class="craft-chips" data-chips role="group" aria-label="Profession"></div>
+    </div>
+    <p class="craft-meta" data-meta>Loading the guild…</p>
+
+    <div data-hits></div>
+    <div class="prof-grid" data-list><div class="loading">Loading the guild…</div></div>
+  </main>
+
+  <div class="recipe-panel" data-panel hidden>
+    <div class="recipe-panel-box" role="dialog" aria-modal="true" aria-labelledby="rp-title">
+      <div class="rp-head">
+        <div data-rp-title id="rp-title"></div>
+        <button type="button" class="bd-close rp-close" aria-label="Close" data-rp-close>×</button>
+      </div>
+      <input type="search" class="rp-filter" placeholder="Filter recipes" aria-label="Filter recipes" data-rp-filter>
+      <ul class="rp-list" data-rp-list></ul>
+    </div>
+  </div>
+
+  <footer class="front-footer footer" data-footer></footer>
+  <noscript><p style="padding:2rem">This page needs JavaScript.</p></noscript>
+</body>
+</html>

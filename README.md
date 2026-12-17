@@ -60,3 +60,17 @@ profession, skill level, recipe and recipe price.
   item teaches each craft. If the workflow log says "No recipe info for spells …", add those spells there.
 - Reagents use a vendor price only when they come only from vendors (vials, spices); everything else uses
   the auction house.
+
+## Professions (`professions/`)
+
+Members with at least 250 in a profession, their skill levels, and the recipes they know.
+
+- **Skill levels** come from the WoW Forever armory. `.github/workflows/guild.yml` runs `scripts/build-guild.mjs`
+  every day and writes `data/guild.json`. If the log says `PersistedQueryNotFound`, Blizzard changed the armory:
+  copy the new `GetGuildRoster` documentId from the guild page's script into `ROSTER_QUERY_HASH`.
+- **Recipe lists** come from the Recipe Registry addon. Upload `RecipeRegistry_Forever.lua` (from
+  `World of Warcraft/_forever_/WTF/Account/<account>/SavedVariables/`) into the `raw/` folder on GitHub
+  (Add file → Upload files). `.github/workflows/recipe-registry.yml` turns it into `data/known-recipes.json`,
+  looks up recipe names in `data/recipe-names.json`, and deletes the raw file. Uploads merge: a profession
+  is only replaced by a newer copy.
+- Craft or Buy shows the same crafters on each item (`assets/guild-data.js` is shared by both pages).

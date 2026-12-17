@@ -53,6 +53,7 @@
 
   // ------------------------------------------------------------------ data
   let data = null;               // recipes.json
+  let guild = null;              // MMGuild data: who in the guild knows which recipe
   const prices = { map: new Map(), at: 0, ready: false };
   const prefs = Object.assign({ prof: "All", worth: false, sort: "save", closed: [] }, store.get(CONFIG.prefsKey, {}));
   let query = "";
@@ -179,6 +180,9 @@
     const meta = c
       ? `<span class="prof-tag">${img(CONFIG.profIcons[r.prof] || "inv_misc_questionmark", 16)}${esc(r.prof)}${c.at ? ` ${c.at}` : ""}</span>${makes ? ` · ${makes}` : ""}`
       : `<span class="prof-tag none">${esc(r.origin)}</span>`;
+    const who = crafterList(r.id);
+    const whoChip = who.length
+      ? ` · <a class="crafter-chip" href="../professions/?q=${encodeURIComponent(r.name)}" title="Guild crafters: ${esc(who.map((c) => c.name).join(", "))}">${who.length} guild crafter${who.length === 1 ? "" : "s"}</a>` : "";
     const ahWins = r.verdict === "buy" || r.verdict === "buy-missing";
     const craftWins = r.verdict === "craft" || r.verdict === "craft-only";
     const ahPrice = r.ah
@@ -191,11 +195,20 @@
       : '<span class="cell-note">missing reagent prices</span>';
     return `<li class="crow v-${r.verdict}" tabindex="0" data-id="${r.id}" aria-label="${esc(r.name)}">
       <a class="cicon" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener" tabindex="-1">${img(r.icon, 36)}</a>
-      <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}</div></div>
+      <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}${whoChip}</div></div>
       <div class="cah${ahWins && r.verdict === "buy" ? " wins" : ""}" data-label="Auction house">${ahWins && r.verdict === "buy" ? '<span class="win-tag">Buy</span>' : ""}${ahPrice}${diffHtml(r, "ah")}</div>
       <div class="ccraft${craftWins ? " wins" : ""}" data-label="Craft cost">${craftWins ? '<span class="win-tag">Craft</span>' : ""}${craftPrice}${diffHtml(r, "craft")}</div>
       ${r.craft ? breakdownHtml(r) : ""}
     </li>`;
+  }
+
+  const crafterList = (id) => guild?.crafters.get(+id) || [];
+
+  function craftersHtml(r) {
+    const who = crafterList(r.id);
+    if (!who.length) return guild ? `<div class="bd-crafters"><span class="bd-label">Guild crafters</span><span class="bd-hint">Nobody has shared this recipe yet (Recipe Registry addon).</span></div>` : "";
+    return `<div class="bd-crafters"><span class="bd-label">Guild crafters</span>${who.map((c) =>
+      `<a class="who" href="../professions/#m-${esc(c.member?.slug || "")}" style="--cc:${window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}${c.skill ? ` <small>${c.skill}</small>` : ""}</a>`).join("")}</div>`;
   }
 
   function breakdownHtml(r) {
@@ -246,6 +259,7 @@
       </table>
       ${compare}
       ${recipe}
+      ${craftersHtml(r)}
     </div>`;
   }
 
@@ -278,6 +292,7 @@
       if (prefs.prof !== "All" && r.prof !== prefs.prof) return false;
       if (prefs.worth && !(r.verdict === "craft" || r.verdict === "craft-only")) return false; // cheaper to craft
       if (query && !r.name.toLowerCase().includes(query)) return false;
+      if (prefs.guild && !crafterList(r.id).length) return false;
       return true;
     });
     const order = ["Alchemy", "Cooking", "Engineering", "Blacksmithing", "Leatherworking", "Tailoring", "Enchanting", "First Aid"];
@@ -343,6 +358,8 @@
       d.open ? set.delete(d.dataset.key) : set.add(d.dataset.key);
       prefs.closed = [...set]; store.set(CONFIG.prefsKey, prefs);
     }, true);
+    const gbox = $("[data-guildcraft]"); gbox.checked = !!prefs.guild;
+    gbox.addEventListener("change", () => { prefs.guild = gbox.checked; store.set(CONFIG.prefsKey, prefs); render(); });
     const worth = $("[data-worth]"); worth.checked = prefs.worth;
     worth.addEventListener("change", () => { prefs.worth = worth.checked; store.set(CONFIG.prefsKey, prefs); render(); });
     const sort = $("[data-sort]"); sort.value = prefs.sort;
@@ -380,6 +397,7 @@
       $("[data-list]").innerHTML = `<p class="raids-empty">The recipe list couldn't be loaded (${esc(err.message)}). Try again in a minute.</p>`;
       return;
     }
+    if (window.MMGuild) guild = await window.MMGuild.load("../");
     renderChips(); bind();
     render(); // without prices first, so the list shows straight away
     await loadPrices(Object.keys(data.items).map(Number));
