@@ -21,7 +21,8 @@
   function members() {
     return D.guild.members.filter((m) => m.professions.some((p) => p.skill >= G.MIN_SKILL));
   }
-  const known = (m, profName) => D.known.members?.[m.name]?.[profName] || null;
+  // An entry with no recipes counts as no data: the addon never scanned that profession
+  const known = (m, profName) => { const k = D.known.members?.[m.name]?.[profName]; return k && k.count > 0 ? k : null; };
 
   const ORDER = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring",
     "Herbalism", "Mining", "Skinning", "Cooking", "First Aid", "Fishing"];
