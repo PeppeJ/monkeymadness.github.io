@@ -73,4 +73,8 @@ Members with at least 250 in a profession, their skill levels, and the recipes t
   (Add file → Upload files). `.github/workflows/recipe-registry.yml` turns it into `data/known-recipes.json`,
   looks up recipe names in `data/recipe-names.json`, and deletes the raw file. Uploads merge: a profession
   is only replaced by a newer copy.
+- **Automatic upload from a PC:** `scripts/sync-recipe-registry.ps1` uploads the addon file whenever it has
+  changed (Windows scheduled task: at log-in and every 2 hours). Install once with
+  `powershell -ExecutionPolicy Bypass -File sync-recipe-registry.ps1 -Install` and a fine-grained GitHub token
+  that can only write this repository's contents. `-Uninstall` removes it again; `-SetToken` replaces an expired token.
 - Craft or Buy shows the same crafters on each item (`assets/guild-data.js` is shared by both pages).
