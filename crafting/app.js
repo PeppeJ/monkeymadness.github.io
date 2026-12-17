@@ -182,9 +182,11 @@
       ? `<span class="prof-tag">${img(CONFIG.profIcons[r.prof] || "inv_misc_questionmark", 16)}${esc(r.prof)}${c.at ? ` ${c.at}` : ""}</span>${makes ? ` · ${makes}` : ""}`
       : `<span class="prof-tag none">${esc(r.origin)}</span>`;
     const who = crafterList(r.id);
-    const whoLine = who.length
-      ? `<div class="gcraft"><span class="gc-badge" title="Someone in the guild knows this recipe">${HAMMER}Guild crafter${who.length === 1 ? "" : "s"}</span>${who.slice(0, 3).map(copyBtn).join("")}${who.length > 3
-        ? `<a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}" title="${esc(who.slice(3).map((c) => c.name).join(", "))}">+${who.length - 3} more</a>` : ""}</div>` : "";
+    const guildCell = who.length
+      ? `<div class="cguild has" data-label="Guild crafters"><span class="gc-badge">${HAMMER}${who.length} guild crafter${who.length === 1 ? "" : "s"}</span>
+          <div class="gc-names">${who.slice(0, 2).map(copyBtn).join("")}${who.length > 2
+            ? `<a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}" title="${esc(who.slice(2).map((c) => c.name).join(", "))}">+${who.length - 2} more</a>` : ""}</div></div>`
+      : `<div class="cguild" data-label="Guild crafters"><span class="gc-none">${r.craft ? "None in the guild yet" : "—"}</span></div>`;
     const ahWins = r.verdict === "buy" || r.verdict === "buy-missing";
     const craftWins = r.verdict === "craft" || r.verdict === "craft-only";
     const ahPrice = r.ah
@@ -197,7 +199,8 @@
       : '<span class="cell-note">missing reagent prices</span>';
     return `<li class="crow v-${r.verdict}${who.length ? " has-crafters" : ""}" tabindex="0" data-id="${r.id}" aria-label="${esc(r.name)}">
       <a class="cicon" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener" tabindex="-1">${img(r.icon, 36)}</a>
-      <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}</div>${whoLine}</div>
+      <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}</div></div>
+      ${guildCell}
       <div class="cah${ahWins && r.verdict === "buy" ? " wins" : ""}" data-label="Auction house">${ahWins && r.verdict === "buy" ? '<span class="win-tag">Buy</span>' : ""}${ahPrice}${diffHtml(r, "ah")}</div>
       <div class="ccraft${craftWins ? " wins" : ""}" data-label="Craft cost">${craftWins ? '<span class="win-tag">Craft</span>' : ""}${craftPrice}${diffHtml(r, "craft")}</div>
       ${r.craft ? breakdownHtml(r) : ""}
@@ -326,7 +329,7 @@
       const pk = `p:${k}`;
       return `<details class="craft-group" data-key="${esc(pk)}"${closed.has(pk) ? "" : " open"}>
         <summary class="craft-group-head"><span class="chev" aria-hidden="true"></span>${img(CONFIG.profIcons[k] || "inv_misc_bag_10", 26)}<span>${esc(k)}</span><small>${count(g, k)}</small></summary>
-        <div class="crow-head" aria-hidden="true"><span></span><span>Item</span><span>Auction house</span><span>Craft cost</span></div>
+        <div class="crow-head" aria-hidden="true"><span></span><span>Item</span><span>Guild crafters</span><span>Auction house</span><span>Craft cost</span></div>
         ${tkeys.map((t) => {
           const sub = types.get(t).sort(sorter), sk = `${pk}/${t}`;
           return `<details class="craft-sub" data-key="${esc(sk)}"${closed.has(sk) ? "" : " open"}>

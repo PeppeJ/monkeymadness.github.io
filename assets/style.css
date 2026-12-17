@@ -702,9 +702,10 @@ details.howto .legend { margin-top: 4px; }
 details[open] > summary > .chev { transform: rotate(45deg); }
 .craft-group-head img { border-radius: 5px; border: 1px solid #2b2b2b; }
 .craft-group-head small { font-size: 13px; font-weight: 500; color: var(--text-3); }
-.crow-head, .crow { display: grid; grid-template-columns: 36px minmax(0, 1fr) 210px 210px; gap: 14px; align-items: center; }
+.crow-head, .crow { display: grid; grid-template-columns: 36px minmax(0, 1fr) 190px 210px 210px; gap: 14px; align-items: center; }
 .crow-head { padding: 0 14px 2px 28px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
-.crow-head span:nth-child(3), .crow-head span:nth-child(4) { text-align: right; padding-right: 10px; }
+.crow-head span:nth-child(3) { padding-left: 10px; }
+.crow-head span:nth-child(4), .crow-head span:nth-child(5) { text-align: right; padding-right: 10px; }
 .craft-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .crow {
   position: relative; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
@@ -801,17 +802,19 @@ details[open] > summary > .chev { transform: rotate(45deg); }
   .crow-head { display: none; }
   .crow {
     grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "icon name name" "ah ah craft";
+    grid-template-areas: "icon name name" "ah ah craft" "guild guild guild";
     row-gap: 10px; column-gap: 10px;
   }
   .cicon { grid-area: icon; align-self: start; }
   .cname { grid-area: name; }
   .cah { grid-area: ah; align-items: flex-start; }
   .ccraft { grid-area: craft; align-items: flex-end; }
+  .cguild { grid-area: guild; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .cguild:not(.has) { display: none; }
   .cah::before, .ccraft::before { content: attr(data-label); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
   .cah.wins::before, .ccraft.wins::before { color: var(--done); }
   .win-tag { display: none; }
-  .bd { position: static; width: auto; min-width: 0; overflow-x: auto; grid-column: 1 / -1; grid-row: 4; margin-top: 2px; box-shadow: none; }
+  .bd { position: static; width: auto; min-width: 0; overflow-x: auto; grid-column: 1 / -1; grid-row: auto; margin-top: 2px; box-shadow: none; }
 }
 @media (max-width: 520px) {
   .craft-head h1 { font-size: 28px; }
@@ -913,7 +916,11 @@ body.panel-open { overflow: hidden; }
   .prof-meta-row { flex-direction: column; gap: 4px; }
 }
 .crow.has-crafters { box-shadow: inset 4px 0 0 var(--done); }
-.gcraft { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; }
+.cguild { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; min-height: 52px; padding: 6px 10px; border-radius: 9px; border: 1px solid transparent; }
+.cguild.has { background: color-mix(in srgb, var(--done) 7%, var(--bg)); border-color: color-mix(in srgb, var(--done) 35%, transparent); }
+.gc-names { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.gc-names .who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gc-none { font-size: 12.5px; color: var(--text-3); }
 .gc-badge {
   display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
   color: var(--done); background: color-mix(in srgb, var(--done) 13%, transparent); border: 1px solid color-mix(in srgb, var(--done) 40%, transparent);
