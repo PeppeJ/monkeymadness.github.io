@@ -914,6 +914,19 @@ body.panel-open { overflow: hidden; }
   .pg-stats { flex-basis: 100%; margin-left: 30px; text-align: left; }
   .prof-meta-row { flex-direction: column; gap: 4px; }
 }
-.crafter-chip { font-weight: 600; color: var(--accent); }
+.crow.has-crafters { box-shadow: inset 4px 0 0 var(--done); }
+.gcraft { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; }
+.gc-badge {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em;
+  color: var(--done); background: color-mix(in srgb, var(--done) 13%, transparent); border: 1px solid color-mix(in srgb, var(--done) 40%, transparent);
+  padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+}
+button.who { font: inherit; font-size: 12.5px; font-weight: 600; cursor: copy; position: relative; line-height: 1.5; }
+button.who:hover { border-color: var(--accent); background: var(--accent-soft); }
+.who.copied::after {
+  content: attr(data-copied); position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%);
+  font-size: 11.5px; font-weight: 700; color: #fff; background: var(--done); padding: 2px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; z-index: 5;
+}
+.gc-more { font-size: 12px; font-weight: 600; color: var(--accent); }
 .bd-crafters { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .bd-crafters .who small { color: var(--done); font-weight: 700; }

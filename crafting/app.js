@@ -181,8 +181,9 @@
       ? `<span class="prof-tag">${img(CONFIG.profIcons[r.prof] || "inv_misc_questionmark", 16)}${esc(r.prof)}${c.at ? ` ${c.at}` : ""}</span>${makes ? ` · ${makes}` : ""}`
       : `<span class="prof-tag none">${esc(r.origin)}</span>`;
     const who = crafterList(r.id);
-    const whoChip = who.length
-      ? ` · <a class="crafter-chip" href="../professions/?q=${encodeURIComponent(r.name)}" title="Guild crafters: ${esc(who.map((c) => c.name).join(", "))}">${who.length} guild crafter${who.length === 1 ? "" : "s"}</a>` : "";
+    const whoLine = who.length
+      ? `<div class="gcraft"><span class="gc-badge" title="Someone in the guild knows this recipe">${HAMMER}Guild crafter${who.length === 1 ? "" : "s"}</span>${who.slice(0, 3).map(copyBtn).join("")}${who.length > 3
+        ? `<a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}" title="${esc(who.slice(3).map((c) => c.name).join(", "))}">+${who.length - 3} more</a>` : ""}</div>` : "";
     const ahWins = r.verdict === "buy" || r.verdict === "buy-missing";
     const craftWins = r.verdict === "craft" || r.verdict === "craft-only";
     const ahPrice = r.ah
@@ -193,9 +194,9 @@
     const craftPrice = !r.craft ? `<span class="cell-note">${esc(r.origin)}</span>`
       : r.craft.complete ? `<span class="craft-cost">${moneyHtml(r.craft.perItem)}</span>`
       : '<span class="cell-note">missing reagent prices</span>';
-    return `<li class="crow v-${r.verdict}" tabindex="0" data-id="${r.id}" aria-label="${esc(r.name)}">
+    return `<li class="crow v-${r.verdict}${who.length ? " has-crafters" : ""}" tabindex="0" data-id="${r.id}" aria-label="${esc(r.name)}">
       <a class="cicon" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener" tabindex="-1">${img(r.icon, 36)}</a>
-      <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}${whoChip}</div></div>
+      <div class="cname"><a class="wh" href="${CONFIG.wowhead(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a><div class="cmeta">${meta}</div>${whoLine}</div>
       <div class="cah${ahWins && r.verdict === "buy" ? " wins" : ""}" data-label="Auction house">${ahWins && r.verdict === "buy" ? '<span class="win-tag">Buy</span>' : ""}${ahPrice}${diffHtml(r, "ah")}</div>
       <div class="ccraft${craftWins ? " wins" : ""}" data-label="Craft cost">${craftWins ? '<span class="win-tag">Craft</span>' : ""}${craftPrice}${diffHtml(r, "craft")}</div>
       ${r.craft ? breakdownHtml(r) : ""}
@@ -203,12 +204,21 @@
   }
 
   const crafterList = (id) => guild?.crafters.get(+id) || [];
+  const HAMMER = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M6.1 1.3 9.3 4.5l-1.1 1.1 1.4 1.4-1.1 1.1-1.4-1.4-5 5a.9.9 0 0 1-1.3-1.3l5-5L4.4 4l1.1-1.1-.6-.6zM9 8.4l5.6 5.6a.9.9 0 0 1-1.3 1.3L7.7 9.7z"/></svg>';
+  // A crafter's name as a button that copies it, ready for /w in game
+  const copyBtn = (c) => `<button type="button" class="who gc-name" data-copy="${esc(c.name)}" title="Copy “${esc(c.name)}” to whisper them in game${c.skill ? ` (${esc(c.prof)} ${c.skill})` : ""}" style="--cc:${window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}${c.skill ? ` <small>${c.skill}</small>` : ""}</button>`;
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {
+      const t = Object.assign(document.createElement("textarea"), { value: text }); t.style.cssText = "position:fixed;opacity:0";
+      document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); return ok;
+    }
+  }
 
   function craftersHtml(r) {
     const who = crafterList(r.id);
     if (!who.length) return guild ? `<div class="bd-crafters"><span class="bd-label">Guild crafters</span><span class="bd-hint">Nobody has shared this recipe yet (Recipe Registry addon).</span></div>` : "";
-    return `<div class="bd-crafters"><span class="bd-label">Guild crafters</span>${who.map((c) =>
-      `<a class="who" href="../professions/#m-${esc(c.member?.slug || "")}" style="--cc:${window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)"}">${esc(c.name)}${c.skill ? ` <small>${c.skill}</small>` : ""}</a>`).join("")}</div>`;
+    return `<div class="bd-crafters"><span class="bd-label">Guild crafters</span>${who.map(copyBtn).join("")}
+      <a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}">See on Professions ↗</a><span class="bd-hint">Click a name to copy it.</span></div>`;
   }
 
   function breakdownHtml(r) {
@@ -370,6 +380,14 @@
     const hoverable = window.matchMedia("(hover: hover) and (pointer: fine)");
     const closeAll = () => document.querySelectorAll(".crow.open").forEach((r) => r.classList.remove("open"));
     document.addEventListener("click", (e) => {
+      const cp = e.target.closest("[data-copy]");
+      if (cp) {
+        copyText(cp.dataset.copy).then((ok) => {
+          cp.dataset.copied = ok ? "Copied!" : "Couldn't copy";
+          cp.classList.add("copied"); clearTimeout(cp._t); cp._t = setTimeout(() => cp.classList.remove("copied"), 1400);
+        });
+        return;
+      }
       if (e.target.closest("[data-close]")) { e.stopPropagation(); closeAll(); return; }
       const row = e.target.closest(".crow");
       if (!row) { closeAll(); return; }
