@@ -183,8 +183,7 @@
       : `<span class="prof-tag none">${esc(r.origin)}</span>`;
     const who = crafterList(r.id);
     const guildCell = who.length
-      ? `<div class="cguild has" data-label="Guild crafters"><span class="gc-badge">${HAMMER}${who.length} guild crafter${who.length === 1 ? "" : "s"}</span>
-          <div class="gc-names">${who.slice(0, 2).map(copyBtn).join("")}${who.length > 2
+      ? `<div class="cguild has" data-label="Guild crafters"><div class="gc-names">${who.slice(0, 2).map(copyBtn).join("")}${who.length > 2
             ? `<a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}" title="${esc(who.slice(2).map((c) => c.name).join(", "))}">+${who.length - 2} more</a>` : ""}</div></div>`
       : `<div class="cguild" data-label="Guild crafters"><span class="gc-none">${r.craft ? "None in the guild yet" : "—"}</span></div>`;
     const ahWins = r.verdict === "buy" || r.verdict === "buy-missing";

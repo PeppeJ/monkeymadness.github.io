@@ -811,8 +811,8 @@ details[open] > summary > .chev { transform: rotate(45deg); }
   .ccraft { grid-area: craft; align-items: flex-end; }
   .cguild { grid-area: guild; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .cguild:not(.has) { display: none; }
-  .cah::before, .ccraft::before { content: attr(data-label); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
-  .cah.wins::before, .ccraft.wins::before { color: var(--done); }
+  .cah::before, .ccraft::before, .cguild.has::before { content: attr(data-label); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+  .cah.wins::before, .ccraft.wins::before, .cguild.has::before { color: var(--done); }
   .win-tag { display: none; }
   .bd { position: static; width: auto; min-width: 0; overflow-x: auto; grid-column: 1 / -1; grid-row: auto; margin-top: 2px; box-shadow: none; }
 }
