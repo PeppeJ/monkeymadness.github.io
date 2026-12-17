@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=33">
+  <link rel="stylesheet" href="../assets/style.css?v=34">
   <!-- Wowhead tooltips: hover an item for the in-game tooltip -->
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
   <script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
@@ -34,14 +34,14 @@
 
     <div class="craft-tools" role="search">
       <input type="search" placeholder="Find an item" aria-label="Find an item" data-search>
-      <label class="craft-check"><input type="checkbox" data-worth> Only cheaper to craft</label>
-      <label class="craft-check"><input type="checkbox" data-guildcraft> Only what a guildie can craft</label>
       <label class="craft-sort">Sort
         <select data-sort>
           <option value="name">Name</option>
           <option value="save">Biggest saving</option>
         </select>
       </label>
+      <label class="toggle-chip" title="Only show items that are cheaper to craft than to buy"><input type="checkbox" data-worth><span>Cheaper to craft</span></label>
+      <label class="toggle-chip" title="Only show items someone in the guild can craft"><input type="checkbox" data-guildcraft><span>Guild can craft</span></label>
     </div>
     <p class="craft-meta" data-meta>Loading prices…</p>
 
