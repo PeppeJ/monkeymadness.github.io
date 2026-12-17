@@ -26,6 +26,7 @@
   const ORDER = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring",
     "Herbalism", "Mining", "Skinning", "Cooking", "First Aid", "Fishing"];
   const KIND = { Herbalism: "Gathering", Mining: "Gathering", Skinning: "Gathering", Cooking: "Secondary", "First Aid": "Secondary", Fishing: "Secondary" };
+  const ADDON = "https://www.curseforge.com/wow/addons/recipe-registry";
   const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const rowId = (profName, memberSlug) => `p-${slug(profName)}-${memberSlug}`;
   const opened = new Set(); // groups the visitor opened this visit; everything starts folded
@@ -41,7 +42,9 @@
       <span class="pp-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
       <span class="pp-skill">${p.skill}<small>/${p.max || 300}</small></span>
       ${k ? `<button type="button" class="pp-recipes" data-member="${esc(m.name)}" data-prof="${esc(p.name)}" title="Show the ${k.count} ${esc(p.name)} recipes ${esc(m.name)} knows">${k.count} recipe${k.count === 1 ? "" : "s"}</button>`
-        : `<span class="pp-norec"${G.CRAFTING.includes(p.name) ? ` title="No recipe list for ${esc(m.name)} yet: they don't use the Recipe Registry addon"` : ""}></span>`}
+        : G.CRAFTING.includes(p.name)
+          ? `<a class="pp-norec" href="${ADDON}" target="_blank" rel="noopener" title="${esc(m.name)} isn't using the Recipe Registry addon, so their ${esc(p.name)} recipes aren't known. Click to get the addon.">No Recipe Registry<span aria-hidden="true"> ↗</span></a>`
+          : "<span></span>"}
     </li>`;
   }
 
