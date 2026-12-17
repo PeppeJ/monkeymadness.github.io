@@ -4,6 +4,17 @@ Static site for the WoW: Forever guild Monkey Madness (EU, Alliance), served by 
 Read this before adding or changing a page. When a rule here and the code disagree, make the code follow the rule,
 or update this file in the same change.
 
+## Keep this file current (always)
+
+Whenever the guild leader asks for a style change ("remove the filter buttons", "make it its own column", "use
+toggle buttons instead of checkboxes", a colour, size, spacing or layout tweak), **update this file in the same
+commit**, without being asked:
+
+- write the decision down as a rule in the section it belongs to, so it also holds for future pages;
+- if it replaces or removes something, rewrite or delete the old rule so nothing here is out of date;
+- apply the rule to every page it affects, not only the one that was asked about;
+- mention it in the reply ("also noted in CLAUDE.md").
+
 ## Pages
 
 | Page | Folder | What it is |
