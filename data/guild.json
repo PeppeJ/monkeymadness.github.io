@@ -1,0 +1,1919 @@
+{
+ "updated": "2026-12-17T00:04:00.154Z",
+ "guild": "Monkey Madness",
+ "source": "WoW Forever armory",
+ "members": [
+  {
+   "name": "Peppski Kong",
+   "slug": "peppski-kong",
+   "level": 60,
+   "rank": 0,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 251,
+     "max": 300
+    },
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 23,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 215,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Geef Geld",
+   "slug": "geef-geld",
+   "level": 60,
+   "rank": 1,
+   "class": "Shaman",
+   "classSlug": "shaman",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Marcus Kale",
+   "slug": "marcus-kale",
+   "level": 60,
+   "rank": 1,
+   "class": "Rogue",
+   "classSlug": "rogue",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 140,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Mjölk Mjölksson",
+   "slug": "mjölk-mjölksson",
+   "level": 56,
+   "rank": 1,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 235,
+     "max": 300
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 4,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 52,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Nii Chan",
+   "slug": "nii-chan",
+   "level": 60,
+   "rank": 1,
+   "class": "Paladin",
+   "classSlug": "paladin",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 152,
+     "max": 225
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Oni Tsukai",
+   "slug": "oni-tsukai",
+   "level": 60,
+   "rank": 1,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 228,
+     "max": 300
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 150,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Pipij Kong",
+   "slug": "pipij-kong",
+   "level": 10,
+   "rank": 1,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 14,
+     "max": 75
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 43,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 54,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 26,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Ravenwolf Wolfmother",
+   "slug": "ravenwolf-wolfmother",
+   "level": 60,
+   "rank": 1,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 225,
+     "max": 300
+    },
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 225,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 297,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Sogeking Nakama",
+   "slug": "sogeking-nakama",
+   "level": 59,
+   "rank": 1,
+   "class": "Hunter",
+   "classSlug": "hunter",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 282,
+     "max": 300
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 299,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 263,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Alles Saai",
+   "slug": "alles-saai",
+   "level": 44,
+   "rank": 2,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 153,
+     "max": 225
+    },
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 180,
+     "max": 225
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 67,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 67,
+     "max": 150
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 150,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Asgarnia Mage",
+   "slug": "asgarnia-mage",
+   "level": 60,
+   "rank": 2,
+   "class": "Mage",
+   "classSlug": "mage",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 166,
+     "max": 225
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Ball Conjurer",
+   "slug": "ball-conjurer",
+   "level": 29,
+   "rank": 2,
+   "class": "Mage",
+   "classSlug": "mage",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 110,
+     "max": 150
+    },
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 122,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Bartho Bink",
+   "slug": "bartho-bink",
+   "level": 60,
+   "rank": 2,
+   "class": "Hunter",
+   "classSlug": "hunter",
+   "race": "High Order Skyborne",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 187,
+     "max": 225
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Biggest Paladin",
+   "slug": "biggest-paladin",
+   "level": 60,
+   "rank": 2,
+   "class": "Shaman",
+   "classSlug": "shaman",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 250,
+     "max": 300
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 60,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Exevo Pan",
+   "slug": "exevo-pan",
+   "level": 55,
+   "rank": 2,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 225,
+     "max": 225
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 109,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 5,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 74,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Fafner Laestadius",
+   "slug": "fafner-laestadius",
+   "level": 42,
+   "rank": 2,
+   "class": "Paladin",
+   "classSlug": "paladin",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 187,
+     "max": 225
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 150,
+     "max": 225
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 125,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 221,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Krp Il",
+   "slug": "krp-il",
+   "level": 11,
+   "rank": 2,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 37,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 9,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Krp Tide",
+   "slug": "krp-tide",
+   "level": 56,
+   "rank": 2,
+   "class": "Shaman",
+   "classSlug": "shaman",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 150,
+     "max": 225
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 59,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 2,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Mitta Man",
+   "slug": "mitta-man",
+   "level": 40,
+   "rank": 2,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 163,
+     "max": 225
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 248,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 190,
+     "max": 225
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 171,
+     "max": 225
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 150,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Rust God",
+   "slug": "rust-god",
+   "level": 23,
+   "rank": 2,
+   "class": "Hunter",
+   "classSlug": "hunter",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 11,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 126,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Telegrab Sama",
+   "slug": "telegrab-sama",
+   "level": 53,
+   "rank": 2,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 15,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 3,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Vlees Meester",
+   "slug": "vlees-meester",
+   "level": 60,
+   "rank": 2,
+   "class": "Shaman",
+   "classSlug": "shaman",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 131,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 225,
+     "max": 225
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Zoltarc Gizmodius",
+   "slug": "zoltarc-gizmodius",
+   "level": 60,
+   "rank": 2,
+   "class": "Shaman",
+   "classSlug": "shaman",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 225,
+     "max": 225
+    },
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 225,
+     "max": 225
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 30,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 150,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Archibald Dufort",
+   "slug": "archibald-dufort",
+   "level": 22,
+   "rank": 3,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 60,
+     "max": 150
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 152,
+     "max": 225
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 16,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 83,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Green Gang",
+   "slug": "green-gang",
+   "level": 44,
+   "rank": 3,
+   "class": "Mage",
+   "classSlug": "mage",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 233,
+     "max": 300
+    },
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 5,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 225,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Het Archief",
+   "slug": "het-archief",
+   "level": 17,
+   "rank": 3,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 14,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 216,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Liten Björn",
+   "slug": "liten-björn",
+   "level": 20,
+   "rank": 3,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 113,
+     "max": 150
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 75,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 3,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Nii Bank",
+   "slug": "nii-bank",
+   "level": 1,
+   "rank": 3,
+   "class": "Mage",
+   "classSlug": "mage",
+   "race": "Human",
+   "professions": []
+  },
+  {
+   "name": "Nii Sama",
+   "slug": "nii-sama",
+   "level": 1,
+   "rank": 3,
+   "class": "Mage",
+   "classSlug": "mage",
+   "race": "Gnome",
+   "professions": []
+  },
+  {
+   "name": "Onee Sama",
+   "slug": "onee-sama",
+   "level": 26,
+   "rank": 3,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 106,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 131,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Paly Dins",
+   "slug": "paly-dins",
+   "level": 31,
+   "rank": 3,
+   "class": "Paladin",
+   "classSlug": "paladin",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 140,
+     "max": 225
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 145,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 103,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 75,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Sheriff Pickles",
+   "slug": "sheriff-pickles",
+   "level": 39,
+   "rank": 3,
+   "class": "Hunter",
+   "classSlug": "hunter",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 233,
+     "max": 300
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 226,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 11,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 152,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Xzn Craft",
+   "slug": "xzn-craft",
+   "level": 1,
+   "rank": 3,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Human",
+   "professions": []
+  },
+  {
+   "name": "Xzn Een",
+   "slug": "xzn-een",
+   "level": 21,
+   "rank": 3,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 3,
+     "max": 75
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 195,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Xzn Twee",
+   "slug": "xzn-twee",
+   "level": 13,
+   "rank": 3,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 3,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Azc Records",
+   "slug": "azc-records",
+   "level": 6,
+   "rank": 4,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Human",
+   "professions": []
+  },
+  {
+   "name": "Bartho Blessed",
+   "slug": "bartho-blessed",
+   "level": 10,
+   "rank": 4,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Bueno Delen",
+   "slug": "bueno-delen",
+   "level": 3,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Gnome",
+   "professions": []
+  },
+  {
+   "name": "Droge Beer",
+   "slug": "droge-beer",
+   "level": 15,
+   "rank": 4,
+   "class": "Paladin",
+   "classSlug": "paladin",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 62,
+     "max": 150
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 46,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Eng Eng",
+   "slug": "eng-eng",
+   "level": 22,
+   "rank": 4,
+   "class": "Rogue",
+   "classSlug": "rogue",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 66,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 33,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Geef Res",
+   "slug": "geef-res",
+   "level": 18,
+   "rank": 4,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Geimporteerd Werkvolk",
+   "slug": "geimporteerd-werkvolk",
+   "level": 5,
+   "rank": 4,
+   "class": "Mage",
+   "classSlug": "mage",
+   "race": "Gnome",
+   "professions": []
+  },
+  {
+   "name": "Gwyn Fortuyn",
+   "slug": "gwyn-fortuyn",
+   "level": 12,
+   "rank": 4,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Kandarin Druid",
+   "slug": "kandarin-druid",
+   "level": 8,
+   "rank": 4,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": []
+  },
+  {
+   "name": "Khargrim Stonefist",
+   "slug": "khargrim-stonefist",
+   "level": 18,
+   "rank": 4,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 85,
+     "max": 150
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 77,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 55,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 75,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Krp Bloom",
+   "slug": "krp-bloom",
+   "level": 26,
+   "rank": 4,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "High Order Skyborne",
+   "professions": [
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 182,
+     "max": 225
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 166,
+     "max": 225
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 55,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Marcin Gortatino",
+   "slug": "marcin-gortatino",
+   "level": 30,
+   "rank": 4,
+   "class": "Hunter",
+   "classSlug": "hunter",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 94,
+     "max": 150
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 5,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 90,
+     "max": 150
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 42,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Mori Kami",
+   "slug": "mori-kami",
+   "level": 17,
+   "rank": 4,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 13,
+     "max": 75
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 40,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 24,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 21,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Natte Kat",
+   "slug": "natte-kat",
+   "level": 8,
+   "rank": 4,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": []
+  },
+  {
+   "name": "Pantzerfaust Pzf",
+   "slug": "pantzerfaust-pzf",
+   "level": 13,
+   "rank": 4,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 3,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Peppej Disaster",
+   "slug": "peppej-disaster",
+   "level": 34,
+   "rank": 4,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 167,
+     "max": 225
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 140,
+     "max": 225
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 127,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 135,
+     "max": 225
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 96,
+     "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Reverend Pikilik",
+   "slug": "reverend-pikilik",
+   "level": 12,
+   "rank": 4,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Rosbief Mishandelaar",
+   "slug": "rosbief-mishandelaar",
+   "level": 60,
+   "rank": 4,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 209,
+     "max": 225
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 51,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 150,
+     "max": 225
+    }
+   ]
+  },
+  {
+   "name": "Uwv Bank",
+   "slug": "uwv-bank",
+   "level": 1,
+   "rank": 4,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Human",
+   "professions": []
+  },
+  {
+   "name": "Uwv Sum",
+   "slug": "uwv-sum",
+   "level": 20,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 197,
+     "name": "Tailoring",
+     "kind": "primary",
+     "skill": 225,
+     "max": 225
+    },
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 225,
+     "max": 225
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Vlees Maxxing",
+   "slug": "vlees-maxxing",
+   "level": 10,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 3,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Wesley Sneider",
+   "slug": "wesley-sneider",
+   "level": 2,
+   "rank": 4,
+   "class": "Rogue",
+   "classSlug": "rogue",
+   "race": "Gnome",
+   "professions": []
+  }
+ ]
+}
