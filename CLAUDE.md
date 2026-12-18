@@ -64,17 +64,19 @@ When two pages could look different, pick the **more compact** option or the one
 - **Highlighting a winner:** green (`--done`, `--done-soft` background, a small uppercase tag). Don't add extra
   text bubbles when a highlight or a column already says it.
 - **Buy or craft (price table):** wherever a consumable's price shows, the auction house price **always** shows
-  (some players just buy). Prices are a small `ptab` table with **one line per option**:
-  AH icon | AH amount | gear icon | craft amount | ✓ | crafter.
+  (some players just buy). Prices are a small **vertical** `ptab` table: per option an AH line, and under it a craft
+  line when it can be crafted. Each line: icon | amount | ✓ | crafter. No side-by-side (horizontal) prices.
   - Icons, not words: `inv_misc_coin_02` (gold coins) = auction house, `trade_engineering` (the gear on the
     Professions card on Home) = craft. Either/or items use each option's own icon in place of the coins.
   - **Every option shows both its AH price and its craft cost** (when it can be crafted). The single cheapest way
     across all options gets a green amount and a ✓ (a single item only gets a ✓ when it can also be crafted).
     Click an AH amount to open the live AH page; the per-item price and listing count live in the tooltip.
-  - **Each price line sits level with its name** on the left: names and price lines share one line height
-    (`--line-h`, 22px) and the price cell is top-aligned. On phones the price table goes under the name instead.
-  - **Amounts are left-aligned** and line up down the whole page: the price column is a fixed 390px (qty 48px) in
-    every list, and each amount column is at least 106px (fits "5g 42s 60c").
+  - **Prices sit level with the names**: every price line is one name line tall (`--line-h`, 22px) and the price
+    cell is top-aligned. On either/or items each option's name is made as tall as its own price lines (1 or 2,
+    set from the page script via `--rows`), so the name sits centred beside its AH and craft lines. On phones the
+    price table goes under the name instead.
+  - **Amounts are left-aligned** and line up down the whole page: the price column is a fixed 300px (qty 48px) in
+    every list, and the amount column is at least 106px (fits "5g 42s 60c").
   - **Hovering the craft amount** (tap on touch; it has a dotted underline) shows a **reagent list**: each reagent's
     icon, how many you need for the listed quantity, where it's cheapest (AH, vendor, crafted) and its cost, then
     the total and how much more or less that is than buying. Amounts in the list are left-aligned too.

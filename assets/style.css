@@ -292,7 +292,7 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
    and every cost button lines up without clipping. */
 .items {
   list-style: none; margin: 0; padding: 0; display: grid; row-gap: 6px; column-gap: 12px;
-  grid-template-columns: 34px 36px minmax(0, 1fr) 390px 48px; /* fixed price and qty columns: every list on the page lines up */ /* first track = 12px row padding + 22px checkbox */
+  grid-template-columns: 34px 36px minmax(0, 1fr) 300px 48px; /* fixed price and qty columns: every list on the page lines up */ /* first track = 12px row padding + 22px checkbox */
 }
 .item {
   display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 12px;
@@ -354,11 +354,14 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 
 
 /* Price table: icon | amount | tick | crafter. Amounts start at one left edge in every row (the column is shared). */
-/* One line per option, each line as tall as a name line so they sit level with the names on the left (--line-h). */
+/* Vertical: per option an AH line, then a craft line. Every line is as tall as a name line (--line-h). */
 .ptab {
   display: grid; grid-auto-rows: var(--line-h); row-gap: 3px; column-gap: 6px; align-items: center;
-  grid-template-columns: 18px minmax(106px, max-content) 18px minmax(106px, max-content) 12px minmax(0, 1fr); /* 106px fits "5g 42s 60c" */
+  grid-template-columns: 18px minmax(106px, max-content) 12px minmax(0, 1fr); /* 106px fits "5g 42s 60c" */
 }
+.pt-opt { display: contents; }
+/* Either/or items: each option's name is as tall as its price lines (1 or 2), so it sits level with them */
+.item .names.multi .alt { min-height: calc(var(--rows, 1) * var(--line-h) + (var(--rows, 1) - 1) * 3px); }
 .pt-k { line-height: 0; }
 .pt-k img { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .45); }
 .pt-v { color: inherit; white-space: nowrap; }
@@ -523,11 +526,8 @@ body:has(.craft-page) .front-footer { max-width: 1180px; }
   .item .body { grid-column: 3; grid-row: 1; }
   .item .qty { grid-column: 4; grid-row: 1; }
   .item .price { grid-column: 2 / -1; grid-row: 2; text-align: left; } /* the price table gets the full width under the name */
-  .ptab { grid-template-columns: 18px max-content 18px max-content 12px; grid-auto-rows: auto; row-gap: 4px; column-gap: 5px; }
-  .ptab .pt-x:empty { display: none; }
-  .ptab .pt-x { grid-column: 2 / -1; } /* the crafter button / "no guild crafter yet" gets its own line on phones */
-  .ptab .pt-v .money { gap: 3px; }
-  .ptab { column-gap: 4px; }
+  .ptab { grid-template-columns: 18px max-content 12px minmax(0, 1fr); column-gap: 5px; }
+  .item .names.multi .alt { min-height: var(--line-h); } /* on phones the prices sit under the names, nothing to line up */
   .cc-card { width: min(240px, calc(100vw - 60px)); }
   .rg-card { left: -40px; width: min(290px, calc(100vw - 40px)); }
   .item .qty small { display: inline; margin-left: 4px; }
@@ -648,7 +648,7 @@ details.howto .legend { margin-top: 4px; }
 .section.no-head > .desc:first-child { margin-top: 0; }
 
 @supports not (grid-template-columns: subgrid) {
-  .item { grid-template-columns: 22px 36px minmax(0, 1fr) 390px 56px; }
+  .item { grid-template-columns: 22px 36px minmax(0, 1fr) 300px 56px; }
 }
 .item .qty { min-width: 44px; }
 
