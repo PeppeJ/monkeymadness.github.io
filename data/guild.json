@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:40:26.392Z",
+ "updated": "2026-12-19T11:03:00.259Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -568,8 +568,8 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 225,
-     "max": 225
+     "skill": 226,
+     "max": 300
     },
     {
      "id": 129,
@@ -863,7 +863,7 @@
   {
    "name": "Telegrab Sama",
    "slug": "telegrab-sama",
-   "level": 58,
+   "level": 60,
    "rank": 2,
    "class": "Warlock",
    "classSlug": "warlock",
@@ -1040,7 +1040,7 @@
   {
    "name": "Green Gang",
    "slug": "green-gang",
-   "level": 44,
+   "level": 46,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1079,7 +1079,7 @@
      "name": "First Aid",
      "kind": "secondary",
      "skill": 225,
-     "max": 225
+     "max": 300
     }
    ]
   },
@@ -1565,7 +1565,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 30,
+   "level": 32,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1575,14 +1575,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 188,
+     "skill": 201,
      "max": 225
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 173,
+     "skill": 189,
      "max": 225
     },
     {
@@ -1876,7 +1876,7 @@
   {
    "name": "Vlees Maxxing",
    "slug": "vlees-maxxing",
-   "level": 10,
+   "level": 12,
    "rank": 4,
    "class": "Warlock",
    "classSlug": "warlock",
@@ -1900,7 +1900,7 @@
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 3,
+     "skill": 24,
      "max": 75
     }
    ]
