@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:03:00.259Z",
+ "updated": "2026-12-20T11:12:29.437Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -44,8 +44,8 @@
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 215,
-     "max": 225
+     "skill": 300,
+     "max": 300
     }
    ]
   },
@@ -214,7 +214,7 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 171,
+     "skill": 187,
      "max": 225
     },
     {
@@ -236,17 +236,17 @@
    "race": "Human",
    "professions": [
     {
-     "id": 333,
-     "name": "Enchanting",
+     "id": 197,
+     "name": "Tailoring",
      "kind": "primary",
-     "skill": 228,
+     "skill": 231,
      "max": 300
     },
     {
-     "id": 182,
-     "name": "Herbalism",
+     "id": 333,
+     "name": "Enchanting",
      "kind": "primary",
-     "skill": 300,
+     "skill": 294,
      "max": 300
     },
     {
@@ -331,14 +331,14 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 225,
+     "skill": 231,
      "max": 300
     },
     {
      "id": 333,
      "name": "Enchanting",
      "kind": "primary",
-     "skill": 225,
+     "skill": 300,
      "max": 300
     },
     {
@@ -568,7 +568,7 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 226,
+     "skill": 228,
      "max": 300
     },
     {
@@ -664,7 +664,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 187,
+     "skill": 188,
      "max": 225
     },
     {
@@ -1038,9 +1038,41 @@
    ]
   },
   {
+   "name": "Eng Eng",
+   "slug": "eng-eng",
+   "level": 22,
+   "rank": 3,
+   "class": "Rogue",
+   "classSlug": "rogue",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 171,
+     "name": "Alchemy",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 66,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 33,
+     "max": 75
+    }
+   ]
+  },
+  {
    "name": "Green Gang",
    "slug": "green-gang",
-   "level": 46,
+   "level": 47,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1050,7 +1082,7 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 233,
+     "skill": 234,
      "max": 300
     },
     {
@@ -1422,38 +1454,6 @@
    ]
   },
   {
-   "name": "Eng Eng",
-   "slug": "eng-eng",
-   "level": 22,
-   "rank": 4,
-   "class": "Rogue",
-   "classSlug": "rogue",
-   "race": "Gnome",
-   "professions": [
-    {
-     "id": 171,
-     "name": "Alchemy",
-     "kind": "primary",
-     "skill": 150,
-     "max": 150
-    },
-    {
-     "id": 185,
-     "name": "Cooking",
-     "kind": "secondary",
-     "skill": 66,
-     "max": 75
-    },
-    {
-     "id": 129,
-     "name": "First Aid",
-     "kind": "secondary",
-     "skill": 33,
-     "max": 75
-    }
-   ]
-  },
-  {
    "name": "Geef Res",
    "slug": "geef-res",
    "level": 18,
@@ -1484,7 +1484,7 @@
   {
    "name": "Gwyn Fortuyn",
    "slug": "gwyn-fortuyn",
-   "level": 13,
+   "level": 15,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1575,14 +1575,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 201,
-     "max": 225
+     "skill": 208,
+     "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 189,
+     "skill": 199,
      "max": 225
     },
     {
@@ -1699,7 +1699,7 @@
   {
    "name": "Pantzerfaust Pzf",
    "slug": "pantzerfaust-pzf",
-   "level": 13,
+   "level": 17,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1709,7 +1709,14 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 3,
+     "skill": 8,
+     "max": 75
+    },
+    {
+     "id": 164,
+     "name": "Blacksmithing",
+     "kind": "primary",
+     "skill": 1,
      "max": 75
     },
     {
@@ -1770,7 +1777,7 @@
   {
    "name": "Reverend Pikilik",
    "slug": "reverend-pikilik",
-   "level": 13,
+   "level": 15,
    "rank": 4,
    "class": "Priest",
    "classSlug": "priest",
