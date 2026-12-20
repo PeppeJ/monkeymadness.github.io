@@ -302,28 +302,24 @@
   const CRAFT_ICON = "trade_engineering";  // crafting: the same gear as the Professions card on Home
   const optionNames = (it) => it.alts.filter((a) => a.id).map((a) => a.name);
 
-  /** "Green Gang ▾" / "3 crafters ▾": a card with each crafter, Copy /w, and every option on Professions. */
-  function crafterCardHtml(it, craft) {
+  /** Who in the guild can craft it: each crafter with Copy /w, and every option on Professions. */
+  function crafterListHtml(it, craft) {
     const who = guild?.crafters.get(craft.alt.id) || [];
     const names = optionNames(it);
     if (!who.length) {
       const href = names.length > 1 ? `../crafting/?q=${encodeURIComponent(names.join(", "))}` : `../crafting/#item-${craft.alt.id}`;
-      return `<a class="cc-none" href="${href}" title="Nobody in the guild has shared this recipe yet. Opens Craft or Buy.">no guild crafter yet</a>`;
+      return `<span class="cr-crafters"><span class="cc-h">Guild crafters</span>
+        <a class="cc-none" href="${href}" title="Nobody in the guild has shared this recipe yet. Opens Craft or Buy.">No guild crafter yet. See Craft or Buy →</a></span>`;
     }
     const color = (c) => window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)";
-    return `<span class="ccw" data-pop>
-      <button type="button" class="cc-btn" data-pop-btn aria-expanded="false" aria-haspopup="true" title="${esc(who.map((c) => c.name).join(", "))}"><span class="cc-name">${esc(who.length === 1 ? who[0].name : `${who.length} crafters`)}</span><span aria-hidden="true">▾</span></button>
-      <span class="cc-card" role="group" aria-label="Guild crafters">
-        <span class="cc-h">Guild crafters${names.length > 1 ? `<small>${esc(craft.alt.name)}</small>` : ""}</span>
-        ${who.map((c) => `<span class="cc-p" style="--cc:${color(c)}"><b>${esc(c.name)}</b><small>${c.skill || ""}</small>
-          <button type="button" class="cc-copy" data-copy="/w ${esc(c.name)} " title="Copy “/w ${esc(c.name)}” to whisper them in game">Copy /w</button></span>`).join("")}
-        <a class="cc-all" href="../professions/?q=${encodeURIComponent(names.join(", "))}">See on Professions →</a>
-      </span>
-    </span>`;
+    return `<span class="cr-crafters"><span class="cc-h">Guild crafters</span>
+      ${who.map((c) => `<span class="cc-p" style="--cc:${color(c)}"><b>${esc(c.name)}</b><small>${c.skill || ""}</small>
+        <button type="button" class="cc-copy" data-copy="/w ${esc(c.name)} " title="Copy “/w ${esc(c.name)}” to whisper them in game">Copy /w</button></span>`).join("")}
+      <a class="cc-all" href="../professions/?q=${encodeURIComponent(names.join(", "))}">See on Professions →</a></span>`;
   }
 
-  /** Reagents for the amount you need, each with where it's cheapest and what it costs. */
-  function reagentCardHtml(craft, best, n) {
+  /** Reagents for the amount you need, each with where it's cheapest and what it costs, then the total. */
+  function reagentListHtml(craft, p, n) {
     const c = craft.craft, crafts = n / c.makes;
     const qty = (count) => { const q = count * crafts; return Number.isInteger(q) ? String(q) : `≈${Math.round(q * 10) / 10}`; };
     const from = { AH: "AH", Vendor: "vendor", Crafted: "crafted" };
@@ -332,20 +328,35 @@
       return `<span class="rg-ic">${imgIcon(it.i)}</span><span class="rg-n"><b>${qty(l.count)}×</b> ${esc(it.n)}</span>
         <span class="rg-src">${from[l.how] || ""}</span><span class="rg-v">${moneyHtml(Math.round(l.unit * l.count * crafts))}</span>`;
     }).join("");
-    const saving = best ? (best.value - craft.value) * n : 0; // best: this option's AH price, if listed
-    return `<span class="rg-card pop-card" role="group" aria-label="Reagents">
-      <span class="cc-h">Reagents${n > 1 ? ` for ${n}` : ""}${c.makes !== 1 ? `<small>${c.min === c.max ? c.min : `${c.min}–${c.max}`} per craft</small>` : ""}</span>
+    const saving = p ? (p.value - craft.value) * n : 0; // p: this option's AH price, if listed
+    return `<span class="cc-h">Reagents${n > 1 ? ` for ${n}` : ""}${c.makes !== 1 ? `<small>${c.min === c.max ? c.min : `${c.min}–${c.max}`} per craft</small>` : ""}</span>
       <span class="rg-list">${lines}
         <span class="rg-tot">Total</span><span class="rg-v rg-sum">${moneyHtml(Math.round(craft.value * n))}</span></span>
-      ${saving > 0 ? `<span class="rg-note">${moneyText(saving)} less than buying</span>` : best ? `<span class="rg-note more">${moneyText(-saving)} more than buying</span>` : ""}
+      ${saving > 0 ? `<span class="rg-note">${moneyText(saving)} less than buying</span>` : ""}`;
+  }
+
+  /**
+   * Green "save 12% · Name" chip after an option's AH price, shown when crafting that option is cheaper than
+   * buying it (or it has no listing). Hover (mouse) or tap (touch) opens the reagents and the guild crafters.
+   */
+  function craftChipHtml(it, o, n, win) {
+    const { a, p, craft } = o;
+    const who = guild?.crafters.get(a.id) || [];
+    const pct = p ? Math.max(1, Math.round((1 - craft.value / p.value) * 100)) : 0;
+    const whoTxt = who.length === 1 ? who[0].name : who.length ? `${who.length} crafters` : "";
+    const aria = `Crafting ${a.name} costs ${moneyText(craft.value * n)}${p ? `, ${pct}% less than buying` : ""}. Show reagents and crafters`;
+    return `<span class="crw" data-pop>
+      <button type="button" class="cr-chip${win ? " win" : ""}" data-pop-btn aria-expanded="false" aria-haspopup="true" aria-label="${esc(aria)}">${win ? '<span class="cr-tick" aria-hidden="true">✓</span>' : ""}${imgIcon(CRAFT_ICON)}<span class="cr-save">${p ? `save ${pct}%` : "craft"}</span>${whoTxt ? `<span class="cr-who">· ${esc(whoTxt)}</span>` : ""}</button>
+      <span class="cr-card pop-card" role="group" aria-label="Crafting ${esc(a.name)}">
+        ${it.alts.length > 1 ? `<span class="cr-name">${esc(a.name)}</span>` : ""}${reagentListHtml(craft, p, n)}${crafterListHtml(it, craft)}
+      </span>
     </span>`;
   }
 
   /**
-   * Price table, vertical: for each option an AH line (coins icon, or the option's own icon for either/or items)
-   * and under it a craft line (gear icon) when it can be crafted. The cheapest way across all of it is green
-   * with a ✓; when that's crafting, the crafter card follows. Returns { html, rows: lines per option }, so each
-   * option's name can be made as tall as its price lines and sit level with them.
+   * Price table: one line per option, level with its name: icon (coins, or the option's own icon for either/or
+   * items) | AH amount | ✓ | craft chip. The cheapest way across all of it gets the ✓: a green amount when that's
+   * buying, a ✓ inside the chip when it's crafting. Craft costs that don't beat buying stay on Craft or Buy.
    */
   function priceTableHtml(it, n) {
     const multi = it.alts.length > 1;
@@ -355,38 +366,29 @@
       const p = prices.map.get(a.id) || null;
       const c = craftCalc ? craftCalc.compare(a.id) : null;
       const craft = c?.craft?.complete ? { alt: a, value: c.craft.perItem, craft: c.craft } : null;
-      return { a, p, craft };
+      return { a, p, craft, chip: !!craft && (!p || craft.value < p.value) };
     });
-    if (!opts.some((o) => o.a.id)) return { html: '<span class="no-price">no price</span>', rows: [] };
+    if (!opts.some((o) => o.a.id)) return '<span class="no-price">no price</span>';
     // The single cheapest way to get it, buying or crafting any of the options
     let win = null;
     for (const o of opts) {
       if (o.p && (!win || o.p.value < win.value)) win = { o, how: "ah", value: o.p.value };
-      if (o.craft && (!win || o.craft.value < win.value)) win = { o, how: "craft", value: o.craft.value };
+      if (o.chip && (!win || o.craft.value < win.value)) win = { o, how: "craft", value: o.craft.value };
     }
-    const compared = multi || opts.some((o) => o.craft); // a ✓ only means something when there was a choice
-    const rows = [];
+    const compared = multi || opts.some((o) => o.chip); // a ✓ only means something when there was a choice
     const lines = opts.map((o) => {
-      const { a, p, craft } = o;
-      if (!a.id) { rows.push(1); return '<span class="pt-k"></span><span class="pt-v empty">not listed</span><span class="pt-w"></span><span class="pt-x"></span>'; }
+      const { a, p } = o;
+      if (!a.id) return '<span class="pt-k"></span><span class="pt-v empty">not listed</span><span class="pt-w"></span><span class="pt-x"></span>';
       const ahWin = compared && win?.o === o && win.how === "ah";
       const crWin = compared && win?.o === o && win.how === "craft";
       const ahTitle = p
         ? `${a.name} on the ${label}: about ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}${p.qty ? `, ${p.qty} listed` : ""}. Opens the live price page.`
         : `${a.name}: no ${label} listing right now. Opens the live price page.`;
-      let html = `<span class="pt-k" title="${esc(multi ? `${a.name} on the auction house` : "Auction house")}">${imgIcon(multi ? a.icon : AH_ICON)}</span>
+      return `<span class="pt-k" title="${esc(multi ? `${a.name} on the auction house` : "Auction house")}">${imgIcon(multi ? a.icon : AH_ICON)}</span>
         <a class="pt-v${ahWin ? " win" : ""}${p ? "" : " empty"}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(ahTitle)}">${p ? moneyHtml(p.value * n) : "no listing"}</a>
-        <span class="pt-w">${ahWin ? "✓" : ""}</span><span class="pt-x"></span>`;
-      if (craft) {
-        html += `<span class="pt-k" title="${esc(multi ? `Craft ${a.name}` : "Craft")}">${imgIcon(CRAFT_ICON)}</span>
-          <span class="rgw" data-pop><button type="button" class="pt-v rg-btn${crWin ? " win" : ""}" data-pop-btn aria-expanded="false" aria-haspopup="true"
-            aria-label="${esc(`Cost to craft ${a.name}: ${moneyText(craft.value * n)}. Show reagents`)}">${moneyHtml(craft.value * n)}</button>${reagentCardHtml(craft, p, n)}</span>
-          <span class="pt-w">${crWin ? "✓" : ""}</span><span class="pt-x">${crWin ? crafterCardHtml(it, craft) : ""}</span>`;
-      }
-      rows.push(craft ? 2 : 1);
-      return `<span class="pt-opt${multi ? " multi" : ""}">${html}</span>`;
+        <span class="pt-w">${ahWin ? "✓" : ""}</span><span class="pt-x">${o.chip ? craftChipHtml(it, o, n, crWin) : ""}</span>`;
     }).join("");
-    return { html: `<div class="ptab${multi ? " multi" : ""}">${lines}</div>`, rows };
+    return `<div class="ptab${multi ? " multi" : ""}">${lines}</div>`;
   }
   const imgIcon = (name) => `<img src="${esc(CONFIG.icon(name || "inv_misc_questionmark"))}" alt="" width="18" height="18" loading="lazy" ${imgFallback}>`;
 
@@ -540,7 +542,7 @@
         <li><b>Reset checkboxes</b> in the top bar clears every tick before the next raid.</li>
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
         <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
-        <li>The coins are the auction house price, the gear is the cost to craft it yourself. A green ✓ marks the cheaper way; when crafting wins, the crafter button shows who in the guild can make it.</li>
+        <li>A green <b>save %</b> chip means it’s cheaper to craft. Hover or tap it for the reagents and who in the guild can make it. A green ✓ marks the cheapest way to get it.</li>
       </ul>
     </details>`;
   }
@@ -666,14 +668,8 @@
       for (const alt of row ? row.querySelectorAll(".alt[data-alt]") : []) {
         alt.classList.toggle("best", listed.length > 1 && !!best && best.alt.id === Number(alt.dataset.alt));
       }
-      // Buy or craft? Every AH price and craft cost shows; green and a tick mark the cheapest way.
-      const pt = priceTableHtml(it, n);
-      el.innerHTML = pt.html;
-      // Each option's name is as tall as its price lines (AH, plus craft when it can be crafted), so they sit level.
-      if (row && it.alts.length > 1) {
-        const names = row.querySelectorAll(".names.multi > .alt");
-        names.forEach((nm, i) => nm.style.setProperty("--rows", pt.rows[i] || 1));
-      }
+      // Buy or craft? Every AH price shows; a green chip marks options that are cheaper to craft; ✓ = cheapest way.
+      el.innerHTML = priceTableHtml(it, n);
     }
     paintSummary();
   }

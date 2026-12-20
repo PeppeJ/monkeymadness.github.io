@@ -292,7 +292,7 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
    and every cost button lines up without clipping. */
 .items {
   list-style: none; margin: 0; padding: 0; display: grid; row-gap: 6px; column-gap: 12px;
-  grid-template-columns: 34px 36px minmax(0, 1fr) 300px 48px; /* fixed price and qty columns: every list on the page lines up */ /* first track = 12px row padding + 22px checkbox */
+  grid-template-columns: 34px 36px minmax(0, 1fr) 380px 48px; /* fixed price and qty columns: every list on the page lines up */ /* first track = 12px row padding + 22px checkbox */
 }
 .item {
   display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; column-gap: 12px;
@@ -353,15 +353,12 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 }
 
 
-/* Price table: icon | amount | tick | crafter. Amounts start at one left edge in every row (the column is shared). */
-/* Vertical: per option an AH line, then a craft line. Every line is as tall as a name line (--line-h). */
+/* Price table: one line per option, level with its name: icon | AH amount | ✓ | craft chip.
+   Every column has a fixed width, so amounts and chips start at the same left edge in every row on the page. */
 .ptab {
   display: grid; grid-auto-rows: var(--line-h); row-gap: 3px; column-gap: 6px; align-items: center;
-  grid-template-columns: 18px minmax(106px, max-content) 12px minmax(0, 1fr); /* 106px fits "5g 42s 60c" */
+  grid-template-columns: 18px 124px 12px minmax(0, 1fr); /* 124px fits "539g 40s 60c" */
 }
-.pt-opt { display: contents; }
-/* Either/or items: each option's name is as tall as its price lines (1 or 2), so it sits level with them */
-.item .names.multi .alt { min-height: calc(var(--rows, 1) * var(--line-h) + (var(--rows, 1) - 1) * 3px); }
 .pt-k { line-height: 0; }
 .pt-k img { width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .45); }
 .pt-v { color: inherit; white-space: nowrap; }
@@ -370,32 +367,35 @@ a.pt-v:hover { text-decoration: underline; text-decoration-color: var(--line-str
 .pt-v.win .money .coin { color: var(--done); }
 .pt-v.empty { font-size: 12.5px; color: var(--text-3); }
 .pt-w { color: var(--done); font-weight: 800; font-size: 12px; }
-.pt-x { min-width: 0; font-size: 12px; }
-.cc-none { font-size: 12px; color: var(--text-3); }
-/* Crafter card: "3 crafters ▾" opens a card on hover (mouse) or tap (touch) */
-.ccw, .rgw { position: relative; display: inline-block; }
-.ccw { max-width: 100%; vertical-align: middle; }
-.cc-btn { max-width: 100%; }
-.cc-btn .cc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.cc-btn {
-  display: inline-flex; align-items: center; gap: 4px; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--accent);
-  padding: 0 8px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--bg); cursor: pointer; white-space: nowrap;
+.pt-x { min-width: 0; display: flex; }
+/* Craft chip: "save 12% · Name", opens the reagents and guild crafters on hover (mouse) or tap (touch) */
+.crw { position: relative; display: inline-flex; max-width: 100%; min-width: 0; }
+.cr-chip {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%; min-width: 0; height: 22px; padding: 0 8px 0 4px;
+  font: inherit; font-size: 12px; font-weight: 700; color: var(--done); background: var(--done-soft);
+  border: 1px solid transparent; border-radius: 999px; cursor: pointer; white-space: nowrap;
 }
-.cc-btn > span[aria-hidden] { font-size: 9px; flex: none; }
-.cc-btn:hover, .ccw.open .cc-btn { border-color: var(--accent); background: var(--accent-soft); }
-.cc-card, .rg-card {
-  display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 240px; padding: 8px; text-align: left;
+.cr-chip img { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .45); flex: none; }
+.cr-chip .cr-save { flex: none; }
+.cr-chip .cr-who { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; margin-left: -2px; }
+.cr-chip .cr-tick { font-weight: 800; margin-left: 2px; flex: none; }
+.cr-chip.win { border-color: color-mix(in srgb, var(--done) 45%, transparent); }
+.cr-chip:hover, .crw.open .cr-chip { border-color: var(--done); }
+.cc-none { font-size: 12px; color: var(--text-3); }
+.cr-card {
+  display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 300px; padding: 8px; text-align: left;
   background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(16, 24, 40, .18); cursor: default;
 }
-.cc-card::before, .rg-card::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; } /* keeps the hover while moving onto the card */
-[data-pop].open > .pop-card, .ccw.open .cc-card { display: block; }
+.cr-card::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; } /* keeps the hover while moving onto the card */
+[data-pop].open > .pop-card { display: block; }
 @media (hover: hover) and (pointer: fine) {
-  .ccw:hover .cc-card, .ccw:has(:focus-visible) .cc-card, .rgw:hover .rg-card, .rgw:has(:focus-visible) .rg-card { display: block; }
+  .crw:hover .cr-card, .crw:has(:focus-visible) .cr-card { display: block; }
 }
 .item:has([data-pop]:hover), .item:has([data-pop].open), .item:has([data-pop] :focus-visible) { position: relative; z-index: 6; } /* the card sits above the rows below */
-/* Reagent list under the craft price */
-.rg-btn { font: inherit; padding: 0; border: 0; background: none; color: inherit; cursor: help; text-decoration: underline dotted var(--line-strong); text-underline-offset: 3px; }
-.rg-card { left: 0; right: auto; width: 300px; cursor: default; }
+.cr-name { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
+.cr-crafters { display: block; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); }
+.cr-crafters .cc-none { display: block; padding: 2px 0; }
+/* Reagent list inside the craft chip's card */
 .rg-list { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto max-content; column-gap: 8px; row-gap: 3px; align-items: center; font-size: 12.5px; }
 .rg-ic { line-height: 0; }
 .rg-ic img { width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .45); }
@@ -526,10 +526,9 @@ body:has(.craft-page) .front-footer { max-width: 1180px; }
   .item .body { grid-column: 3; grid-row: 1; }
   .item .qty { grid-column: 4; grid-row: 1; }
   .item .price { grid-column: 2 / -1; grid-row: 2; text-align: left; } /* the price table gets the full width under the name */
-  .ptab { grid-template-columns: 18px max-content 12px minmax(0, 1fr); column-gap: 5px; }
-  .item .names.multi .alt { min-height: var(--line-h); } /* on phones the prices sit under the names, nothing to line up */
-  .cc-card { width: min(240px, calc(100vw - 60px)); }
-  .rg-card { left: -40px; width: min(290px, calc(100vw - 40px)); }
+  .ptab { column-gap: 5px; }
+  .cr-chip .cr-who { display: none; } /* phones: just "save 12%"; the crafters are one tap away in the card */
+  .cr-card { width: min(300px, calc(100vw - 40px)); }
   .item .qty small { display: inline; margin-left: 4px; }
   .front { padding: calc(var(--topbar-h) + 16px) 14px 10px; }
   .hero { padding: 28px 20px; }
@@ -648,7 +647,7 @@ details.howto .legend { margin-top: 4px; }
 .section.no-head > .desc:first-child { margin-top: 0; }
 
 @supports not (grid-template-columns: subgrid) {
-  .item { grid-template-columns: 22px 36px minmax(0, 1fr) 300px 56px; }
+  .item { grid-template-columns: 22px 36px minmax(0, 1fr) 380px 56px; }
 }
 .item .qty { min-width: 44px; }
 
