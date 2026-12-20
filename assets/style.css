@@ -368,6 +368,11 @@ a.pt-v:hover { text-decoration: underline; text-decoration-color: var(--line-str
 .pt-v.win .money .coin { color: var(--done); }
 .pt-v.empty { font-size: 12.5px; color: var(--text-3); }
 .pt-x { min-width: 0; display: flex; }
+/* Not on the AH: how to get it instead of "no listing"; spans the amount and chip columns */
+.pt-get { grid-column: 2 / -1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+span.pt-get { color: var(--text-2); font-weight: 500; }
+a.pt-get:hover { text-decoration: underline; }
+.pt-tag { align-self: center; margin-right: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
 /* Craft chip: "save 12% · Name", opens the reagents and guild crafters on hover (mouse) or tap (touch) */
 .crw { position: relative; display: inline-flex; max-width: 100%; min-width: 0; }
 .cr-chip {

@@ -16,6 +16,8 @@ const WH = "https://www.wowhead.com/forever";
 const OUT = "data/recipes.json";
 const PAUSE_MS = 700;
 const MAX_DEPTH = 3; // consumable → reagent → sub-reagent
+// Vendors that sell an item in bundles: Wowhead's buy price is for the whole bundle, the page needs one item.
+const VENDOR_BUNDLE = { 21177: 20 }; // Symbol of Kings: 20 for 30s
 
 const PROFESSIONS = {
   171: "Alchemy", 185: "Cooking", 202: "Engineering", 164: "Blacksmithing", 165: "Leatherworking",
@@ -76,7 +78,7 @@ async function item(id, depth = 0) {
     i: tag(xml, "icon") || "inv_misc_questionmark",
     q: +attr(xml.match(/<quality[^>]*>/)?.[0] || "", "id") || 1,
     src: json.source || [],               // 1 crafted, 2 drop, 4 quest, 5 vendor ...
-    buy: eq.buyprice || 0,                // vendor price in copper, when a vendor sells it
+    buy: Math.round((eq.buyprice || 0) / (VENDOR_BUNDLE[id] || 1)), // vendor price of one, in copper
     st: +(tooltip.match(/Max Stack: (\d+)/)?.[1] || 0) || 1,
     c: json.classs ?? null,               // item class and subclass, for grouping on the page
     sc: json.subclass ?? null,

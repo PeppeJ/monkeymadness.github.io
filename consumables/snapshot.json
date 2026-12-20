@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-16",
+"generated": "2026-12-21",
 "list": [
 [
 "Role",
@@ -174,6 +174,26 @@
 [
 "Tanks",
 "Feral Druid (Bear)",
+"Minimum",
+"Wild Thornroot",
+"",
+"",
+"2 stacks",
+"Gift of the Wild."
+],
+[
+"Tanks",
+"Feral Druid (Bear)",
+"Minimum",
+"Ironwood Seed",
+"",
+"",
+"1 stack",
+"Rebirth, the combat resurrection."
+],
+[
+"Tanks",
+"Feral Druid (Bear)",
 "Recommended",
 "Juju Power",
 "Elixir of Greater Strength",
@@ -230,6 +250,26 @@
 "",
 "stack",
 "+28 spell damage, Well Fed. Baked Salmon gives the same buff."
+],
+[
+"Tanks",
+"Protection Paladin",
+"Minimum",
+"Symbol of Kings",
+"",
+"",
+"2 stacks",
+"Greater Blessings."
+],
+[
+"Tanks",
+"Protection Paladin",
+"Minimum",
+"Symbol of Divinity",
+"",
+"",
+"1 stack",
+"Divine Intervention."
 ],
 [
 "Tanks",
@@ -429,7 +469,17 @@
 "",
 "",
 "",
-"Nothing extra yet: the role essentials cover you."
+"Your class reagents are here; the role essentials cover the rest."
+],
+[
+"Healers",
+"Holy & Discipline Priest",
+"Minimum",
+"Sacred Candle",
+"",
+"",
+"2 stacks",
+"Prayer of Fortitude."
 ],
 [
 "Healers",
@@ -439,7 +489,27 @@
 "",
 "",
 "",
-"Nothing extra yet: the role essentials cover you."
+"Your class reagents are here; the role essentials cover the rest."
+],
+[
+"Healers",
+"Holy Paladin",
+"Minimum",
+"Symbol of Kings",
+"",
+"",
+"2 stacks",
+"Greater Blessings."
+],
+[
+"Healers",
+"Holy Paladin",
+"Minimum",
+"Symbol of Divinity",
+"",
+"",
+"1 stack",
+"Divine Intervention."
 ],
 [
 "Healers",
@@ -449,7 +519,27 @@
 "",
 "",
 "",
-"Nothing extra yet: the role essentials cover you."
+"Your class reagents are here; the role essentials cover the rest."
+],
+[
+"Healers",
+"Restoration Druid",
+"Minimum",
+"Wild Thornroot",
+"",
+"",
+"2 stacks",
+"Gift of the Wild."
+],
+[
+"Healers",
+"Restoration Druid",
+"Minimum",
+"Ironwood Seed",
+"",
+"",
+"1 stack",
+"Rebirth, the combat resurrection."
 ],
 [
 "Healers",
@@ -459,7 +549,17 @@
 "",
 "",
 "",
-"Nothing extra yet: the role essentials cover you."
+"Your class reagents are here; the role essentials cover the rest."
+],
+[
+"Healers",
+"Restoration Shaman",
+"Minimum",
+"Ankh",
+"",
+"",
+"1 stack",
+"Reincarnation, your own resurrection."
 ],
 [
 "Melee DPS",
@@ -674,6 +774,26 @@
 [
 "Melee DPS",
 "Rogue",
+"Minimum",
+"Flash Powder",
+"",
+"",
+"2 stacks",
+"Vanish."
+],
+[
+"Melee DPS",
+"Rogue",
+"Minimum",
+"Blinding Powder",
+"",
+"",
+"1 stack",
+"Blind."
+],
+[
+"Melee DPS",
+"Rogue",
 "Recommended",
 "Juju Power",
 "Elixir of Greater Strength",
@@ -754,6 +874,26 @@
 [
 "Melee DPS",
 "Feral Druid (Cat)",
+"Minimum",
+"Wild Thornroot",
+"",
+"",
+"2 stacks",
+"Gift of the Wild."
+],
+[
+"Melee DPS",
+"Feral Druid (Cat)",
+"Minimum",
+"Ironwood Seed",
+"",
+"",
+"1 stack",
+"Rebirth, the combat resurrection."
+],
+[
+"Melee DPS",
+"Feral Druid (Cat)",
 "Recommended",
 "Juju Might",
 "Winterfall Firewater",
@@ -830,6 +970,26 @@
 "",
 "2",
 "Weapon imbue. Shadow Oil (Shadow Bolt on hit) is better than Frost Oil."
+],
+[
+"Melee DPS",
+"Retribution Paladin",
+"Minimum",
+"Symbol of Kings",
+"",
+"",
+"2 stacks",
+"Greater Blessings."
+],
+[
+"Melee DPS",
+"Retribution Paladin",
+"Minimum",
+"Symbol of Divinity",
+"",
+"",
+"1 stack",
+"Divine Intervention."
 ],
 [
 "Melee DPS",
@@ -940,6 +1100,16 @@
 "",
 "2",
 "Weapon imbue. Shadow Oil (Shadow Bolt on hit) is better than Frost Oil."
+],
+[
+"Melee DPS",
+"Enhancement Shaman",
+"Minimum",
+"Ankh",
+"",
+"",
+"1 stack",
+"Reincarnation, your own resurrection."
 ],
 [
 "Melee DPS",
@@ -1184,12 +1354,42 @@
 [
 "Caster DPS",
 "Mage",
-"Extra",
-"Scroll of Imbue Greater Flame",
+"Minimum",
+"Arcane Powder",
 "",
+"",
+"2 stacks",
+"Arcane Brilliance."
+],
+[
+"Caster DPS",
+"Mage",
+"Minimum",
+"Rune of Teleportation",
+"",
+"",
+"1 stack",
+"Teleports to the cities."
+],
+[
+"Caster DPS",
+"Mage",
+"Minimum",
+"Rune of Portals",
+"",
+"",
+"1 stack",
+"Portals home for the raid."
+],
+[
+"Caster DPS",
+"Mage",
+"Recommended",
+"Scroll of Imbue Greater Flame",
+"Scroll of Imbue Precision",
 "",
 "10",
-"Weapon imbue, up to +20 Fire damage, 1 hr. Replaces Wizard Oil."
+"Staff only, 1 hr, one staff scroll at a time. Works alongside Wizard Oil. Greater Flame (+20 Fire damage) for Fire, Precision (+1% crit) otherwise."
 ],
 [
 "Caster DPS",
@@ -1214,6 +1414,16 @@
 [
 "Caster DPS",
 "Warlock",
+"Minimum",
+"Soul Shard",
+"",
+"",
+"20",
+"Summons, Soulstones and Healthstones. Fill up with Drain Soul before the raid."
+],
+[
+"Caster DPS",
+"Warlock",
 "Recommended",
 "Elixir of the Mongoose",
 "Elixir of Sages",
@@ -1234,6 +1444,16 @@
 [
 "Caster DPS",
 "Shadow Priest",
+"Minimum",
+"Sacred Candle",
+"",
+"",
+"2 stacks",
+"Prayer of Fortitude."
+],
+[
+"Caster DPS",
+"Shadow Priest",
 "Recommended",
 "Elixir of the Mongoose",
 "Elixir of Sages",
@@ -1250,6 +1470,26 @@
 "",
 "10",
 "+40 Nature spell damage, 30 min."
+],
+[
+"Caster DPS",
+"Balance Druid",
+"Minimum",
+"Wild Thornroot",
+"",
+"",
+"2 stacks",
+"Gift of the Wild."
+],
+[
+"Caster DPS",
+"Balance Druid",
+"Minimum",
+"Ironwood Seed",
+"",
+"",
+"1 stack",
+"Rebirth, the combat resurrection."
 ],
 [
 "Caster DPS",
@@ -1270,6 +1510,16 @@
 "",
 "10",
 "+40 Nature spell damage, 30 min."
+],
+[
+"Caster DPS",
+"Elemental Shaman",
+"Minimum",
+"Ankh",
+"",
+"",
+"1 stack",
+"Reincarnation, your own resurrection."
 ],
 [
 "Caster DPS",
@@ -1340,6 +1590,16 @@
 "",
 "stack",
 "+20 Agility, Well Fed."
+],
+[
+"Ranged DPS",
+"Role essentials",
+"Minimum",
+"Thorium Headed Arrow",
+"Thorium Shells",
+"",
+"10 stacks",
+"Arrows for bows and crossbows, shells for guns. About 2,000 shots."
 ],
 [
 "Ranged DPS",
@@ -1470,6 +1730,16 @@
 "",
 "",
 "Shown at the bottom of every role page."
+],
+[
+"Raid-wide",
+"Everyone",
+"Minimum",
+"Repair",
+"",
+"",
+"",
+"Repair to full before the raid, and bring gold: every wipe costs about 10% durability."
 ],
 [
 "Raid-wide",
@@ -1627,439 +1897,713 @@
 "Item",
 "Item ID",
 "Icon",
-"Max stack"
+"Max stack",
+"How to get",
+"Get it link"
 ],
 [
 "Advanced Target Dummy",
 "4392",
 "inv_crate_05",
+"",
+"",
 ""
 ],
 [
 "Bat Hachee",
 "250067",
 "inv_misc_food_115_condorsoup",
-"20"
+"20",
+"",
+""
 ],
 [
 "Bear Bruscitti",
 "250070",
 "inv_misc_food_legion_fighterchow",
-"20"
+"20",
+"",
+""
 ],
 [
 "Cerebral Cortex Compound",
 "8423",
 "inv_potion_32",
-""
+"",
+"Blasted Lands quest, Bloodmage Lynnore",
+"https://www.wowhead.com/forever/npc=7506/bloodmage-lynnore"
 ],
 [
 "Dark Rune",
 "20520",
 "spell_shadow_sealofkings",
-"20"
+"20",
+"Drops in Scholomance",
+"https://www.wowhead.com/forever/item=20520/dark-rune#dropped-by"
 ],
 [
 "Demonic Rune",
 "12662",
 "inv_misc_rune_04",
-"20"
+"20",
+"Drops from demons: Felwood, Azshara, Dire Maul",
+"https://www.wowhead.com/forever/item=12662/demonic-rune#dropped-by"
 ],
 [
 "Dense Dynamite",
 "18641",
 "inv_misc_bomb_06",
+"",
+"",
 ""
 ],
 [
 "Dense Sharpening Stone",
 "12404",
 "inv_stone_sharpeningstone_05",
-"20"
+"20",
+"",
+""
 ],
 [
 "Dense Weightstone",
 "12643",
 "inv_stone_weightstone_05",
-"20"
+"20",
+"",
+""
 ],
 [
 "Dragonbreath Chili",
 "12217",
 "inv_drink_17",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of Greater Fortitude",
 "250335",
 "inv_potion_45",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of Greater Strength",
 "9206",
 "inv_potion_59",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of Holy Power",
 "21546",
 "inv_potion_62",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of Minor Force",
 "247755",
 "inv_potion_77",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of Nature Power",
 "250343",
 "inv_potion_97",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of Sages",
 "250338",
 "inv_potion_165",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of Shadow Power",
 "9264",
 "inv_potion_48",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of the Mongoose",
 "13452",
 "inv_potion_32",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of the Owl",
 "250337",
 "inv_potion_164",
-"20"
+"20",
+"",
+""
 ],
 [
 "Elixir of the Phalanx",
 "250329",
 "trade_alchemy_dpotion_a25",
-"20"
+"20",
+"",
+""
 ],
 [
 "EZ-Thro Dark Bomb",
 "260817",
 "inv_misc_bomb_05",
+"",
+"",
 ""
 ],
 [
 "EZ-Thro Thorium Grenade",
 "260816",
 "inv_misc_bomb_08",
+"",
+"",
 ""
 ],
 [
 "Flask of Distilled Wisdom",
 "13511",
 "inv_potion_97",
-"20"
+"20",
+"",
+""
 ],
 [
 "Flask of Supreme Power",
 "13512",
 "inv_potion_41",
-"20"
+"20",
+"",
+""
 ],
 [
 "Flask of the Titans",
 "13510",
 "inv_potion_62",
-"20"
+"20",
+"",
+""
 ],
 [
 "Free Action Potion",
 "5634",
 "inv_potion_04",
-"5"
+"5",
+"",
+""
 ],
 [
 "Frost Oil",
 "3829",
 "inv_potion_20",
+"",
+"",
 ""
 ],
 [
 "Gift of Arthas",
 "9088",
 "inv_potion_28",
-"20"
+"20",
+"",
+""
 ],
 [
 "Gizzard Gum",
 "8424",
 "inv_misc_food_30",
-""
+"",
+"Blasted Lands quest, Bloodmage Lynnore",
+"https://www.wowhead.com/forever/npc=7506/bloodmage-lynnore"
 ],
 [
 "Goblin Sapper Charge",
 "10646",
 "spell_fire_selfdestruct",
+"",
+"",
 ""
 ],
 [
 "Greater Arcane Elixir",
 "13454",
 "inv_potion_109",
-"20"
+"20",
+"",
+""
 ],
 [
 "Greater Arcane Protection Potion",
 "13461",
 "inv_potion_83",
-"5"
+"5",
+"",
+""
 ],
 [
 "Greater Cleric's Elixir",
 "250333",
 "inv_potion_150",
-"20"
+"20",
+"",
+""
 ],
 [
 "Greater Fire Protection Potion",
 "13457",
 "inv_potion_24",
-"5"
+"5",
+"",
+""
 ],
 [
 "Greater Holy Protection Potion",
 "13460",
 "inv_potion_09",
-"5"
+"5",
+"",
+""
 ],
 [
 "Greater Mageblood Elixir",
 "250341",
 "inv_potion_168",
-"20"
+"20",
+"",
+""
 ],
 [
 "Greater Nature Protection Potion",
 "13458",
 "inv_potion_22",
-"5"
+"5",
+"",
+""
 ],
 [
 "Greater Shadow Protection Potion",
 "13459",
 "inv_potion_23",
-"5"
+"5",
+"",
+""
 ],
 [
 "Greater Stoneshield Potion",
 "13455",
 "inv_potion_69",
-"5"
+"5",
+"",
+""
 ],
 [
 "Ground Scorpok Assay",
 "8412",
 "inv_misc_dust_02",
-""
+"",
+"Blasted Lands quest, Bloodmage Drazial",
+"https://www.wowhead.com/forever/npc=7505/bloodmage-drazial"
 ],
 [
 "Juju Might",
 "12460",
 "inv_misc_monsterscales_07",
-"20"
+"20",
+"Winterspring quest, Witch Doctor Mau'ari",
+"https://www.wowhead.com/forever/npc=10307/witch-doctor-mauari"
 ],
 [
 "Juju Power",
 "12451",
 "inv_misc_monsterscales_11",
-"20"
+"20",
+"Winterspring quest, Witch Doctor Mau'ari",
+"https://www.wowhead.com/forever/npc=10307/witch-doctor-mauari"
 ],
 [
 "Kreeg's Stout Beatdown",
 "18284",
 "inv_drink_05",
-"10"
+"10",
+"Sold by Kreeg in Dire Maul North (tribute run)",
+"https://www.wowhead.com/forever/item=18284/kreegs-stout-beatdown#sold-by"
 ],
 [
 "Lesser Mana Oil",
 "20747",
 "inv_potion_99",
+"",
+"",
 ""
 ],
 [
 "Limited Invulnerability Potion",
 "3387",
 "inv_potion_62",
-"5"
+"5",
+"",
+""
 ],
 [
 "Lobster Stew",
 "13933",
 "inv_drink_17",
-"20"
+"20",
+"",
+""
 ],
 [
 "Lung Juice Cocktail",
 "8411",
 "inv_drink_12",
-""
+"",
+"Blasted Lands quest, Bloodmage Drazial",
+"https://www.wowhead.com/forever/npc=7505/bloodmage-drazial"
 ],
 [
 "Magic Resistance Potion",
 "9036",
 "inv_potion_120",
-"5"
+"5",
+"",
+""
 ],
 [
 "Major Frenzy Potion",
 "250943",
 "inv_potione_6",
-"20"
+"20",
+"",
+""
 ],
 [
 "Major Mana Potion",
 "13444",
 "inv_potion_76",
-"5"
+"5",
+"",
+""
 ],
 [
 "Major Spellblasting Potion",
 "250937",
 "inv_potione_4",
-"20"
+"20",
+"",
+""
 ],
 [
 "Masterwork Target Dummy",
 "16023",
 "inv_crate_02",
+"",
+"",
 ""
 ],
 [
 "Mighty Rage Potion",
 "13442",
 "inv_potion_41",
-"5"
+"5",
+"",
+""
 ],
 [
 "Potion of Beast Slaying",
 "250955",
 "inv_alchemy_80_potion02yellow",
-"20"
+"20",
+"",
+""
 ],
 [
 "Potion of Demon Slaying",
 "9224",
 "inv_potion_27",
-"5"
+"5",
+"",
+""
 ],
 [
 "Potion of Elemental Purging",
 "250954",
 "inv_alchemy_80_potion02blue",
-"20"
+"20",
+"",
+""
 ],
 [
 "R.O.I.D.S.",
 "8410",
 "inv_stone_15",
-""
+"",
+"Blasted Lands quest, Bloodmage Drazial",
+"https://www.wowhead.com/forever/npc=7505/bloodmage-drazial"
 ],
 [
 "Rumsey Rum Black Label",
 "21151",
 "inv_drink_04",
-"10"
+"10",
+"Fishing, floating wreckage",
+"https://www.wowhead.com/forever/item=21151/rumsey-rum-black-label#fished-in"
 ],
 [
 "SAF-T Clever Dynamite",
 "260814",
 "inv_misc_bomb_06",
+"",
+"",
 ""
 ],
 [
 "Sage's Tea",
 "249870",
 "inv_drink_15",
-"20"
+"20",
+"",
+""
 ],
 [
 "Savory Turtle Stew",
 "250068",
 "inv_misc_food_cooked_braisedturtle",
-"20"
+"20",
+"",
+""
 ],
 [
 "Scroll of Cat Familiar",
 "277493",
 "inv_10_inscription2_repcontracts_scroll_02_uprez_color1",
-""
+"",
+"Mage scroll: decipher scroll drops",
+"https://warcraft.wiki.gg/wiki/Comprehend_Scroll"
 ],
 [
 "Scroll of Imbue Greater Flame",
 "277500",
 "inv_10_inscription2_repcontracts_scroll_02_uprez_color2",
-""
+"",
+"Mage scroll: decipher scroll drops",
+"https://warcraft.wiki.gg/wiki/Comprehend_Scroll"
+],
+[
+"Scroll of Imbue Precision",
+"277502",
+"inv_10_inscription2_repcontracts_scroll_02_uprez_color4",
+"5",
+"Mage scroll: decipher scroll drops",
+"https://warcraft.wiki.gg/wiki/Comprehend_Scroll"
 ],
 [
 "Shadow Oil",
 "3824",
 "inv_potion_23",
+"",
+"",
 ""
 ],
 [
 "Soaring Pamplona",
 "250066",
 "inv_misc_food_meat_cooked_05",
-"20"
+"20",
+"",
+""
 ],
 [
 "Stratholme Holy Water",
 "13180",
 "inv_potion_75",
-"50"
+"50",
+"Supply crates in Stratholme",
+"https://www.wowhead.com/forever/item=13180/stratholme-holy-water#contained-in-object"
 ],
 [
 "Swiftstrike Steak",
 "250072",
 "inv_misc_food_49",
-"20"
+"20",
+"",
+""
 ],
 [
 "Target Dummy",
 "4366",
 "inv_crate_06",
+"",
+"",
 ""
 ],
 [
 "Thistle Tea",
 "7676",
 "inv_drink_milk_05",
-"10"
+"10",
+"",
+""
 ],
 [
 "Whipper Root Tuber",
 "11951",
 "inv_misc_food_55",
-"20"
+"20",
+"Cleansed Whipper Root plants in Felwood",
+"https://www.wowhead.com/forever/object=164888"
 ],
 [
 "Winterfall Firewater",
 "12820",
 "inv_potion_92",
-"10"
+"10",
+"Drops from Winterfall furbolgs, Winterspring",
+"https://www.wowhead.com/forever/item=12820/winterfall-firewater#dropped-by"
 ],
 [
 "Wizard Oil",
 "20750",
 "inv_potion_104",
+"",
+"",
 ""
+],
+[
+"Repair",
+"",
+"trade_blacksmithing",
+"",
+"Any repair vendor, before the raid",
+""
+],
+[
+"Arcane Powder",
+"17020",
+"inv_misc_dust_01",
+"20",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17020/arcane-powder#sold-by"
+],
+[
+"Rune of Teleportation",
+"17031",
+"inv_misc_rune_06",
+"10",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17031/rune-of-teleportation#sold-by"
+],
+[
+"Rune of Portals",
+"17032",
+"inv_misc_rune_08",
+"10",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17032/rune-of-portals#sold-by"
+],
+[
+"Sacred Candle",
+"17029",
+"inv_misc_candle_02",
+"20",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17029/sacred-candle#sold-by"
+],
+[
+"Wild Thornroot",
+"17026",
+"inv_misc_root_01",
+"20",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17026/wild-thornroot#sold-by"
+],
+[
+"Ironwood Seed",
+"17038",
+"inv_misc_food_02",
+"20",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17038/ironwood-seed#sold-by"
+],
+[
+"Symbol of Kings",
+"21177",
+"inv_misc_symbolofkings_01",
+"100",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=21177/symbol-of-kings#sold-by"
+],
+[
+"Symbol of Divinity",
+"17033",
+"inv_stone_weightstone_05",
+"5",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17033/symbol-of-divinity#sold-by"
+],
+[
+"Ankh",
+"17030",
+"inv_jewelry_talisman_06",
+"5",
+"Reagent vendors in every city",
+"https://www.wowhead.com/forever/item=17030/ankh#sold-by"
+],
+[
+"Flash Powder",
+"5140",
+"inv_misc_powder_purple",
+"20",
+"Poison vendors (rogue supplies)",
+"https://www.wowhead.com/forever/item=5140/flash-powder#sold-by"
+],
+[
+"Blinding Powder",
+"5530",
+"inv_misc_ammo_gunpowder_01",
+"20",
+"Rogues make it from Fadeleaf",
+"https://www.wowhead.com/forever/item=5530/blinding-powder#created-by"
+],
+[
+"Soul Shard",
+"6265",
+"inv_misc_gem_amethyst_02",
+"",
+"Drain Soul as a mob dies",
+"https://www.wowhead.com/forever/item=6265/soul-shard"
+],
+[
+"Thorium Headed Arrow",
+"18042",
+"inv_ammo_arrow_02",
+"200",
+"Engineers, or trade Thorium Shells in Ironforge",
+"https://www.wowhead.com/forever/item=18042/thorium-headed-arrow"
+],
+[
+"Thorium Shells",
+"15997",
+"inv_ammo_bullet_03",
+"200",
+"Engineers make them",
+"https://www.wowhead.com/forever/item=15997/thorium-shells#created-by"
 ]
 ]
 }

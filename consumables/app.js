@@ -144,7 +144,7 @@
 
   async function loadData() {
     try {
-      const [list, items] = await Promise.all([fetchTab(CONFIG.listTab, "A:H"), fetchTab(CONFIG.itemsTab, "A:D")]);
+      const [list, items] = await Promise.all([fetchTab(CONFIG.listTab, "A:H"), fetchTab(CONFIG.itemsTab, "A:F")]);
       const ok = (rows, col) => rows.length > 1 && rows[0].map(norm).includes(col);
       if (!ok(list, "role") || !ok(items, "item id")) throw new Error("unexpected columns");
       return { list, items, source: "live" };
@@ -176,6 +176,8 @@
         id: toInt(o["item id"]),
         icon: (o.icon || "").replace(/^.*\//, "").replace(/\.(jpg|png)$/i, ""),
         stack: toInt(o["max stack"]),
+        get: o["how to get"] || "",                        // e.g. "Blasted Lands quest, Bloodmage Lynnore"
+        getUrl: /^https?:\/\//i.test(o["get it link"] || "") ? o["get it link"] : "",
       });
     }
 
@@ -284,10 +286,19 @@
   }
 
   /** Cheapest listed alternative for an item row: { alt, value } or null. */
+  /** What buying one costs: the AH price, or a reagent vendor's when that's cheaper (or the AH has none). */
+  function buyPrice(a) {
+    if (!a.id) return null;
+    const ah = prices.map.get(a.id) || null;
+    const vendor = craftCalc && craftCalc.trustedVendor(a.id) ? craftCalc.vendorPrice(a.id) : 0;
+    if (vendor && (!ah || vendor <= ah.value)) return { value: vendor, qty: 0, vendor: true };
+    return ah;
+  }
+
   function cheapest(it) {
     let best = null;
     for (const a of it.alts) {
-      const p = a.id && prices.map.get(a.id);
+      const p = buyPrice(a);
       if (p && (!best || p.value < best.value)) best = { alt: a, value: p.value, qty: p.qty };
     }
     return best;
@@ -300,6 +311,7 @@
 
   const AH_ICON = "inv_misc_coin_02";      // auction house
   const CRAFT_ICON = "trade_engineering";  // crafting: the same gear as the Professions card on Home
+  const SOURCE_ICON = "inv_misc_map_01";   // not on the AH: how to get it (quest, drop, vendor)
   const optionNames = (it) => it.alts.filter((a) => a.id).map((a) => a.name);
 
   /** Who in the guild can craft it: each crafter with Copy /w, and every option on Professions. */
@@ -363,12 +375,19 @@
     const label = CONFIG.prices.label;
     const opts = it.alts.map((a) => {
       if (!a.id) return { a, p: null, craft: null };
-      const p = prices.map.get(a.id) || null;
+      const p = buyPrice(a);
       const c = craftCalc ? craftCalc.compare(a.id) : null;
       const craft = c?.craft?.complete ? { alt: a, value: c.craft.perItem, craft: c.craft } : null;
       return { a, p, craft, chip: !!craft && (!p || craft.value < p.value) };
     });
-    if (!opts.some((o) => o.a.id)) return '<span class="no-price">no price</span>';
+    if (!opts.some((o) => o.a.id || o.a.get)) return '<span class="no-price">no price</span>';
+    // Not bought or crafted (or no listing right now): say how to get it, when the Guild Items tab knows.
+    const getLine = (a) => {
+      const label = `${esc(a.get)}${a.getUrl ? ' <span aria-hidden="true">↗</span>' : ""}`;
+      const title = esc(`${a.id ? `No ${CONFIG.prices.label} listing right now. ` : ""}How to get ${a.name}: ${a.get}.`);
+      return `<span class="pt-k" title="How to get it">${imgIcon(multi ? a.icon : SOURCE_ICON)}</span>
+        ${a.getUrl ? `<a class="pt-get" href="${esc(a.getUrl)}" target="_blank" rel="noopener" title="${title}">${label}</a>` : `<span class="pt-get" title="${title}">${label}</span>`}`;
+    };
     // The single cheapest way to get it, buying or crafting any of the options
     let win = null;
     for (const o of opts) {
@@ -378,9 +397,16 @@
     const compared = multi || opts.some((o) => o.chip); // only mark the cheapest when there was a choice
     const lines = opts.map((o) => {
       const { a, p } = o;
+      if (!p && !o.chip && a.get) return getLine(a);
       if (!a.id) return '<span class="pt-k"></span><span class="pt-v empty">not listed</span><span class="pt-x"></span>';
       const ahWin = compared && win?.o === o && win.how === "ah";
       const crWin = compared && win?.o === o && win.how === "craft";
+      if (p?.vendor) {
+        const vTitle = `${a.name} from a reagent vendor: ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}. Opens Wowhead's list of vendors.`;
+        return `<span class="pt-k" title="${esc(multi ? `${a.name} from a vendor` : "Vendor")}">${imgIcon(multi ? a.icon : AH_ICON)}</span>
+          <a class="pt-v${ahWin ? " win" : ""}" href="${CONFIG.wowhead(a.id)}#sold-by" target="_blank" rel="noopener" title="${esc(vTitle)}">${moneyHtml(p.value * n)}</a>
+          <span class="pt-x"><span class="pt-tag" title="Sold by reagent vendors in every city">vendor</span>${o.chip ? craftChipHtml(it, o, n, crWin) : ""}</span>`;
+      }
       const ahTitle = p
         ? `${a.name} on the ${label}: about ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}${p.qty ? `, ${p.qty} listed` : ""}. Opens the live price page.`
         : `${a.name}: no ${label} listing right now. Opens the live price page.`;
@@ -447,7 +473,7 @@
     const names = it.alts.map((a, i) => {
       const name = a.id
         ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
-        : `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>`;
+        : a.missing ? `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>` : `<span class="plain">${esc(a.name)}</span>`;
       return `<span class="alt"${a.id ? ` data-alt="${a.id}"` : ""}>${name}${multi && i === 0 ? src : ""}${i < it.alts.length - 1 ? '<span class="or">or</span>' : ""}</span>`;
     }).join("");
     const qty = it.qty
@@ -543,6 +569,7 @@
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
         <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
         <li>A green <b>save %</b> chip means it’s cheaper to craft. Hover or tap it for the reagents and who in the guild can make it. A ✓ in the chip, or a green price, marks the cheapest way to get it.</li>
+        <li>Reagents show the vendor price. Items with no auction house listing link to how to get them instead (quest, drop, vendor).</li>
       </ul>
     </details>`;
   }
@@ -683,7 +710,7 @@
       for (const it of page.items) {
         if (it.tier !== tier || (onlyUnticked && state.checked.has(it.key))) continue;
         const best = cheapest(it);
-        if (best) total += best.value * (it.qty ? it.qty.n : 1); else missing++;
+        if (best) total += best.value * (it.qty ? it.qty.n : 1); else if (it.alts.some((a) => a.id)) missing++;
       }
       return { total, missing };
     };

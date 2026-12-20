@@ -83,6 +83,13 @@ When two pages could look different, pick the **more compact** option or the one
     need for the listed quantity, where it's cheapest (AH, vendor, crafted) and its cost, then the total and how
     much less that is than buying), then **Guild crafters** (class-colour bar, skill, **Copy /w** button) and
     "See on Professions →". With no known crafter it says "No guild crafter yet" and links to Craft or Buy.
+  - **Vendor items** (reagents): when a reagent vendor sells it for less than the AH (or the AH has none), the line
+    shows the vendor price instead, with a small uppercase `VENDOR` tag in the chip column; the amount links to
+    Wowhead's "Sold by" tab. Vendor prices come from `recipes.json` via `MMCraft` (`trustedVendor`, `vendorPrice`);
+    bundle-priced items (Symbol of Kings, 20 for 30s) are divided in `scripts/build-recipes.mjs` (`VENDOR_BUNDLE`).
+  - **No listing → how to get it:** when an item has no AH listing and no craft chip, the line shows the Guild Items
+    tab's "How to get" text (map icon `inv_misc_map_01`) instead of "no listing", linked to "Get it link" when set.
+    Entries that aren't items at all (Repair) have no Item ID and show only that text; they're never "missing".
   - Popovers on a page share one behaviour: wrap them in `[data-pop]` with a `[data-pop-btn]` trigger; hover on a
     mouse, tap to toggle on touch, a tap elsewhere or Escape closes, and they never tick the row's checkbox.
   - Links from an either/or item search for **every** option, comma-separated (`?q=A, B, C`); Professions and Craft
@@ -123,6 +130,13 @@ Raid-Helper, the armory and Recipe Registry where used.
   Load guild data through `assets/guild-data.js` (`MMGuild.load()`) and recipes through `assets/craft-cost.js`
   (`MMCraft.load()`); don't fetch them again per page. A page that compares buying and crafting needs AH prices
   for every reagent in `recipes.json` too, not only for its own items.
+- The list itself lives in the guild's Google Sheet (tabs "Guild List" and "Guild Items"; `consumables/snapshot.json`
+  is the fallback copy, refresh it when the sheet changes a lot). Guild Items columns: Item, Item ID, Icon, Max stack,
+  How to get, Get it link. Run the Recipes workflow after adding items so their craft and vendor data exist.
+- **List content:** every spec's Minimum tier includes its class reagents: 2 stacks of the ones used every raid
+  (Arcane Powder, Sacred Candle, Wild Thornroot, Symbol of Kings, Flash Powder), 1 stack of rarely used ones (combat
+  res seeds, Ankh, Symbol of Divinity, portal runes, Blinding Powder). Hunters carry ammo, Warlocks Soul Shards.
+  "Repair" is a Minimum entry for Everyone (raid-wide), so it shows on every spec page.
 - Never put API keys or tokens in the site, the repo or the chat. Secrets go in GitHub Actions secrets.
 
 ## Shipping a change
