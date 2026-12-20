@@ -65,16 +65,17 @@ When two pages could look different, pick the **more compact** option or the one
   text bubbles when a highlight or a column already says it.
 - **Buy or craft (price table):** wherever a consumable's price shows, the auction house price **always** shows
   (some players just buy). Prices are a small `ptab` table with **one line per option**, level with its name:
-  icon | AH amount | ✓ | craft chip. No separate craft lines and no side-by-side amounts.
+  icon | AH amount | craft chip. No separate craft lines and no side-by-side amounts.
   - Icons, not words: `inv_misc_coin_02` (gold coins) = auction house, `trade_engineering` (the gear on the
     Professions card on Home) = craft. Either/or items use each option's own icon in place of the coins.
   - **Craft chip:** when crafting an option is cheaper than buying it (or it has no listing), a green pill follows
     its AH amount: gear icon, "save 12%" ("craft" with no listing), then "· Name" / "· 3 crafters". On phones the
     crafter part is hidden; it's in the card. Craft costs that don't beat buying aren't shown (Craft or Buy has them).
-  - The single cheapest way across all options gets the ✓: a green amount and a ✓ after it when that's buying,
-    a ✓ inside the chip when it's crafting. A ✓ only shows when there was a choice (either/or, or a chip).
+  - The single cheapest way across all options is marked, only when there was a choice (either/or, or a chip):
+    buying wins = the amount turns green on a soft green background (`--done-soft`), **no ✓**; crafting wins =
+    a ✓ inside the chip. The ✓ belongs to the craft chip only.
     Click an AH amount to open the live AH page; the per-item price and listing count live in the tooltip.
-  - **Chips line up**: every column has a fixed width (icon 18px, amount 124px to fit "539g 40s 60c", ✓ 12px),
+  - **Chips line up**: every column has a fixed width (icon 18px, amount 124px to fit "539g 40s 60c"),
     and the price column is a fixed 380px (qty 48px) in every list, so amounts and chips start at the same left
     edge down the whole page. Every line is one name line tall (`--line-h`, 22px); the price cell is top-aligned.
     On phones the price table goes under the name instead.

@@ -355,8 +355,8 @@
 
   /**
    * Price table: one line per option, level with its name: icon (coins, or the option's own icon for either/or
-   * items) | AH amount | ✓ | craft chip. The cheapest way across all of it gets the ✓: a green amount when that's
-   * buying, a ✓ inside the chip when it's crafting. Craft costs that don't beat buying stay on Craft or Buy.
+   * items) | AH amount | craft chip. The cheapest way across all of it is marked: a green highlighted amount when
+   * that's buying, a ✓ inside the chip when it's crafting. Craft costs that don't beat buying stay on Craft or Buy.
    */
   function priceTableHtml(it, n) {
     const multi = it.alts.length > 1;
@@ -375,10 +375,10 @@
       if (o.p && (!win || o.p.value < win.value)) win = { o, how: "ah", value: o.p.value };
       if (o.chip && (!win || o.craft.value < win.value)) win = { o, how: "craft", value: o.craft.value };
     }
-    const compared = multi || opts.some((o) => o.chip); // a ✓ only means something when there was a choice
+    const compared = multi || opts.some((o) => o.chip); // only mark the cheapest when there was a choice
     const lines = opts.map((o) => {
       const { a, p } = o;
-      if (!a.id) return '<span class="pt-k"></span><span class="pt-v empty">not listed</span><span class="pt-w"></span><span class="pt-x"></span>';
+      if (!a.id) return '<span class="pt-k"></span><span class="pt-v empty">not listed</span><span class="pt-x"></span>';
       const ahWin = compared && win?.o === o && win.how === "ah";
       const crWin = compared && win?.o === o && win.how === "craft";
       const ahTitle = p
@@ -386,7 +386,7 @@
         : `${a.name}: no ${label} listing right now. Opens the live price page.`;
       return `<span class="pt-k" title="${esc(multi ? `${a.name} on the auction house` : "Auction house")}">${imgIcon(multi ? a.icon : AH_ICON)}</span>
         <a class="pt-v${ahWin ? " win" : ""}${p ? "" : " empty"}" href="${CONFIG.ah(a.id)}" target="_blank" rel="noopener" title="${esc(ahTitle)}">${p ? moneyHtml(p.value * n) : "no listing"}</a>
-        <span class="pt-w">${ahWin ? "✓" : ""}</span><span class="pt-x">${o.chip ? craftChipHtml(it, o, n, crWin) : ""}</span>`;
+        <span class="pt-x">${o.chip ? craftChipHtml(it, o, n, crWin) : ""}</span>`;
     }).join("");
     return `<div class="ptab${multi ? " multi" : ""}">${lines}</div>`;
   }
@@ -542,7 +542,7 @@
         <li><b>Reset checkboxes</b> in the top bar clears every tick before the next raid.</li>
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
         <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
-        <li>A green <b>save %</b> chip means it’s cheaper to craft. Hover or tap it for the reagents and who in the guild can make it. A green ✓ marks the cheapest way to get it.</li>
+        <li>A green <b>save %</b> chip means it’s cheaper to craft. Hover or tap it for the reagents and who in the guild can make it. A ✓ in the chip, or a green price, marks the cheapest way to get it.</li>
       </ul>
     </details>`;
   }
@@ -668,7 +668,7 @@
       for (const alt of row ? row.querySelectorAll(".alt[data-alt]") : []) {
         alt.classList.toggle("best", listed.length > 1 && !!best && best.alt.id === Number(alt.dataset.alt));
       }
-      // Buy or craft? Every AH price shows; a green chip marks options that are cheaper to craft; ✓ = cheapest way.
+      // Buy or craft? Every AH price shows; a green chip marks options that are cheaper to craft.
       el.innerHTML = priceTableHtml(it, n);
     }
     paintSummary();
