@@ -1098,9 +1098,20 @@ button.sp-opt { width: 100%; border: 0; background: none; font: inherit; font-si
 .rs-info > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; }
 .rs-info dt { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); padding-top: 3px; }
 .rs-info dd { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.55; }
-.rs-map { margin: 14px 0 0; max-width: 720px; }
-.rs-map img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
-.rs-map figcaption { font-size: 12.5px; color: var(--text-3); margin-top: 4px; }
+/* Position maps: thumbnails under the overview, an ability or a phase; a click opens the big one. */
+.rs-maps { display: flex; flex-wrap: wrap; gap: 12px 16px; margin: 12px 0 0; }
+.rs-map { margin: 0; display: flex; gap: 12px; align-items: flex-start; max-width: 100%; }
+.rs-map-btn { position: relative; flex: none; width: 220px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-subtle); cursor: zoom-in; overflow: hidden; }
+.rs-map-btn img { display: block; width: 100%; height: auto; }
+.rs-map-btn:hover { border-color: var(--line-strong); }
+.rs-map-zoom { position: absolute; right: 6px; bottom: 6px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 14px; }
+.rs-map figcaption { font-size: 12.5px; line-height: 1.5; color: var(--text-3); padding-top: 2px; max-width: 260px; }
+.rs-map-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.rs-zoom { padding: 0; border: 0; background: transparent; width: min(1100px, 94vw); max-width: none; max-height: 94vh; overflow: visible; }
+.rs-zoom::backdrop { background: rgba(0, 0, 0, .75); }
+.rs-zoom img { display: block; width: 100%; max-height: 84vh; object-fit: contain; margin: 0 auto; border-radius: 10px; cursor: zoom-out; }
+.rs-zoom p { margin: 8px 0 0; color: #fff; font-size: 14px; text-align: center; }
+.rs-zoom-close { position: absolute; top: -40px; right: 0; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; font-size: 20px; cursor: pointer; }
 
 /* Inline ability or item name with its icon, like the game's links */
 .rs-ref { display: inline-flex; align-items: center; gap: 5px; vertical-align: -3px; white-space: nowrap; }
@@ -1166,6 +1177,8 @@ a.rs-ref:hover { text-decoration: none; } a.rs-ref:hover b { color: var(--accent
   .rs-you { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 10px; }
 }
 @media (max-width: 560px) {
+  .rs-map { flex-direction: column; gap: 4px; }
+  .rs-map-btn { width: 100%; max-width: 320px; }
   .rs-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   .rs-tabs a { flex: none; }
   .rs-boss-head, .rs-cols, .rs-pager { padding-left: 16px; padding-right: 16px; }

@@ -82,6 +82,12 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
   const isUrl = (s) => /^https:\/\//i.test(String(s || "").trim());
+  // A Map row's Link: a full https URL, or the name of an image in raids/maps/ ("chillhowl-squall.png").
+  const mapUrl = (s) => {
+    const v = String(s || "").trim();
+    if (isUrl(v)) return v;
+    return /^[\w.-]+\.(png|jpe?g|webp|gif|svg)$/i.test(v) ? `maps/${v}` : "";
+  };
 
   function parseCsv(text) {
     const rows = []; let row = [], field = "", q = false;
@@ -199,7 +205,7 @@
     const getBoss = (raid, name) => {
       const k = norm(name);
       if (!raid.byBoss.has(k)) {
-        const b = { name: name.trim(), slug: slug(name), summary: "", icon: "", setup: "", info: [], abilities: [], timeline: [], tips: [], bring: [], loot: [], maps: [] };
+        const b = { name: name.trim(), slug: slug(name), summary: "", icon: "", setup: "", info: [], abilities: [], timeline: [], tips: [], bring: [], loot: [], maps: [], pendingMaps: [] };
         raid.byBoss.set(k, b); raid.bosses.push(b);
       }
       return raid.byBoss.get(k);
@@ -211,7 +217,14 @@
       const target = o.boss ? getBoss(raid, o.boss) : raid;
       if (kind === "summary") { target.summary = o.text; if (o.icon) target.icon = iconName(o.icon); continue; }
       if (kind === "info") { target.info.push({ label: o.name, text: o.text }); continue; }
-      if (kind === "map") { if (isUrl(o.link)) target.maps.push({ url: o.link.trim(), text: o.text || o.name }); continue; }
+      if (kind === "map") {
+        const url = mapUrl(o.link);
+        if (!url) continue;
+        // On a boss, a map goes under the ability or phase its Name names, else under the row above it.
+        if (o.boss) target.pendingMaps.push({ url, text: o.text, name: norm(o.name), after: target.timeline.at(-1) || null });
+        else target.maps.push({ url, text: o.text || o.name });
+        continue;
+      }
       if (!o.boss) continue;
       const b = target;
       if (kind === "setup") b.setup = o.text;
@@ -224,6 +237,11 @@
       else if (o.text) b.tips.push({ for: parseFor(o.for || "Everyone"), ability: norm(o.name), text: o.text });
     }
     for (const r of raids) for (const b of r.bosses) {
+      for (const m of b.pendingMaps) {
+        const host = (m.name && b.timeline.find((x) => norm(x.name) === m.name)) || m.after;
+        const map = { url: m.url, text: m.text };
+        if (host) (host.maps ||= []).push(map); else b.maps.push(map);
+      }
       if (!b.icon) b.icon = b.abilities[0]?.icon || "";
       // A tip naming an ability that isn't listed goes in the general list.
       const names = new Set(b.abilities.map((a) => norm(a.name)));
@@ -322,10 +340,35 @@
     return a ? `<span class="rs-ref">${img(a.icon, 18)}<b>${esc(a.name)}</b></span>` : `<b>${esc(name)}</b>`;
   }
 
+  /** Position maps as small thumbnails; a click opens the big one. */
+  function mapsHtml(maps, label) {
+    if (!maps || !maps.length) return "";
+    return `<div class="rs-maps">${maps.map((m) => `<figure class="rs-map">
+        <button type="button" class="rs-map-btn" data-zoom="${esc(m.url)}" data-caption="${esc(m.text || label)}" aria-label="Enlarge: ${esc(m.text || label)}">
+          <img src="${esc(m.url)}" alt="${esc(m.text || label)}" loading="lazy"><span class="rs-map-zoom" aria-hidden="true">⤢</span>
+        </button>
+        <figcaption><span class="rs-map-label">Positions</span>${m.text ? ` ${esc(m.text)}` : ""}</figcaption>
+      </figure>`).join("")}</div>`;
+  }
+
+  function zoomMap(btn) {
+    let dlg = $(".rs-zoom");
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.className = "rs-zoom";
+      dlg.innerHTML = `<button type="button" class="rs-zoom-close" aria-label="Close">×</button><img alt=""><p></p>`;
+      dlg.addEventListener("click", () => dlg.close());
+      document.body.append(dlg);
+    }
+    dlg.querySelector("img").src = btn.dataset.zoom;
+    dlg.querySelector("img").alt = btn.dataset.caption || "";
+    dlg.querySelector("p").textContent = btn.dataset.caption || "";
+    dlg.showModal();
+  }
+
   function timelineHtml(b, spec) {
     const everyoneFor = (a) => b.tips.filter((t) => t.ability === norm(a.name) && forEveryone(t.for));
     return b.timeline.map((item) => {
-      if (item.phase) return `<li class="rs-phase"><span class="rs-when">${esc(item.timer || "")}</span><div><h4>${esc(item.name)}</h4>${item.text ? `<p>${richText(item.text, spec, b)}</p>` : ""}</div></li>`;
+      if (item.phase) return `<li class="rs-phase"><span class="rs-when">${esc(item.timer || "")}</span><div><h4>${esc(item.name)}</h4>${item.text ? `<p>${richText(item.text, spec, b)}</p>` : ""}${mapsHtml(item.maps, item.name)}</div></li>`;
       const a = item, steps = everyoneFor(a);
       return `<li class="rs-event" id="ab-${esc(a.slug)}">
         <span class="rs-when">${esc(a.timer || "")}</span>
@@ -333,6 +376,7 @@
           <h4>${img(a.icon, 22)}<span>${esc(a.name)}</span></h4>
           ${a.text ? `<p class="rs-ab-text">${richText(a.text, spec, b)}</p>` : ""}
           ${steps.length ? `<ol class="rs-steps${steps.length > 1 ? "" : " one"}">${steps.map((t) => `<li>${richText(t.text, spec, b)}</li>`).join("")}</ol>` : ""}
+          ${mapsHtml(a.maps, a.name)}
         </div>
       </li>`;
     }).join("");
@@ -358,7 +402,7 @@
           ${b.summary ? `<p class="rs-summary">${richText(b.summary, spec, b)}</p>` : ""}
           ${keyPoints.length ? `<ul class="rs-bullets">${keyPoints.map((t) => `<li>${richText(t.text, spec, b)}</li>`).join("")}</ul>` : ""}
           ${b.info.length ? `<dl class="rs-info">${b.info.map((x) => `<div><dt>${esc(x.label || "Note")}</dt><dd>${richText(x.text, spec, b)}</dd></div>`).join("")}</dl>` : ""}
-          ${b.maps.map((m) => `<figure class="rs-map"><a href="${esc(m.url)}" target="_blank" rel="noopener"><img src="${esc(m.url)}" alt="${esc(m.text || b.name)}" loading="lazy"></a>${m.text ? `<figcaption>${esc(m.text)}</figcaption>` : ""}</figure>`).join("")}
+          ${mapsHtml(b.maps, b.name)}
         </section>
         <section class="rs-timeline-wrap" aria-label="Timeline">
           <h3 class="rs-h">Timeline <span>what happens, in fight order, and what everyone does</span></h3>
@@ -447,6 +491,8 @@
       if (open) m.querySelector(".sp-opt.on")?.scrollIntoView({ block: "nearest" });
     };
     document.addEventListener("click", (e) => {
+      const zoom = e.target.closest("[data-zoom]");
+      if (zoom) { e.preventDefault(); zoomMap(zoom); return; }
       if (e.target.closest("[data-sp-btn]")) { e.preventDefault(); setMenu(menu().hidden, false); return; }
       const opt = e.target.closest("[data-spec]");
       if (opt) {
