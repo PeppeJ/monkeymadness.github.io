@@ -40,7 +40,8 @@ async function get(url, tries = 4) {
 }
 
 // ---------------------------------------------------------------------------- the item list
-// Column B is the item; column G ("Turn in") lists a quest reward's turn-in items as "3 Snickerfang Jowl (8391), ...".
+// Column B is the item; column G ("Turn in") lists a quest reward's turn-in items as "3 Snickerfang Jowl (8391), ..."
+// (ending in "→ 3" when one turn-in gives 3).
 // Those are fetched too (name, icon) so Raid Consumables can show them, but they don't join the Craft or Buy list.
 async function sheetItemIds() {
   const url = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(ITEMS_TAB)}&range=A:G`;

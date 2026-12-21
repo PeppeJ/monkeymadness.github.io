@@ -107,8 +107,8 @@ When two pages could look different, pick the **more compact** option or the one
   - **No listing → how to get it:** when an item has no AH listing and no craft chip, the line shows the Guild Items
     tab's "How to get" text (map icon `inv_misc_map_01`) instead of "no listing", linked to "Get it link" when set.
     Entries that aren't items at all (Repair) have no Item ID and show only that text; they're never "missing".
-  - **Quest rewards** (the Blasted Lands buffs): "Get it link" points at the **quest**, never the quest giver, and
-    "How to get" names it ("Blasted Lands quest: Snickerfang Jowls"). Hovering the link (tap on touch, where the
+  - **Quest rewards** (Blasted Lands buffs, Jujus, any quest item): "Get it link" points at the **quest**, never the
+    quest giver, and "How to get" names it ("Blasted Lands quest: Snickerfang Jowls"). Hovering the link (tap on touch, where the
     first tap opens the card) shows a "Turn in" card from the Guild Items "Turn in" column: each item's icon, count,
     an `AH` source pill and its AH cost when listed, the total, then "See the quest on Wowhead →".
   - Popovers on a page share one behaviour: wrap them in `[data-pop]` with a `[data-pop-btn]` trigger; hover on a
@@ -198,7 +198,7 @@ Raid-Helper, the armory and Recipe Registry where used.
 - The list itself lives in the guild's Google Sheet (tabs "Guild List" and "Guild Items"; `consumables/snapshot.json`
   is the fallback copy, refresh it when the sheet changes a lot). Guild Items columns: Item, Item ID, Icon, Max stack,
   How to get, Get it link, Turn in (a quest reward's turn-in items: `3 Snickerfang Jowl (8391), 2 Blasted Boar Lung
-  (8392)`; the Recipes workflow fetches their names and icons into `recipes.json` without adding them to Craft or
+  (8392)`, ending in `→ 3` when one turn-in gives 3; the Recipes workflow fetches their names and icons into `recipes.json` without adding them to Craft or
   Buy). Run the Recipes workflow after adding items so their craft and vendor data exist.
 - **Either/or options in the list:** wherever an item has a same-buff alternative, list it as Or / Or 2 on every row
   that carries the item (Juju Might, Winterfall Firewater, Distilled Firewater). Firewaters only buff melee, so

@@ -170,12 +170,20 @@
     return Number.isFinite(n) ? { n, label: "" } : null;
   }
 
-  /** Guild Items "Turn in" column: "3 Snickerfang Jowl (8391), 1 Scorpok Pincer (8393)" → [{ n, name, id }]. */
+  /**
+   * Guild Items "Turn in" column: "3 Snickerfang Jowl (8391), 1 Scorpok Pincer (8393)" → [{ n, name, id }].
+   * A quest that gives more than one ends in "→ 3" ("3 Winterfall E'ko (12431) → 3"): stored as list.gives.
+   */
   function parseTurnIn(raw) {
-    return String(raw || "").split(",").map((part) => {
+    let text = String(raw || "");
+    const g = text.match(/\s*(?:→|->|=)\s*(\d+)\s*$/);
+    if (g) text = text.slice(0, g.index);
+    const list = text.split(",").map((part) => {
       const m = part.trim().match(/^(\d+)\s*[x×]?\s+(.+?)\s*(?:\((\d+)\))?$/i);
       return m ? { n: +m[1], name: m[2], id: m[3] ? +m[3] : null } : null;
     }).filter(Boolean);
+    list.gives = g ? Math.max(1, +g[1]) : 1;
+    return list;
   }
 
   function buildModel(listRows, itemRows) {
@@ -385,7 +393,8 @@
    * shows them with their icons and, when listed, what they cost on the auction house for the amount you need.
    */
   function turnInHtml(a, n, label) {
-    const runs = n > 1 ? n : 1; // the quest gives one per turn-in
+    const gives = a.turnIn.gives || 1;
+    const runs = Math.max(1, Math.ceil(n / gives)); // how many turn-ins for the amount you need
     let total = 0, priced = 0;
     const lines = a.turnIn.map((t) => {
       const known = t.id && craftCalc ? craftCalc.item(t.id) : null;
@@ -401,7 +410,7 @@
     }).join("");
     const all = priced === a.turnIn.length;
     const aria = `Turn-in items for ${a.name}`;
-    const head = `Turn in${runs > 1 ? `<small>${runs} turn-ins</small>` : ""}`;
+    const head = `Turn in${runs > 1 || gives > 1 ? `<small>${runs} turn-in${runs > 1 ? "s" : ""} for ${runs * gives}, ${gives} each</small>` : ""}`;
     return `<span class="crw qw" data-pop>
       ${a.getUrl ? `<a class="pt-get" href="${esc(a.getUrl)}" target="_blank" rel="noopener" data-pop-btn aria-expanded="false" aria-haspopup="true" aria-label="${esc(`${a.get}. ${aria}`)}">${label}</a>`
         : `<button type="button" class="pt-get" data-pop-btn aria-expanded="false" aria-haspopup="true">${label}</button>`}
