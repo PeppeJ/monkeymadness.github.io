@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:12:29.437Z",
+ "updated": "2026-12-21T13:35:19.468Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -214,7 +214,7 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 187,
+     "skill": 196,
      "max": 225
     },
     {
@@ -370,7 +370,7 @@
      "id": 165,
      "name": "Leatherworking",
      "kind": "primary",
-     "skill": 282,
+     "skill": 300,
      "max": 300
     },
     {
@@ -568,7 +568,7 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 228,
+     "skill": 230,
      "max": 300
     },
     {
@@ -654,7 +654,7 @@
   {
    "name": "Fafner Laestadius",
    "slug": "fafner-laestadius",
-   "level": 42,
+   "level": 43,
    "rank": 2,
    "class": "Paladin",
    "classSlug": "paladin",
@@ -664,14 +664,14 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 188,
+     "skill": 192,
      "max": 225
     },
     {
      "id": 164,
      "name": "Blacksmithing",
      "kind": "primary",
-     "skill": 150,
+     "skill": 174,
      "max": 225
     },
     {
@@ -1070,9 +1070,27 @@
    ]
   },
   {
+   "name": "Geef Res",
+   "slug": "geef-res",
+   "level": 19,
+   "rank": 3,
+   "class": "Priest",
+   "classSlug": "priest",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
    "name": "Green Gang",
    "slug": "green-gang",
-   "level": 47,
+   "level": 49,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1118,7 +1136,7 @@
   {
    "name": "Het Archief",
    "slug": "het-archief",
-   "level": 17,
+   "level": 18,
    "rank": 3,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1454,24 +1472,6 @@
    ]
   },
   {
-   "name": "Geef Res",
-   "slug": "geef-res",
-   "level": 18,
-   "rank": 4,
-   "class": "Priest",
-   "classSlug": "priest",
-   "race": "Gnome",
-   "professions": [
-    {
-     "id": 185,
-     "name": "Cooking",
-     "kind": "secondary",
-     "skill": 1,
-     "max": 75
-    }
-   ]
-  },
-  {
    "name": "Geimporteerd Werkvolk",
    "slug": "geimporteerd-werkvolk",
    "level": 5,
@@ -1565,7 +1565,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 32,
+   "level": 36,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1575,15 +1575,15 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 208,
+     "skill": 217,
      "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 199,
-     "max": 225
+     "skill": 219,
+     "max": 300
     },
     {
      "id": 185,
