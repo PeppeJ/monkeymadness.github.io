@@ -156,7 +156,9 @@ When two pages could look different, pick the **more compact** option or the one
     left, each ability's Everyone tips as **numbered steps** on a subtle box (the order matters: "run first, then
     cast"). **Position maps** sit right where they apply: a 220px thumbnail (full width up to 320px on phones)
     under the overview, an ability or a phase, with a small uppercase "Positions" label and the caption beside it;
-    a click opens the big image in a `dialog` (click or Escape closes). Positions that change during the fight get
+    a click opens the big image in a `dialog` (click or Escape closes). A marked raid-map
+    thumbnail is labelled "Raid map", shows the map zoomed in on the boss's room with an amber pin, and the big view
+    shows the whole map with the same pin. Positions that change during the fight get
     one map per ability or phase, never one big map for the whole fight;
   - **right:** "What you do": the role/class/spec tips, grouped under a heading per audience (roles, then classes,
     then specs; class headings get the class-colour ring), each bullet starting with its ability (icon + bold) unless
@@ -200,7 +202,11 @@ Raid-Helper, the armory and Recipe Registry where used.
   Link`, one row per line on the page, in page order.
   `For` is `Summary`, `Setup`, `Info` (Name = label), `Ability` (Name, Text, Timer, Icon), `Phase` (Name, Text,
   Timer: a divider in the timeline), `Bring` (Name = item), `Loot` (Name = item, Text = slot), `Map` (Link = an image
-  URL or the file name of an image in `raids/maps/`, Text = caption; it shows under the ability or phase its Name
+  URL or the file name of an image in `raids/maps/`, Text = caption; a URL ending in `#x,y` (percent across,
+  percent down) marks that spot with a pin and the thumbnail zooms in on it. Each boss has a Map row right after
+  Setup pointing at the in-game raid map on Wowhead's CDN
+  (`https://wow.zamimg.com/images/wow/classicplus/maps/enus/original/16871.jpg#x,y`, spots from Wowhead's zone
+  page pins); it shows under the ability or phase its Name
   names, else under the Ability or Phase row above it, else in the overview), or who a tip is for: `Everyone`, a role (`Tank`, `Healer`, `Melee`, `Ranged`, `Caster`, `DPS`), a class or a
   spec (`Frost Mage`, `Holy Paladin`), comma-separated. A tip's Name ties it to that ability: an `Everyone` tip with
   a Name is a numbered step under that ability in the timeline; other tips go in "What you do". Text takes

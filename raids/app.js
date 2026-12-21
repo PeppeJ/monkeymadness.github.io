@@ -341,26 +341,47 @@
   }
 
   /** Position maps as small thumbnails; a click opens the big one. */
+  /** A map URL may end in "#x,y" (percent across, percent down): that spot gets a marker and the thumbnail zooms in on it. */
+  function mapSpot(url) {
+    const m = String(url).match(/#\s*([\d.]+)\s*,\s*([\d.]+)\s*$/);
+    return m ? { src: url.slice(0, m.index), x: +m[1], y: +m[2] } : { src: url, x: null, y: null };
+  }
+  const ZOOM = 2.6; // how far a marked thumbnail zooms in
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  /** Position maps as small thumbnails; a click opens the big one. */
   function mapsHtml(maps, label) {
     if (!maps || !maps.length) return "";
-    return `<div class="rs-maps">${maps.map((m) => `<figure class="rs-map">
-        <button type="button" class="rs-map-btn" data-zoom="${esc(m.url)}" data-caption="${esc(m.text || label)}" aria-label="Enlarge: ${esc(m.text || label)}">
-          <img src="${esc(m.url)}" alt="${esc(m.text || label)}" loading="lazy"><span class="rs-map-zoom" aria-hidden="true">⤢</span>
+    return `<div class="rs-maps">${maps.map((m) => {
+      const spot = mapSpot(m.url), cap = m.text || label;
+      const pinned = spot.x != null;
+      // Zoomed view: the map at ZOOM×, moved so the marked spot sits in the middle (kept inside the edges).
+      const inner = pinned
+        ? `<span class="rs-map-crop" style="width:${ZOOM * 100}%;height:${ZOOM * 100}%;left:${clamp(50 - spot.x * ZOOM, 100 - ZOOM * 100, 0)}%;top:${clamp(50 - spot.y * ZOOM, 100 - ZOOM * 100, 0)}%">
+            <img src="${esc(spot.src)}" alt="${esc(cap)}" loading="lazy"><span class="rs-pin" style="left:${spot.x}%;top:${spot.y}%"></span></span>`
+        : `<img src="${esc(spot.src)}" alt="${esc(cap)}" loading="lazy">`;
+      return `<figure class="rs-map">
+        <button type="button" class="rs-map-btn${pinned ? " pinned" : ""}" data-zoom="${esc(m.url)}" data-caption="${esc(cap)}" aria-label="Enlarge: ${esc(cap)}">
+          ${inner}<span class="rs-map-zoom" aria-hidden="true">⤢</span>
         </button>
-        <figcaption><span class="rs-map-label">Positions</span>${m.text ? ` ${esc(m.text)}` : ""}</figcaption>
-      </figure>`).join("")}</div>`;
+        <figcaption><span class="rs-map-label">${pinned ? "Raid map" : "Positions"}</span>${m.text ? ` ${esc(m.text)}` : ""}</figcaption>
+      </figure>`;
+    }).join("")}</div>`;
   }
 
   function zoomMap(btn) {
     let dlg = $(".rs-zoom");
     if (!dlg) {
       dlg = document.createElement("dialog"); dlg.className = "rs-zoom";
-      dlg.innerHTML = `<button type="button" class="rs-zoom-close" aria-label="Close">×</button><img alt=""><p></p>`;
+      dlg.innerHTML = `<button type="button" class="rs-zoom-close" aria-label="Close">×</button><div class="rs-zoom-img"><img alt=""><span class="rs-pin" hidden></span></div><p></p>`;
       dlg.addEventListener("click", () => dlg.close());
       document.body.append(dlg);
     }
-    dlg.querySelector("img").src = btn.dataset.zoom;
+    const spot = mapSpot(btn.dataset.zoom), pin = dlg.querySelector(".rs-pin");
+    dlg.querySelector("img").src = spot.src;
     dlg.querySelector("img").alt = btn.dataset.caption || "";
+    pin.hidden = spot.x == null;
+    if (spot.x != null) { pin.style.left = `${spot.x}%`; pin.style.top = `${spot.y}%`; }
     dlg.querySelector("p").textContent = btn.dataset.caption || "";
     dlg.showModal();
   }
@@ -462,7 +483,7 @@
         <a href="https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl" target="_blank" rel="noopener">Method</a>,
         <a href="https://gearinsight.app/wow/en/forever/raid/deeps" target="_blank" rel="noopener">GearInsight</a> and
         <a href="https://umbralmarket.com/forever/guides/barrow-deeps/umbrinoth" target="_blank" rel="noopener">Umbral Market</a> guides.
-        Icons and tooltips: <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>.</p>`;
+        Icons, tooltips and the raid map: <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>.</p>`;
   }
 
   function render() {
