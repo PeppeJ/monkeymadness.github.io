@@ -1,0 +1,4 @@
+# Page checker output and scratch files
+_dev/shots/
+_mock-*.html
+__pycache__/

@@ -137,7 +137,8 @@ When two pages could look different, pick the **more compact** option or the one
 - **Icons:** Wowhead's CDN, `https://wow.zamimg.com/images/wow/icons/large/<name>.jpg`, 4–5px radius,
   1px dark border. A spec-specific item gets a 16px round spec icon with a class-colour ring, not a text tag.
 - **Mobile:** test at 390px wide. Grids switch to named `grid-template-areas`; labels come from `data-label`
-  via `::before`. Breakpoints in use: 900px (table rows stack), 560px and 520px (phone tweaks).
+  via `::before`. Breakpoints in use: 900px (table rows stack), 560px and 520px (phone tweaks). Nothing may spill
+  out of its box: on Craft or Buy at ≤520px the AH box gets the full width and craft cost goes on the line under it.
 - **Hover popovers:** show on hover only for `(hover: hover) and (pointer: fine)`. On touch, tap toggles, tapping
   outside, × or Escape closes. A click never pins a popover on a mouse device.
 
@@ -171,9 +172,17 @@ Raid-Helper, the armory and Recipe Registry where used.
   "Repair" is a Mandatory entry for Everyone (raid-wide), so it shows on every spec page.
 - Never put API keys or tokens in the site, the repo or the chat. Secrets go in GitHub Actions secrets.
 
+## Working in Claude
+
+`_dev/README.md` has the cloud environment settings (network allowlist, setup script), the page checker
+`_dev/preview.py` and how to wait for a Pages build. `.claude/settings.json` installs Playwright when a session
+starts. Scratch pages and screenshots stay out of the repo (`.gitignore`); `_dev/` isn't published by Pages.
+
 ## Shipping a change
 
 1. Bump the `?v=` number on every `style.css`, `app.js`, `guild-data.js` and `craft-cost.js` link you changed, on
    **every** page that loads it (Pages caches for 10 minutes).
-2. Check the page at desktop (about 1300px) and phone (390px) widths, light and dark, with no console errors.
+2. Check the page at desktop (about 1300px) and phone (390px) widths, light and dark, with no console errors:
+   `python3 _dev/preview.py <page> ...` does all four and lists errors and anything spilling out of its box.
+   Look at the screenshots in `_dev/shots/`, don't just read the output.
 3. Push to `main`, wait for the Pages build to finish, then look at the live page on raid.peppej.se.

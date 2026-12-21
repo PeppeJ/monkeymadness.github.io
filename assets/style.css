@@ -914,7 +914,7 @@ details[open] > summary > .chev { transform: rotate(45deg); }
   }
   .cicon { grid-area: icon; align-self: start; }
   .cname { grid-area: name; }
-  .cah { grid-area: ah; align-items: flex-start; }
+  .cah { grid-area: ah; align-items: flex-start; min-width: 0; }
   .ccraft { grid-area: craft; align-items: flex-end; }
   .cguild { grid-area: guild; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .cguild:not(.has):not(.none) { display: none; }
@@ -1048,3 +1048,9 @@ button.who:hover { border-color: var(--accent); background: var(--accent-soft); 
 .gc-more { font-size: 12px; font-weight: 600; color: var(--accent); }
 .bd-crafters { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .bd-crafters .who small { color: var(--done); font-weight: 700; }
+
+/* Craft or Buy on narrow phones: the AH price box needs the full width, so craft cost goes on the line under it */
+@media (max-width: 520px) {
+  .crow { grid-template-areas: "icon name name" "ah ah ah" "craft craft craft" "guild guild guild"; }
+  .ccraft { align-items: flex-start; min-height: 0; }
+}

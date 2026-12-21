@@ -302,7 +302,7 @@
     const recipes = data.updated ? new Date(data.updated).toLocaleDateString([], { day: "numeric", month: "short" }) : "";
     $("[data-meta]").innerHTML = `${prices.map.size ? `Prices: ${esc(CONFIG.prices.label)}${updated ? `, updated ${updated}` : ""}` : "Auction house prices couldn't be loaded right now"} · <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>
       · Recipes from <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>${recipes ? `, ${esc(recipes)}` : ""}.
-      Reagents use the cheaper of the auction house and a vendor. Recipe costs aren't included in the craft cost.`;
+      Reagents that vendors sell count at the vendor price; the rest at the auction house price. Recipe costs aren't included in the craft cost.`;
     $("[data-footer]").innerHTML = `<p>Item icons and tooltips: <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>. Prices: ${esc(CONFIG.prices.label)}, <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>. The cheaper of buying and crafting is highlighted green.</p>`;
   }
 

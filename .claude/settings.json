@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/_dev/session-start.sh\"", "timeout": 120 } ] }
+    ]
+  }
+}
