@@ -29,6 +29,15 @@ Nav order is always **Home, Raid Strategy, Raid Consumables, Craft or Buy, Profe
 order. A new page gets a link in the `topnav` of **every** page (with `class="current"` on its own page) and a card
 on Home, in the same position.
 
+**Hidden pages:** a page that isn't ready for the guild yet keeps its nav links and Home card but marks them
+`data-hidden-page` (Raid Strategy is hidden for now). They only show once someone opts in by opening any page with
+`?preview=1` (stored in `localStorage` as `mm:show-hidden`; `?preview=0` turns it off). Every page carries the small
+inline script after the `style.css` link that sets `html.show-hidden`. The page itself still works by its URL.
+Hidden pages are always marked as work in progress, so nobody mistakes them for finished: the nav link gets an
+amber "WIP" pill (CSS), the Home card a `wip-tag` "Work in progress" pill and a dashed border, and the page itself a
+`wip-banner` at the top of `main` saying it isn't ready for the guild yet. To launch a page, remove its
+`data-hidden-page` attributes, its `wip-tag` and its `wip-banner`.
+
 ## New page skeleton
 
 Copy `crafting/index.html` or `professions/index.html`; don't invent a new layout. The parts:

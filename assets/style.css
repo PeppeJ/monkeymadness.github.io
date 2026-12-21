@@ -1132,3 +1132,22 @@ button.sp-opt { width: 100%; border: 0; background: none; font: inherit; font-si
   .rs-bring { border-radius: 12px; }
   .rs-jump a span { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* Hidden pages: not in the nav or on Home until someone opts in with ?preview=1 (see CLAUDE.md) */
+[data-hidden-page] { display: none !important; }
+html.show-hidden [data-hidden-page] { display: revert !important; }
+html.show-hidden .page-card[data-hidden-page] { display: flex !important; border-style: dashed; }
+html.show-hidden .topnav a[data-hidden-page]::after {
+  content: "WIP"; margin-left: 6px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; vertical-align: 1px;
+  padding: 1px 5px; border-radius: 999px; color: var(--rec); background: var(--rec-soft);
+}
+.wip-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  padding: 1px 8px; border-radius: 999px; color: var(--rec); background: var(--rec-soft); border: 1px solid color-mix(in srgb, var(--rec) 40%, transparent);
+  vertical-align: 2px;
+}
+.wip-banner {
+  margin: 0 0 18px; padding: 8px 12px; border-radius: var(--radius); font-size: 14px; color: var(--text-2);
+  background: var(--rec-soft); border: 1px dashed color-mix(in srgb, var(--rec) 55%, transparent);
+}
+.wip-banner .wip-tag { margin-right: 6px; background: var(--bg); }
