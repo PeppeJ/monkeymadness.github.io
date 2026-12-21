@@ -33,6 +33,7 @@ TYPES = {".html": "text/html", ".css": "text/css", ".js": "application/javascrip
          ".ico": "image/x-icon", ".webp": "image/webp", ".txt": "text/plain"}
 
 snapshot = json.loads((ROOT / "consumables/snapshot.json").read_text())
+raids_snapshot = json.loads((ROOT / "raids/snapshot.json").read_text())
 
 
 def png(rgb):
@@ -44,7 +45,8 @@ def png(rgb):
 
 
 def sheet_csv(url):
-    rows = snapshot["list"] if "Guild%20List" in url or "Guild+List" in url else snapshot["items"]
+    if "Raid%20Strategy" in url or "Raid+Strategy" in url: rows = raids_snapshot["rows"]
+    else: rows = snapshot["list"] if "Guild%20List" in url or "Guild+List" in url else snapshot["items"]
     buf = io.StringIO(); csv.writer(buf, quoting=csv.QUOTE_ALL).writerows(rows); return buf.getvalue()
 
 
