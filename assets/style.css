@@ -238,17 +238,17 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 /* ---------- Money (WoW coins) ---------- */
 .money { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .coin { display: inline-flex; align-items: center; gap: 3px; }
+/* The game's own money icons (Interface\MoneyFrame\UI-GoldIcon etc., WoW: Forever 1.60.1; 16x16 is the only size the game ships) */
 .coin::after {
-  content: ""; width: .95em; height: .95em; flex: none;
+  content: ""; width: 1em; height: 1em; flex: none;
   background-repeat: no-repeat; background-position: center; background-size: contain;
-  filter: drop-shadow(0 1px 0 rgba(0,0,0,.25));
 }
 .coin.gold { color: var(--gold); }
-.coin.gold::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.78'%3E%3Cstop offset='0' stop-color='%23fff7cf'/%3E%3Cstop offset='.3' stop-color='%23f6cf55'/%3E%3Cstop offset='.78' stop-color='%23c18f0c'/%3E%3Cstop offset='1' stop-color='%237a5400'/%3E%3C/radialGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff3b0' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%235e3f00' stop-opacity='.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14.6' fill='url(%23g)' stroke='%235e3f00' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='9.6' fill='none' stroke='url(%23r)' stroke-width='1.3'/%3E%3Cellipse cx='11.4' cy='10.2' rx='3.6' ry='2.1' fill='%23fff' fill-opacity='.75' transform='rotate(-35 11.4 10.2)'/%3E%3C/svg%3E"); }
+.coin.gold::after { background-image: url("coins/gold.png"); }
 .coin.silver { color: var(--text-2); }
-.coin.silver::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.78'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.3' stop-color='%23e6eaef'/%3E%3Cstop offset='.78' stop-color='%23a4adb8'/%3E%3Cstop offset='1' stop-color='%235f6772'/%3E%3C/radialGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23454b54' stop-opacity='.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14.6' fill='url(%23g)' stroke='%23454b54' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='9.6' fill='none' stroke='url(%23r)' stroke-width='1.3'/%3E%3Cellipse cx='11.4' cy='10.2' rx='3.6' ry='2.1' fill='%23fff' fill-opacity='.75' transform='rotate(-35 11.4 10.2)'/%3E%3C/svg%3E"); }
+.coin.silver::after { background-image: url("coins/silver.png"); }
 .coin.copper { color: #a0522d; }
-.coin.copper::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.36' cy='.3' r='.78'%3E%3Cstop offset='0' stop-color='%23ffe0c7'/%3E%3Cstop offset='.3' stop-color='%23e9925a'/%3E%3Cstop offset='.78' stop-color='%23b0571f'/%3E%3Cstop offset='1' stop-color='%236e300c'/%3E%3C/radialGradient%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd2b0' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%2356250a' stop-opacity='.6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14.6' fill='url(%23g)' stroke='%2356250a' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='9.6' fill='none' stroke='url(%23r)' stroke-width='1.3'/%3E%3Cellipse cx='11.4' cy='10.2' rx='3.6' ry='2.1' fill='%23fff' fill-opacity='.75' transform='rotate(-35 11.4 10.2)'/%3E%3C/svg%3E"); }
+.coin.copper::after { background-image: url("coins/copper.png"); }
 @media (prefers-color-scheme: dark) { .coin.copper { color: #e59a62; } }
 
 /* ---------- Sections ---------- */
@@ -343,6 +343,32 @@ details.tier > summary:hover h3 { filter: brightness(.97); }
 .item:hover { background: var(--bg-subtle); border-color: var(--line-strong); }
 .item input[type="checkbox"] { width: 19px; height: 19px; margin: 0; cursor: pointer; accent-color: var(--done); }
 .item .icon { display: block; width: 36px; height: 36px; line-height: 0; }
+/* Either/or items: one icon per option, each one name line tall, so it sits level with its name and price line */
+.item .icon.stack { display: grid; grid-auto-rows: var(--line-h); row-gap: 3px; height: auto; align-self: start; justify-items: center; align-items: center; }
+.item .icon.stack > * { line-height: 0; }
+.item .icon.stack img { width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .55); }
+.item .alt-ico { display: none; }
+@media (max-width: 860px) {
+  /* Phones: names can wrap, so each option's icon goes inline before its name and a thin line separates the options */
+  .item.opts .icon.stack { display: none; }
+  .item.opts .body { grid-column: 2 / 4; }
+  .item .alt-ico { display: block; width: 20px; height: 20px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, .55); flex: none; }
+  .item .names.multi { gap: 0; width: 100%; }
+  .item .names.multi .alt { display: flex; flex-wrap: nowrap; width: 100%; padding: 3px 0; }
+  .item .names.multi .alt + .alt { border-top: 1px solid var(--line); }
+  .item .names.multi .alt .wh, .item .names.multi .alt .plain, .item .names.multi .alt .missing { min-width: 0; flex: 0 1 auto; }
+}
+/* A thin line between the options of an either/or item, across icon, name and price, so each option reads as one row */
+@media (min-width: 861px) {
+  .item.opts { position: relative; }
+  .item.opts::before {
+    content: ""; position: absolute; left: 50px; right: 66px; top: 6px; pointer-events: none;
+    height: calc(var(--opts) * (var(--line-h) + 3px) - 3px);
+    background: repeating-linear-gradient(to bottom,
+      transparent 0 calc(var(--line-h) + 1px), var(--line) calc(var(--line-h) + 1px) calc(var(--line-h) + 2px),
+      transparent calc(var(--line-h) + 2px) calc(var(--line-h) + 3px));
+  }
+}
 .item .icon img {
   width: 36px; height: 36px; border-radius: 5px; display: block;
   border: 1px solid #2b2b2b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); background: #1a1a1a;
@@ -475,8 +501,20 @@ a.pt-get:hover { text-decoration: underline; }
 .item.checked .icon img { filter: saturate(.4); }
 
 .empty { color: var(--text-3); font-style: italic; margin-top: 10px; }
-.eng-toggle { display: flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 10px; color: var(--text-2); cursor: pointer; }
-.eng-toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+/* Options bar under the cost estimate: toggles on the left, list actions on the right */
+.options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-subtle); }
+.opt-label { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-right: 4px; }
+.opt-spacer { flex: 1; }
+.opt-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--text-2); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.opt-btn:hover { background: var(--bg-hover); color: var(--text); }
+.opt-reset:hover { color: var(--min); border-color: color-mix(in srgb, var(--min) 50%, transparent); }
+.options .toggle-chip span { height: 30px; }
+/* "Hide packed": ticked rows disappear; a tier whose rows are all ticked keeps its header and count */
+.hide-packed .item.checked { display: none; }
+.hide-packed .sub:not(:has(.item:not(.checked))) { display: none; }
 
 /* ---------- How it works ---------- */
 .howto { margin-top: 34px; }
@@ -696,24 +734,13 @@ details.howto .legend { margin-top: 4px; }
 .item .qty { min-width: 44px; }
 
 /* Either/or items: every option's icon. Fanned in the icon column, small next to each name. */
-.item .icon.fan { position: relative; }
-.item .icon.fan > * { position: absolute; line-height: 0; }
-.item .icon.fan img { width: 26px; height: 26px; border-radius: 4px; box-shadow: 0 0 0 1.5px var(--bg), 0 1px 3px rgba(0,0,0,.35); }
-.item .icon.fan.n2 .fan-0 { left: 0; top: 0; z-index: 2; }
-.item .icon.fan.n2 .fan-1 { left: 10px; top: 10px; z-index: 1; }
-.item .icon.fan.n3 .fan-0 { left: 0; top: 0; z-index: 3; }
-.item .icon.fan.n3 .fan-1 { left: 5px; top: 5px; z-index: 2; }
-.item .icon.fan.n3 .fan-2 { left: 10px; top: 10px; z-index: 1; }
-.item .icon.fan > *:hover { z-index: 5; }
-.item:hover .icon.fan img { box-shadow: 0 0 0 1.5px var(--bg-subtle), 0 1px 3px rgba(0,0,0,.35); }
 .item .names a.wh, .item .names .missing { display: inline-flex; align-items: center; gap: 6px; }
 .item .names .mini img {
   width: 20px; height: 20px; border-radius: 3px; display: block;
   border: 1px solid #2b2b2b; background: #1a1a1a;
 }
 @media (max-width: 640px) {
-  .item .icon.fan img { width: 24px; height: 24px; }
-}
+  }
 
 /* Front page hero button */
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }

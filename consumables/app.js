@@ -82,7 +82,8 @@
       roleSpec: "raid-consumables:role-spec:v1", // last picked spec per role
       engineer: "raid-consumables:engineer:v1",
       howto: "raid-consumables:howto-open:v1",
-      folded: "raid-consumables:folded:v1",      // collapsed tiers and groups ("recommended", "recommended/everyone")
+      folded: "raid-consumables:folded:v1",
+      hidePacked: "raid-consumables:hide-packed:v1",      // collapsed tiers and groups ("recommended", "recommended/everyone")
     },
   };
 
@@ -430,6 +431,7 @@
     checked: new Set(store.get(CONFIG.keys.checked, [])),
     roleSpec: store.get(CONFIG.keys.roleSpec, {}),
     engineer: !!store.get(CONFIG.keys.engineer, false),
+    hidePacked: !!store.get(CONFIG.keys.hidePacked, false),
     page: null, // { role, spec, items: [...] } for the current spec page
   };
   const saveChecked = () => store.set(CONFIG.keys.checked, [...state.checked]);
@@ -459,11 +461,11 @@
     const checked = state.checked.has(it.key);
     const imgOf = (a, size) => `<img src="${esc(CONFIG.icon(a.icon || "inv_misc_questionmark"))}" alt="" loading="lazy" width="${size}" height="${size}" ${imgFallback}>`;
     const multi = it.alts.length > 1;
-    // One icon, or for either/or items every option's icon fanned out like a hand of cards.
+    // One icon, or for either/or items one small icon per option, each level with its name (like the price lines).
     const icon = multi
-      ? `<span class="icon fan n${Math.min(it.alts.length, 3)}">${it.alts.slice(0, 3).map((a, i) => a.id
-          ? `<a class="fan-${i}" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener" tabindex="-1">${imgOf(a, 40)}</a>`
-          : `<span class="fan-${i}">${imgOf(a, 40)}</span>`).join("")}</span>`
+      ? `<span class="icon stack">${it.alts.map((a) => a.id
+          ? `<a href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener" tabindex="-1">${imgOf(a, 22)}</a>`
+          : `<span>${imgOf(a, 22)}</span>`).join("")}</span>`
       : first.id
         ? `<a class="icon" href="${CONFIG.wowhead(first.id)}" target="_blank" rel="noopener" tabindex="-1">${imgOf(first, 40)}</a>`
         : `<span class="icon">${imgOf(first, 40)}</span>`;
@@ -476,13 +478,15 @@
       const name = a.id
         ? `<a class="wh" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
         : a.missing ? `<span class="missing" title="Add this item to the Guild Items tab">${esc(a.name)}</span>` : `<span class="plain">${esc(a.name)}</span>`;
-      return `<span class="alt"${a.id ? ` data-alt="${a.id}"` : ""}>${name}${multi && i === 0 ? src : ""}${i < it.alts.length - 1 ? '<span class="or">or</span>' : ""}</span>`;
+      // On phones a long name can wrap, so there the option's icon sits inline before its name instead of in the stack
+      const ico = multi ? imgOf(a, 20).replace("<img ", '<img class="alt-ico" ') : "";
+      return `<span class="alt"${a.id ? ` data-alt="${a.id}"` : ""}>${ico}${name}${multi && i === 0 ? src : ""}${i < it.alts.length - 1 ? '<span class="or">or</span>' : ""}</span>`;
     }).join("");
     const qty = it.qty
       ? `<div class="qty" title="Keep this many in your bags"><b>×${it.qty.n}</b>${it.qty.label ? `<small>${esc(it.qty.label)}</small>` : ""}</div>`
       : '<div class="qty"></div>';
     const label = it.alts.map((a) => a.name).join(" or ");
-    return `<li class="item${checked ? " checked" : ""}" data-key="${esc(it.key)}">
+    return `<li class="item${checked ? " checked" : ""}${multi ? " opts" : ""}" data-key="${esc(it.key)}"${multi ? ` style="--opts:${it.alts.length}"` : ""}>
       <input type="checkbox"${checked ? " checked" : ""} aria-label="Packed: ${esc(label)}">
       ${icon}
       <div class="body"><div class="names${multi ? " multi" : ""}">${names}${multi ? "" : src}</div>${it.note ? `<div class="note">${esc(it.note)}</div>` : ""}</div>
@@ -650,6 +654,16 @@
       </div>
       ${siblings}
       <div class="summary" data-summary></div>
+      <div class="options" role="group" aria-label="Options">
+        <span class="opt-label">Options</span>
+        ${hasEngSection ? `<label class="toggle-chip" title="Show sappers, dynamite and target dummies in the list, and count them in the cost estimate"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}><span>I have Engineering</span></label>` : ""}
+        <label class="toggle-chip" title="Hide items you've already ticked, so only what's left to pack shows"><input type="checkbox" data-hidepacked${state.hidePacked ? " checked" : ""}><span>Hide packed</span></label>
+        <span class="opt-spacer"></span>
+        <button type="button" class="opt-btn" data-foldall>Collapse all</button>
+        <button type="button" class="opt-btn opt-reset" data-reset title="Untick every checkbox on every spec page">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Reset checkboxes</button>
+      </div>
       <div class="progress" data-progress>
         <div class="progress-title">Packed</div>
         ${[["mandatory", "Mandatory"], ["recommended", "Recommended"], ["total", "Total"]].map(([k, label]) => `
@@ -663,7 +677,7 @@
         ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}
         ${listHtml(groups)}
       </section>
-      ${hasEngSection ? `<label class="eng-toggle"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}> I have Engineering (show sappers, dynamite and target dummies)</label>` : ""}`;
+`;
 
     const items = groups.flatMap((g) => CONFIG.tiers.flatMap((t) => g.sec.tiers[t]));
     state.page = { role: r, spec: s, items };
@@ -697,6 +711,8 @@
       if (!s && r.specs.length) { location.hash = `#/${r.slug}`; return; }
       renderSpec(r, s || null);
     }
+    document.body.classList.toggle("hide-packed", state.hidePacked);
+    syncFoldAll();
     updateCounts();
     paintPrices();
     observeSections();
@@ -795,6 +811,12 @@
     paintSummary();
   }
 
+  /** "Collapse all" while any tier is open, "Expand all" once every tier is folded. */
+  function syncFoldAll() {
+    const btn = $("[data-foldall]");
+    if (btn) btn.textContent = $$("details.tier").some((d) => d.open) ? "Collapse all" : "Expand all";
+  }
+
   function applyChecks() {
     for (const li of $$(".item")) {
       const on = state.checked.has(li.dataset.key);
@@ -847,9 +869,14 @@
       const folded = new Set(store.get(CONFIG.keys.folded, []));
       if (d.open) folded.delete(d.dataset.fold); else folded.add(d.dataset.fold);
       store.set(CONFIG.keys.folded, [...folded]);
+      syncFoldAll();
     }, true);
 
     document.addEventListener("change", (e) => {
+      if (e.target.matches("[data-hidepacked]")) {
+        state.hidePacked = e.target.checked; store.set(CONFIG.keys.hidePacked, state.hidePacked);
+        document.body.classList.toggle("hide-packed", state.hidePacked); return;
+      }
       if (e.target.matches("[data-engineer]")) {
         state.engineer = e.target.checked; store.set(CONFIG.keys.engineer, state.engineer);
         const y = window.scrollY; render(); window.scrollTo(0, y); return;
@@ -888,6 +915,12 @@
         return;
       }
       if (e.target.closest("[data-reset]")) { resetAll(); return; }
+      if (e.target.closest("[data-foldall]")) {
+        const tiers = $$("details.tier");
+        const open = !tiers.some((d) => d.open); // all folded → open them all, otherwise fold them all
+        tiers.forEach((d) => { d.open = open; });
+        return;
+      }
     });
 
     // Spec switcher: open/close, arrow keys between specs, Escape or a click elsewhere closes it.

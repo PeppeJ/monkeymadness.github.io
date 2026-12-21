@@ -107,6 +107,14 @@ When two pages could look different, pick the **more compact** option or the one
   tier never fold on their own. A tier header shows progress as a pill right after the tier name, before its hint:
   a small bar in the tier colour and "ticked / total", green with a ✓ when all are ticked, visible when folded.
   There is **no** "tick everything in this block" checkbox.
+- **Options bar:** page-wide settings sit in one small `.options` bar right under the cost estimate, never in the
+  top bar or at the bottom of the list: a small uppercase "Options" label, then `toggle-chip` toggles on the left
+  ("I have Engineering", "Hide packed"), then plain `opt-btn` actions pushed to the right ("Expand all / Collapse
+  all", "Reset checkboxes"). Settings are remembered in `localStorage`.
+- **Either/or items:** no stacked or fanned icon. Each option gets its own 22px icon in the icon column, one name
+  line tall, level with its name and its price line, with a thin 1px `--line` rule between options across icon,
+  name and price so each option reads as its own line. On phones (≤860px), where names can wrap, the icon moves
+  inline in front of each name (20px) and the rule runs under the names.
 - **No left sidebars or outliners.** Navigation is the top bar, breadcrumbs and in-page controls.
 - **Dropdowns with icons:** a native `<select>` can't show images, so pickers whose options have icons (the spec
   switcher) use the `spec-pick` button + menu: 20px icons, grouped with small uppercase group labels, current
@@ -126,7 +134,9 @@ When two pages could look different, pick the **more compact** option or the one
 ## Writing on the page
 
 Plain, short English. Say what something is for, not how it was built. Buttons and labels: a few words.
-Numbers as the game shows them (gold/silver/copper coins via the shared money helpers). A price shows **every
+Numbers as the game shows them (gold/silver/copper coins via the shared money helpers). The coin icons are the
+game's own money icons (`Interface\MoneyFrame\UI-GoldIcon`, `UI-SilverIcon`, `UI-CopperIcon` from the WoW: Forever
+client, in `assets/coins/`), shown at 1em; never a redrawn or third-party coin. The game only ships them at 16x16. A price shows **every
 coin from the largest one down, zeros included** ("5g 0s 0c", "65g 8s 0c", "12s 0c"); never leave a coin out.
 The only exception is the rounded totals in the cost estimate box.
 Credit sources in the footer: Wowhead for icons and tooltips, "Data by Umbral Market" (linked) for prices,
