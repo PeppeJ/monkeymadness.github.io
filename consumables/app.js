@@ -337,11 +337,10 @@
   function reagentListHtml(craft, p, n) {
     const c = craft.craft, crafts = n / c.makes;
     const qty = (count) => { const q = count * crafts; return Number.isInteger(q) ? String(q) : `≈${Math.round(q * 10) / 10}`; };
-    const from = { AH: "AH", Vendor: "vendor", Crafted: "crafted" };
     const lines = c.lines.map((l) => {
       const it = craftCalc.item(l.id);
       return `<span class="rg-ic">${imgIcon(it.i)}</span><span class="rg-n"><b>${qty(l.count)}×</b> ${esc(it.n)}</span>
-        <span class="rg-src">${from[l.how] || ""}</span><span class="rg-v">${moneyHtml(Math.round(l.unit * l.count * crafts))}</span>`;
+        <span class="rg-src">${MMCraft.srcTag(l.how)}</span><span class="rg-v">${moneyHtml(Math.round(l.unit * l.count * crafts))}</span>`;
     }).join("");
     const saving = p ? (p.value - craft.value) * n : 0; // p: this option's AH price, if listed
     return `<span class="cc-h">Reagents${n > 1 ? ` for ${n}` : ""}${c.makes !== 1 ? `<small>${c.min === c.max ? c.min : `${c.min}–${c.max}`} per craft</small>` : ""}</span>
@@ -408,7 +407,7 @@
         const vTitle = `${a.name} from a reagent vendor: ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}. Opens Wowhead's list of vendors.`;
         return `<span class="pt-k" title="${esc(multi ? `${a.name} from a vendor` : "Vendor")}">${imgIcon(multi ? a.icon : AH_ICON)}</span>
           <a class="pt-v${ahWin ? " win" : ""}" href="${CONFIG.wowhead(a.id)}#sold-by" target="_blank" rel="noopener" title="${esc(vTitle)}">${moneyHtml(p.value * n)}</a>
-          <span class="pt-x"><span class="pt-tag" title="Sold by reagent vendors in every city">vendor</span>${o.chip ? craftChipHtml(it, o, n, crWin) : ""}</span>`;
+          <span class="pt-x">${MMCraft.srcTag("Vendor", "Sold by vendors in every city")}${o.chip ? craftChipHtml(it, o, n, crWin) : ""}</span>`;
       }
       const ahTitle = p
         ? `${a.name} on the ${label}: about ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}${p.qty ? `, ${p.qty} listed` : ""}. Opens the live price page.`

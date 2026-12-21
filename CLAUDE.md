@@ -83,10 +83,16 @@ When two pages could look different, pick the **more compact** option or the one
     need for the listed quantity, where it's cheapest (AH, vendor, crafted) and its cost, then the total and how
     much less that is than buying), then **Guild crafters** (class-colour bar, skill, **Copy /w** button) and
     "See on Professions →". With no known crafter it says "No guild crafter yet" and links to Craft or Buy.
-  - **Vendor items** (reagents): when a reagent vendor sells it for less than the AH (or the AH has none), the line
-    shows the vendor price instead, with a small uppercase `VENDOR` tag in the chip column; the amount links to
+  - **Vendor items** (reagents): when a vendor sells it for less than the AH (or the AH has none), the line
+    shows the vendor price instead, with a `VENDOR` source pill in the chip column; the amount links to
     Wowhead's "Sold by" tab. Vendor prices come from `recipes.json` via `MMCraft` (`trustedVendor`, `vendorPrice`);
     bundle-priced items (Symbol of Kings, 20 for 30s) are divided in `scripts/build-recipes.mjs` (`VENDOR_BUNDLE`).
+    An item Wowhead also lists as a drop only counts as a vendor item when it's in `ALWAYS_SOLD` in
+    `assets/craft-cost.js` (sold in unlimited supply anyway: Flash Powder, Refreshing Spring Water, Morning Glory Dew).
+  - **Source pills, one look everywhere:** wherever a price says where it comes from (a vendor line, the reagent
+    list in the craft card, Craft or Buy's breakdown and recipe price), it's `MMCraft.srcTag(how)`: a small uppercase
+    pill, `VENDOR` amber, `AH` blue, `CRAFTED` green, "No listing" in grey italics. Every reagent line carries one,
+    on every page and at every width (never hidden on phones). No plain-text or lowercase source labels.
   - **No listing → how to get it:** when an item has no AH listing and no craft chip, the line shows the Guild Items
     tab's "How to get" text (map icon `inv_misc_map_01`) instead of "no listing", linked to "Get it link" when set.
     Entries that aren't items at all (Repair) have no Item ID and show only that text; they're never "missing".

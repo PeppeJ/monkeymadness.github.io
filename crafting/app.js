@@ -154,7 +154,7 @@
     const ahPrice = r.ah
       ? `<a class="price-link" href="${CONFIG.ah(r.id)}" target="_blank" rel="noopener" title="${esc(r.name)} on the ${esc(CONFIG.prices.label)}. Opens the live price page."><span class="pl-amt">${moneyHtml(r.ah)}</span><span class="pl-ah" aria-hidden="true">AH<i>↗</i></span></a>`
       : r.vendor
-        ? `<span class="cell-note">Vendor ${moneyHtml(r.vendor)}</span>`
+        ? `<span class="cell-note">${moneyHtml(r.vendor)} ${MMCraft.srcTag("Vendor")}</span>`
         : `<a class="price-link empty" href="${CONFIG.ah(r.id)}" target="_blank" rel="noopener" title="No listing right now. Opens the live price page."><span class="pl-amt">no listing</span><span class="pl-ah" aria-hidden="true">AH<i>↗</i></span></a>`;
     const craftPrice = !r.craft ? `<span class="cell-note">${esc(r.origin)}</span>`
       : r.craft.complete ? `<span class="craft-cost">${moneyHtml(r.craft.perItem)}</span>`
@@ -185,7 +185,7 @@
     const k = r.craft, c = r.craftInfo;
     const lines = k.lines.map((l) => {
       const it = item(l.id);
-      const how = l.how === "none" ? '<span class="src-tag none">no listing</span>' : `<span class="src-tag ${l.how.toLowerCase()}">${l.how}</span>`;
+      const how = MMCraft.srcTag(l.how);
       return `<tr>
         <td class="bd-item"><a class="wh" href="${CONFIG.wowhead(l.id)}" target="_blank" rel="noopener">${img(it.i, 20)}<span>${esc(it.n)}</span></a></td>
         <td class="bd-n">×${l.count}</td>
@@ -208,7 +208,7 @@
     let recipe;
     if (rc) {
       const price = rc.value
-        ? `${moneyHtml(rc.value)} <span class="src-tag ${rc.value === rc.vendor ? "vendor" : "ah"}">${rc.value === rc.vendor ? "Vendor" : "AH"}</span>`
+        ? `${moneyHtml(rc.value)} ${MMCraft.srcTag(rc.value === rc.vendor ? "Vendor" : "AH")}`
         : `<span class="src-tag none">${rc.how === "Drop" ? "drop, none on the AH" : rc.how === "Quest" ? "quest reward" : "no listing"}</span>`;
       const perCraftSaving = r.saving * k.makes;
       const payback = rc.value && k.complete && r.ah && perCraftSaving > 0

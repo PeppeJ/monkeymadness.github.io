@@ -437,7 +437,6 @@ a.pt-v:hover { text-decoration: underline; text-decoration-color: var(--line-str
 .pt-get { grid-column: 2 / -1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 600; color: var(--accent); }
 span.pt-get { color: var(--text-2); font-weight: 500; }
 a.pt-get:hover { text-decoration: underline; }
-.pt-tag { align-self: center; margin-right: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
 /* Craft chip: "save 12% · Name", opens the reagents and guild crafters on hover (mouse) or tap (touch) */
 .crw { position: relative; display: inline-flex; max-width: 100%; min-width: 0; }
 .cr-chip {
@@ -471,7 +470,6 @@ a.pt-get:hover { text-decoration: underline; }
 .rg-ic img { width: 16px; height: 16px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, .45); }
 .rg-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rg-n b { font-weight: 700; font-variant-numeric: tabular-nums; }
-.rg-src { font-size: 10.5px; font-weight: 600; color: var(--text-3); }
 .rg-v .money { font-size: 12.5px; gap: 4px; }
 .rg-tot { grid-column: 1 / 4; margin-top: 3px; padding-top: 4px; border-top: 1px solid var(--line); font-weight: 700; font-size: 12px; }
 .rg-sum { margin-top: 3px; padding-top: 4px; border-top: 1px solid var(--line); }
@@ -876,7 +874,9 @@ details[open] > summary > .chev { transform: rotate(45deg); }
 .bd-unit { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
 .bd-total td { font-weight: 700; border-top: 2px solid var(--line-strong); }
 .bd-total + .bd-total td { border-top: 1px solid var(--line); font-weight: 600; color: var(--text-2); }
-.src-tag { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 1px 5px; border-radius: 4px; background: var(--bg-hover); color: var(--text-3); }
+/* Where a price comes from (Vendor / AH / Crafted): one pill, the same on every page and every width */
+.src-tag { display: inline-block; flex: none; align-self: center; font-size: 10px; font-weight: 700; letter-spacing: .05em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; padding: 0 5px; border-radius: 4px; background: var(--bg-hover); color: var(--text-3); }
+.pt-x > .src-tag { margin-right: 6px; }
 .src-tag.vendor { color: var(--rec); background: var(--rec-soft); }
 .src-tag.ah { color: var(--accent); background: var(--accent-soft); }
 .src-tag.crafted { color: var(--done); background: var(--done-soft); }
@@ -921,7 +921,7 @@ details[open] > summary > .chev { transform: rotate(45deg); }
   .bd-table .money { gap: 3px; }
   .bd-head span::before { margin-right: 6px; }
   .bd-table td, .bd-table th { padding-left: 3px; padding-right: 3px; }
-  .bd-unit .src-tag { display: none; }
+  .bd-unit { flex-direction: column; align-items: flex-end; gap: 2px; } /* the source pill goes under the price so the table fits */
   .bd-item a { gap: 5px; }
   .bd-item img { width: 16px; height: 16px; }
 }

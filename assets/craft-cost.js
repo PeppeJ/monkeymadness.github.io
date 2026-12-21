@@ -13,6 +13,20 @@ window.MMCraft = (() => {
     return loading;
   }
 
+  // Sold in unlimited supply by ordinary vendors even though Wowhead also lists them as drops:
+  // Flash Powder (poison vendors), Refreshing Spring Water and Morning Glory Dew (food and drink vendors).
+  const ALWAYS_SOLD = new Set([5140, 159, 8766]);
+
+  /**
+   * The one source tag used on every page: where a price comes from, as a small coloured uppercase pill.
+   * how: "Vendor", "AH", "Crafted" (what unitCost returns), or "none".
+   */
+  function srcTag(how, title) {
+    const key = { Vendor: "vendor", AH: "ah", Crafted: "crafted" }[how] || "none";
+    const text = { vendor: "Vendor", ah: "AH", crafted: "Crafted", none: "No listing" }[key];
+    return `<span class="src-tag ${key}"${title ? ` title="${String(title).replace(/"/g, "&quot;")}"` : ""}>${text}</span>`;
+  }
+
   /** Pricing helpers bound to one recipes.json and one AH price lookup. */
   function calc(data, ahPrice) {
     const item = (id) => data.items[id] || { n: `Item ${id}`, i: "inv_misc_questionmark", src: [], buy: 0, sp: [] };
@@ -20,7 +34,8 @@ window.MMCraft = (() => {
     // nobody really sells), so a vendor price only counts as "always available" for items that come
     // from vendors and aren't also dropped, gathered, mined or skinned (vials, spices, water...).
     const vendorPrice = (id) => { const it = item(id); return it.src?.includes(5) && it.buy > 0 ? it.buy : 0; };
-    const trustedVendor = (id) => { const s = item(id).src || []; return s.includes(5) && ![2, 17, 19, 23].some((x) => s.includes(x)); };
+    // A few of those also drop from mobs but are on every reagent, poison or food vendor all the same.
+    const trustedVendor = (id) => { const s = item(id).src || []; return s.includes(5) && (ALWAYS_SOLD.has(+id) || ![2, 17, 19, 23].some((x) => s.includes(x))); };
 
     /** Cheapest way to get one of a reagent: AH, vendor, or (if neither) crafting it. */
     function unitCost(id, depth = 0) {
@@ -69,5 +84,5 @@ window.MMCraft = (() => {
     return { item, vendorPrice, trustedVendor, unitCost, craftCost, compare };
   }
 
-  return { load, calc };
+  return { load, calc, srcTag };
 })();
