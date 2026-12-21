@@ -74,11 +74,20 @@
       : closed ? '<span class="raid-chip closed">Sign-ups closed</span>'
       : "";
     var target = live ? endOf(e) : e.start;
+    // Second, smaller countdown in the same box while sign-ups are still open.
+    var closeIn = !live && e.close && e.close > now && e.close < e.start
+      ? '<span class="cd-close" role="timer" data-to="' + e.close + '" title="' +
+          esc("Sign-ups close " + full.format(new Date(e.close * 1000))) + '">' +
+          '<span class="cd-label">Sign-ups close in</span>' +
+          '<span class="cd-val">' + dhms(e.close - now) + '</span>' +
+        '</span>'
+      : "";
     var countdown = '<div class="raid-count' + (live ? " is-live" : "") + '" role="timer" data-to="' + target + '" title="' +
       esc((live ? "Ends " : "Starts ") + full.format(new Date(target * 1000))) + '">' +
       '<span class="cd-label">' + (live ? "Ends in" : "Starts in") + '</span>' +
       '<span class="cd-val">' + dhms(target - now) + '</span>' +
       '<span class="cd-units" aria-hidden="true"><span>DD</span><span>HH</span><span>MM</span><span>SS</span></span>' +
+      closeIn +
     '</div>';
 
     var meta = [];

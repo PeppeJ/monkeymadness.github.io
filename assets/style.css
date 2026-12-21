@@ -711,6 +711,10 @@ details.howto .legend { margin-top: 4px; }
   font-family: "Inter", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 .raid-count .cd-units { display: flex; justify-content: space-between; width: 100%; padding: 0 3px; font-size: 9px; font-weight: 600; letter-spacing: .05em; color: var(--text-3); }
+/* Sign-ups close countdown: a smaller second row under the start countdown */
+.raid-count .cd-close { display: grid; justify-items: center; width: 100%; margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); }
+.raid-count .cd-close .cd-label { font-size: 9.5px; letter-spacing: .06em; }
+.raid-count .cd-close .cd-val { font-size: 14px; color: var(--text-2); }
 .raid-count.is-live { background: var(--done); border-color: var(--done); }
 .raid-count.is-live .cd-label, .raid-count.is-live .cd-val, .raid-count.is-live .cd-units { color: #fff; }
 .raid-links { display: grid; gap: 6px; justify-items: stretch; }
