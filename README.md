@@ -1,10 +1,11 @@
 # Monkey Madness guild site (WoW Forever)
 
 Static GitHub Pages site. `index.html` is the front page; `consumables/` is the raid consumables list.
-Each consumables page is built for one spec (role essentials + that spec + raid-wide items), with a spec switcher,
-Alliance AH prices shown with WoW coin icons, and a cost estimate for Minimum and Recommended.
+Each consumables page is built for one spec: one list in tiers, each tier grouped into that spec, the whole role and
+everyone in the raid. It has a spec switcher, Alliance AH prices and a cost estimate for Mandatory and Recommended.
 
-- **Tiers:** Minimum (flask, two elixirs, food, weapon oil or stone), Recommended, Extra.
+- **Tiers:** Mandatory (flask, two elixirs, food, weapon oil or stone, class reagents, repair), Recommended, Extra.
+  The sheet's Tier column still accepts the old name "Minimum".
 - **Checkboxes** are saved in each visitor's browser. *Reset checkboxes* in the top bar clears them all (with Undo).
 - **Tooltips** come from Wowhead (`wowhead.com/forever`), so hovering an item shows the in-game tooltip.
 - **AH button** shows the current Alliance auction house price (EU, PvE realm type) and opens the item on

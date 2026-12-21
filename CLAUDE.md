@@ -95,6 +95,16 @@ When two pages could look different, pick the **more compact** option or the one
   - Links from an either/or item search for **every** option, comma-separated (`?q=A, B, C`); Professions and Craft
     or Buy both read `?q=` and match any of the comma-separated names.
   - All buy/craft maths comes from `assets/craft-cost.js` (`MMCraft`); never copy the calculation into a page.
+- **Spec list (Raid Consumables):** one list, never a separate raid-wide block at the bottom. Tiers are
+  **Mandatory, Recommended, Extra** (the sheet may still say "Minimum"; the code maps it). Inside each tier the items
+  are grouped by who they're for, in this order: the spec, "All <role>", "Everyone in the raid", then Engineers
+  (only when "I have Engineering" is ticked). Each group has a small uppercase label with its icon on the
+  **right** of the label (spec icon with a class-colour ring, role icon, the raid icon `spell_holy_prayerofhealing`,
+  `trade_engineering`), and a "ticked / total" count at the far right. Rows carry no extra spec marker; the group
+  label says it once.
+- **Collapsible blocks:** tiers and the groups inside them are `<details data-fold>` and remember being folded
+  (`localStorage`). A folded block still shows its "ticked / total" count, green with a ✓ when all are ticked.
+  There is **no** "tick everything in this block" checkbox.
 - **No left sidebars or outliners.** Navigation is the top bar, breadcrumbs and in-page controls.
 - **Dropdowns with icons:** a native `<select>` can't show images, so pickers whose options have icons (the spec
   switcher) use the `spec-pick` button + menu: 20px icons, grouped with small uppercase group labels, current
@@ -133,10 +143,10 @@ Raid-Helper, the armory and Recipe Registry where used.
 - The list itself lives in the guild's Google Sheet (tabs "Guild List" and "Guild Items"; `consumables/snapshot.json`
   is the fallback copy, refresh it when the sheet changes a lot). Guild Items columns: Item, Item ID, Icon, Max stack,
   How to get, Get it link. Run the Recipes workflow after adding items so their craft and vendor data exist.
-- **List content:** every spec's Minimum tier includes its class reagents: 2 stacks of the ones used every raid
+- **List content:** every spec's Mandatory tier includes its class reagents: 2 stacks of the ones used every raid
   (Arcane Powder, Sacred Candle, Wild Thornroot, Symbol of Kings, Flash Powder), 1 stack of rarely used ones (combat
   res seeds, Ankh, Symbol of Divinity, portal runes, Blinding Powder). Hunters carry ammo, Warlocks Soul Shards.
-  "Repair" is a Minimum entry for Everyone (raid-wide), so it shows on every spec page.
+  "Repair" is a Mandatory entry for Everyone (raid-wide), so it shows on every spec page.
 - Never put API keys or tokens in the site, the repo or the chat. Secrets go in GitHub Actions secrets.
 
 ## Shipping a change

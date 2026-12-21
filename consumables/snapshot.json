@@ -34,7 +34,7 @@
 [
 "Tanks",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Flask of the Titans",
 "",
 "",
@@ -44,7 +44,7 @@
 [
 "Tanks",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Elixir of the Phalanx",
 "",
 "",
@@ -54,7 +54,7 @@
 [
 "Tanks",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Dense Sharpening Stone",
 "Dense Weightstone",
 "",
@@ -94,7 +94,7 @@
 [
 "Tanks",
 "Protection Warrior",
-"Minimum",
+"Mandatory",
 "Elixir of the Mongoose",
 "",
 "",
@@ -104,7 +104,7 @@
 [
 "Tanks",
 "Protection Warrior",
-"Minimum",
+"Mandatory",
 "Bear Bruscitti",
 "",
 "",
@@ -154,7 +154,7 @@
 [
 "Tanks",
 "Feral Druid (Bear)",
-"Minimum",
+"Mandatory",
 "Elixir of the Mongoose",
 "",
 "",
@@ -164,7 +164,7 @@
 [
 "Tanks",
 "Feral Druid (Bear)",
-"Minimum",
+"Mandatory",
 "Savory Turtle Stew",
 "",
 "",
@@ -174,7 +174,7 @@
 [
 "Tanks",
 "Feral Druid (Bear)",
-"Minimum",
+"Mandatory",
 "Wild Thornroot",
 "",
 "",
@@ -184,7 +184,7 @@
 [
 "Tanks",
 "Feral Druid (Bear)",
-"Minimum",
+"Mandatory",
 "Ironwood Seed",
 "",
 "",
@@ -234,7 +234,7 @@
 [
 "Tanks",
 "Protection Paladin",
-"Minimum",
+"Mandatory",
 "Elixir of Holy Power",
 "",
 "",
@@ -244,7 +244,7 @@
 [
 "Tanks",
 "Protection Paladin",
-"Minimum",
+"Mandatory",
 "Lobster Stew",
 "",
 "",
@@ -254,7 +254,7 @@
 [
 "Tanks",
 "Protection Paladin",
-"Minimum",
+"Mandatory",
 "Symbol of Kings",
 "",
 "",
@@ -264,7 +264,7 @@
 [
 "Tanks",
 "Protection Paladin",
-"Minimum",
+"Mandatory",
 "Symbol of Divinity",
 "",
 "",
@@ -334,7 +334,7 @@
 [
 "Healers",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Flask of Distilled Wisdom",
 "",
 "",
@@ -344,7 +344,7 @@
 [
 "Healers",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Greater Cleric's Elixir",
 "",
 "",
@@ -354,7 +354,7 @@
 [
 "Healers",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Greater Mageblood Elixir",
 "",
 "",
@@ -364,7 +364,7 @@
 [
 "Healers",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Sage's Tea",
 "",
 "",
@@ -374,7 +374,7 @@
 [
 "Healers",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Lesser Mana Oil",
 "Wizard Oil",
 "",
@@ -474,7 +474,7 @@
 [
 "Healers",
 "Holy & Discipline Priest",
-"Minimum",
+"Mandatory",
 "Sacred Candle",
 "",
 "",
@@ -494,7 +494,7 @@
 [
 "Healers",
 "Holy Paladin",
-"Minimum",
+"Mandatory",
 "Symbol of Kings",
 "",
 "",
@@ -504,7 +504,7 @@
 [
 "Healers",
 "Holy Paladin",
-"Minimum",
+"Mandatory",
 "Symbol of Divinity",
 "",
 "",
@@ -524,7 +524,7 @@
 [
 "Healers",
 "Restoration Druid",
-"Minimum",
+"Mandatory",
 "Wild Thornroot",
 "",
 "",
@@ -534,7 +534,7 @@
 [
 "Healers",
 "Restoration Druid",
-"Minimum",
+"Mandatory",
 "Ironwood Seed",
 "",
 "",
@@ -554,7 +554,7 @@
 [
 "Healers",
 "Restoration Shaman",
-"Minimum",
+"Mandatory",
 "Ankh",
 "",
 "",
@@ -584,7 +584,7 @@
 [
 "Melee DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Elixir of the Mongoose",
 "",
 "",
@@ -664,7 +664,7 @@
 [
 "Melee DPS",
 "Arms & Fury Warrior",
-"Minimum",
+"Mandatory",
 "Flask of the Titans",
 "",
 "",
@@ -674,7 +674,7 @@
 [
 "Melee DPS",
 "Arms & Fury Warrior",
-"Minimum",
+"Mandatory",
 "Juju Power",
 "Elixir of Greater Strength",
 "",
@@ -684,7 +684,7 @@
 [
 "Melee DPS",
 "Arms & Fury Warrior",
-"Minimum",
+"Mandatory",
 "Bear Bruscitti",
 "",
 "",
@@ -694,7 +694,7 @@
 [
 "Melee DPS",
 "Arms & Fury Warrior",
-"Minimum",
+"Mandatory",
 "Dense Sharpening Stone",
 "Dense Weightstone",
 "",
@@ -734,7 +734,7 @@
 [
 "Melee DPS",
 "Rogue",
-"Minimum",
+"Mandatory",
 "Flask of the Titans",
 "",
 "",
@@ -744,7 +744,7 @@
 [
 "Melee DPS",
 "Rogue",
-"Minimum",
+"Mandatory",
 "Juju Might",
 "Winterfall Firewater",
 "",
@@ -754,7 +754,7 @@
 [
 "Melee DPS",
 "Rogue",
-"Minimum",
+"Mandatory",
 "Swiftstrike Steak",
 "",
 "",
@@ -764,7 +764,7 @@
 [
 "Melee DPS",
 "Rogue",
-"Minimum",
+"Mandatory",
 "Dense Sharpening Stone",
 "Dense Weightstone",
 "",
@@ -774,7 +774,7 @@
 [
 "Melee DPS",
 "Rogue",
-"Minimum",
+"Mandatory",
 "Flash Powder",
 "",
 "",
@@ -784,7 +784,7 @@
 [
 "Melee DPS",
 "Rogue",
-"Minimum",
+"Mandatory",
 "Blinding Powder",
 "",
 "",
@@ -834,7 +834,7 @@
 [
 "Melee DPS",
 "Feral Druid (Cat)",
-"Minimum",
+"Mandatory",
 "Flask of the Titans",
 "",
 "",
@@ -844,7 +844,7 @@
 [
 "Melee DPS",
 "Feral Druid (Cat)",
-"Minimum",
+"Mandatory",
 "Juju Power",
 "Elixir of Greater Strength",
 "",
@@ -854,7 +854,7 @@
 [
 "Melee DPS",
 "Feral Druid (Cat)",
-"Minimum",
+"Mandatory",
 "Bear Bruscitti",
 "",
 "",
@@ -864,7 +864,7 @@
 [
 "Melee DPS",
 "Feral Druid (Cat)",
-"Minimum",
+"Mandatory",
 "Dense Sharpening Stone",
 "Dense Weightstone",
 "",
@@ -874,7 +874,7 @@
 [
 "Melee DPS",
 "Feral Druid (Cat)",
-"Minimum",
+"Mandatory",
 "Wild Thornroot",
 "",
 "",
@@ -884,7 +884,7 @@
 [
 "Melee DPS",
 "Feral Druid (Cat)",
-"Minimum",
+"Mandatory",
 "Ironwood Seed",
 "",
 "",
@@ -934,7 +934,7 @@
 [
 "Melee DPS",
 "Retribution Paladin",
-"Minimum",
+"Mandatory",
 "Flask of Supreme Power",
 "",
 "",
@@ -944,7 +944,7 @@
 [
 "Melee DPS",
 "Retribution Paladin",
-"Minimum",
+"Mandatory",
 "Juju Power",
 "Elixir of Greater Strength",
 "",
@@ -954,7 +954,7 @@
 [
 "Melee DPS",
 "Retribution Paladin",
-"Minimum",
+"Mandatory",
 "Lobster Stew",
 "",
 "",
@@ -964,7 +964,7 @@
 [
 "Melee DPS",
 "Retribution Paladin",
-"Minimum",
+"Mandatory",
 "Shadow Oil",
 "Frost Oil",
 "",
@@ -974,7 +974,7 @@
 [
 "Melee DPS",
 "Retribution Paladin",
-"Minimum",
+"Mandatory",
 "Symbol of Kings",
 "",
 "",
@@ -984,7 +984,7 @@
 [
 "Melee DPS",
 "Retribution Paladin",
-"Minimum",
+"Mandatory",
 "Symbol of Divinity",
 "",
 "",
@@ -1064,7 +1064,7 @@
 [
 "Melee DPS",
 "Enhancement Shaman",
-"Minimum",
+"Mandatory",
 "Flask of Supreme Power",
 "",
 "",
@@ -1074,7 +1074,7 @@
 [
 "Melee DPS",
 "Enhancement Shaman",
-"Minimum",
+"Mandatory",
 "Juju Power",
 "Elixir of Greater Strength",
 "",
@@ -1084,7 +1084,7 @@
 [
 "Melee DPS",
 "Enhancement Shaman",
-"Minimum",
+"Mandatory",
 "Bat Hachee",
 "Soaring Pamplona",
 "",
@@ -1094,7 +1094,7 @@
 [
 "Melee DPS",
 "Enhancement Shaman",
-"Minimum",
+"Mandatory",
 "Shadow Oil",
 "Frost Oil",
 "",
@@ -1104,7 +1104,7 @@
 [
 "Melee DPS",
 "Enhancement Shaman",
-"Minimum",
+"Mandatory",
 "Ankh",
 "",
 "",
@@ -1204,7 +1204,7 @@
 [
 "Caster DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Flask of Supreme Power",
 "",
 "",
@@ -1214,7 +1214,7 @@
 [
 "Caster DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Greater Arcane Elixir",
 "",
 "",
@@ -1224,7 +1224,7 @@
 [
 "Caster DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Lobster Stew",
 "",
 "",
@@ -1234,7 +1234,7 @@
 [
 "Caster DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Wizard Oil",
 "",
 "",
@@ -1344,7 +1344,7 @@
 [
 "Caster DPS",
 "Mage",
-"Minimum",
+"Mandatory",
 "Elixir of the Mongoose",
 "Elixir of Sages",
 "Elixir of the Owl",
@@ -1354,7 +1354,7 @@
 [
 "Caster DPS",
 "Mage",
-"Minimum",
+"Mandatory",
 "Arcane Powder",
 "",
 "",
@@ -1364,7 +1364,7 @@
 [
 "Caster DPS",
 "Mage",
-"Minimum",
+"Mandatory",
 "Rune of Teleportation",
 "",
 "",
@@ -1374,7 +1374,7 @@
 [
 "Caster DPS",
 "Mage",
-"Minimum",
+"Mandatory",
 "Rune of Portals",
 "",
 "",
@@ -1404,7 +1404,7 @@
 [
 "Caster DPS",
 "Warlock",
-"Minimum",
+"Mandatory",
 "Elixir of Shadow Power",
 "",
 "",
@@ -1414,7 +1414,7 @@
 [
 "Caster DPS",
 "Warlock",
-"Minimum",
+"Mandatory",
 "Soul Shard",
 "",
 "",
@@ -1434,7 +1434,7 @@
 [
 "Caster DPS",
 "Shadow Priest",
-"Minimum",
+"Mandatory",
 "Elixir of Shadow Power",
 "",
 "",
@@ -1444,7 +1444,7 @@
 [
 "Caster DPS",
 "Shadow Priest",
-"Minimum",
+"Mandatory",
 "Sacred Candle",
 "",
 "",
@@ -1464,7 +1464,7 @@
 [
 "Caster DPS",
 "Balance Druid",
-"Minimum",
+"Mandatory",
 "Elixir of Nature Power",
 "",
 "",
@@ -1474,7 +1474,7 @@
 [
 "Caster DPS",
 "Balance Druid",
-"Minimum",
+"Mandatory",
 "Wild Thornroot",
 "",
 "",
@@ -1484,7 +1484,7 @@
 [
 "Caster DPS",
 "Balance Druid",
-"Minimum",
+"Mandatory",
 "Ironwood Seed",
 "",
 "",
@@ -1504,7 +1504,7 @@
 [
 "Caster DPS",
 "Elemental Shaman",
-"Minimum",
+"Mandatory",
 "Elixir of Nature Power",
 "",
 "",
@@ -1514,7 +1514,7 @@
 [
 "Caster DPS",
 "Elemental Shaman",
-"Minimum",
+"Mandatory",
 "Ankh",
 "",
 "",
@@ -1554,7 +1554,7 @@
 [
 "Ranged DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Flask of Distilled Wisdom",
 "",
 "",
@@ -1564,7 +1564,7 @@
 [
 "Ranged DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Elixir of the Mongoose",
 "",
 "",
@@ -1574,7 +1574,7 @@
 [
 "Ranged DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Juju Might",
 "",
 "",
@@ -1584,7 +1584,7 @@
 [
 "Ranged DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Swiftstrike Steak",
 "",
 "",
@@ -1594,7 +1594,7 @@
 [
 "Ranged DPS",
 "Role essentials",
-"Minimum",
+"Mandatory",
 "Thorium Headed Arrow",
 "Thorium Shells",
 "",
@@ -1694,7 +1694,7 @@
 [
 "Ranged DPS",
 "Beast Mastery & Marksmanship Hunter",
-"Minimum",
+"Mandatory",
 "Lesser Mana Oil",
 "",
 "",
@@ -1704,7 +1704,7 @@
 [
 "Ranged DPS",
 "Survival Hunter",
-"Minimum",
+"Mandatory",
 "Dense Sharpening Stone",
 "Dense Weightstone",
 "",
@@ -1734,7 +1734,7 @@
 [
 "Raid-wide",
 "Everyone",
-"Minimum",
+"Mandatory",
 "Repair",
 "",
 "",

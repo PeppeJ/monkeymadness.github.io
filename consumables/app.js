@@ -1,6 +1,6 @@
 /* Raid Consumables for WoW Forever.
  * Reads the guild's Google Sheet (tabs "Guild List" and "Guild Items"), falls back to snapshot.json,
- * and shows one spec at a time: role essentials + that spec + raid-wide items, in Minimum / Recommended / Extra tiers.
+ * and shows one spec at a time: that spec + its role's essentials + raid-wide items, in Mandatory / Recommended / Extra tiers.
  * Checkbox state and the picked spec live in this browser only (localStorage).
  */
 (() => {
@@ -16,9 +16,10 @@
     essentials: "Role essentials",          // section shared by everyone in a role
     raidWideRole: "Raid-wide",              // sections shown at the bottom of every spec page
     engineeringSection: /engineer/i,        // raid-wide sections only shown when "I have Engineering" is ticked
-    tiers: ["Minimum", "Recommended", "Extra"],
+    tiers: ["Mandatory", "Recommended", "Extra"],
+    tierAlias: { minimum: "Mandatory" },    // older name still accepted in the sheet's Tier column
     tierHints: {
-      Minimum: "Bring these every raid",
+      Mandatory: "Bring these every raid",
       Recommended: "Bring these if you can",
       Extra: "Nice to have, or for specific fights",
     },
@@ -81,6 +82,7 @@
       roleSpec: "raid-consumables:role-spec:v1", // last picked spec per role
       engineer: "raid-consumables:engineer:v1",
       howto: "raid-consumables:howto-open:v1",
+      folded: "raid-consumables:folded:v1",      // collapsed tiers and groups ("recommended", "recommended/everyone")
     },
   };
 
@@ -217,7 +219,7 @@
         continue;
       }
       const s = getSection(r, o.section || CONFIG.essentials);
-      const t = norm(o.tier);
+      const t = norm(CONFIG.tierAlias[norm(o.tier)] || o.tier);
       const tier = CONFIG.tiers.find((x) => norm(x) === t) || CONFIG.tiers.find((x) => t && norm(x).startsWith(t)) || CONFIG.tiers[1];
       const alts = o.item.split(/\s+or\s+/i).map((n) => n.trim()).filter(Boolean)
         .map((n) => items.get(norm(n)) || { name: n, id: null, icon: "", stack: null, missing: true });
@@ -559,7 +561,7 @@
       <summary><h2>How it works</h2></summary>
       <div class="legend">
         ${CONFIG.tiers.map((t) => `<div><span class="tier-pill tier-${slug(t)}">${esc(t)}</span>${esc(
-          t === "Minimum" ? "A flask, two elixirs, food and a weapon oil or stone. Turn up with these every raid."
+          t === "Mandatory" ? "A flask, two elixirs, food and a weapon oil or stone. Turn up with these every raid."
           : t === "Recommended" ? "The next step up: potions, runes, extra buffs."
           : "Situational or optional: resistance potions, explosives, backups.")}</div>`).join("")}
       </div>
@@ -574,21 +576,46 @@
     </details>`;
   }
 
+  /**
+   * The spec list: one collapsible block per tier, and inside it one collapsible group per audience
+   * (spec, role, raid). Folded blocks still show how many of their items are ticked. No "tick all" box.
+   */
+  function listHtml(groups) {
+    const folded = new Set(store.get(CONFIG.keys.folded, []));
+    const chev = '<span class="fold-chev" aria-hidden="true"></span>';
+    return CONFIG.tiers.map((t) => {
+      const subs = groups.map((g) => ({ g, items: g.sec.tiers[t] })).filter((x) => x.items.length);
+      if (!subs.length) return "";
+      const tid = slug(t);
+      return `<details class="tier tier-${tid}" id="tier-${tid}" data-fold="${tid}"${folded.has(tid) ? "" : " open"}>
+        <summary><h3>${chev}<span class="tier-name">${esc(t)}</span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span><span class="tier-count" data-tier-count></span></h3></summary>
+        ${subs.map(({ g, items }) => {
+          const fid = `${tid}/${g.key}`;
+          return `<details class="sub sub-${g.key}" data-fold="${fid}"${folded.has(fid) ? "" : " open"}>
+            <summary class="sub-head">${chev}<span class="sub-label">${esc(g.label)}</span><img class="sub-ico" src="${esc(g.icon)}" alt="" ${g.color ? `style="--c:${g.color}"` : ""} ${imgFallback}><span class="sub-count" data-sub-count></span></summary>
+            <ul class="items">${items.map(itemHtml).join("")}</ul>
+          </details>`;
+        }).join("")}
+      </details>`;
+    }).join("");
+  }
+
   function renderSpec(r, s) {
     const { raid, roles } = state.model;
     rememberSpec(r, s);
     const title = s ? s.name : r.name;
     const raidSecs = (raid ? raid.sections : []).filter((x) => state.engineer || !CONFIG.engineeringSection.test(x.name));
     const hasEngSection = raid && raid.sections.some((x) => CONFIG.engineeringSection.test(x.name));
-    // One combined list: the role's essentials and the spec's items, tier by tier (spec items marked).
-    const parts = [r.essentials, s].filter(Boolean);
-    const merged = {
-      name: title, slug: "your-list", essentials: false, role: r,
-      desc: [s && s.desc && !/^nothing extra/i.test(s.desc) ? s.desc : ""].filter(Boolean).join(" "),
-      tiers: Object.fromEntries(CONFIG.tiers.map((t) => [t, parts.flatMap((p) =>
-        p.tiers[t].map((it) => (p.essentials || !s ? it : { ...it, from: s.name, fromIcon: specIcon(s) })))])),
-    };
-    const sections = [merged];
+    // One list, tier by tier; inside each tier the items are grouped by who they're for:
+    // this spec, everyone in the role, everyone in the raid (and engineers, when ticked).
+    const groups = [
+      s && { key: "spec", label: s.name, icon: specIcon(s), color: classColor(s.name), sec: s },
+      r.essentials && { key: "role", label: s ? `All ${r.name.toLowerCase()}` : r.name, icon: roleIcon(r.name), sec: r.essentials },
+      ...raidSecs.map((x) => CONFIG.engineeringSection.test(x.name)
+        ? { key: slug(x.name), label: x.name, icon: CONFIG.icon("trade_engineering"), sec: x }
+        : { key: slug(x.name), label: /everyone/i.test(x.name) ? "Everyone in the raid" : x.name, icon: roleIcon(CONFIG.raidWideRole), sec: x }),
+    ].filter(Boolean);
+    const desc = s && s.desc && !/^nothing extra|^your class reagents/i.test(s.desc) ? s.desc : "";
     document.title = `${title} · Raid Consumables`;
 
     // Spec switcher: a dropdown with each spec's icon (a native <select> can't show images).
@@ -626,24 +653,25 @@
       <div class="summary" data-summary></div>
       <div class="progress" data-progress>
         <div class="progress-title">Packed</div>
-        ${[["minimum", "Minimum"], ["recommended", "Recommended"], ["total", "Total"]].map(([k, label]) => `
+        ${[["mandatory", "Mandatory"], ["recommended", "Recommended"], ["total", "Total"]].map(([k, label]) => `
           <div class="p-row p-${k}" data-p="${k}">
             <span class="p-label">${label}</span>
             <span class="bar"><span data-p-bar></span></span>
             <span class="p-count"><b data-p-done>0</b> / <span data-p-total>0</span></span>
           </div>`).join("")}
       </div>
-      ${sectionHtml(merged, { id: "sec-your-list", title: `${title} list`, head: false })}
-      ${raidSecs.map((x) => sectionHtml(x, { id: `raid-${x.slug}`, kicker: CONFIG.raidWideRole, title: x.name, icon: roleIcon(CONFIG.raidWideRole) })).join("")}
+      <section class="section no-head" id="sec-your-list" data-section>
+        ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}
+        ${listHtml(groups)}
+      </section>
       ${hasEngSection ? `<label class="eng-toggle"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}> I have Engineering (show sappers, dynamite and target dummies)</label>` : ""}`;
 
-    const items = [...sections, ...raidSecs].flatMap((x) => CONFIG.tiers.flatMap((t) => x.tiers[t]));
+    const items = groups.flatMap((g) => CONFIG.tiers.flatMap((t) => g.sec.tiers[t]));
     state.page = { role: r, spec: s, items };
 
     $("[data-toc]").innerHTML = `<h4>On this page</h4>
       <a href="#" data-scroll="summary-top">Cost summary</a>
-      <a href="#" data-scroll="sec-your-list">${esc(title)} list</a>
-      ${raidSecs.length ? `<div class="toc-sub">${esc(CONFIG.raidWideRole)}</div>${raidSecs.map((x) => `<a href="#" data-scroll="raid-${x.slug}">${esc(x.name)}</a>`).join("")}` : ""}`;
+      ${CONFIG.tiers.filter((t) => $(`#tier-${slug(t)}`)).map((t) => `<a href="#" data-scroll="tier-${slug(t)}">${esc(t)}</a>`).join("")}`;
     $("[data-summary]").id = "summary-top";
   }
 
@@ -716,15 +744,15 @@
     };
     const head = `<div class="summary-head"><h2>Cost estimate</h2><span>${esc(CONFIG.prices.label)}${prices.at ? `, updated ${new Date(prices.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : ""} · <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a></span></div>`;
     if (!prices.ready) { el.innerHTML = `${head}<p class="summary-wait">Loading auction house prices…</p>`; return; }
-    const min = sum("Minimum"), rec = sum("Recommended");
-    const minLeft = sum("Minimum", true), recLeft = sum("Recommended", true);
+    const min = sum("Mandatory"), rec = sum("Recommended");
+    const minLeft = sum("Mandatory", true), recLeft = sum("Recommended", true);
     const missing = min.missing + rec.missing;
     const cell = (label, value, cls = "") => `<div class="sum-cell ${cls}"><span>${label}</span><b>${value ? moneyHtml(value, { short: true }) : "–"}</b></div>`;
     el.innerHTML = `${head}
       <div class="sum-grid">
-        ${cell('<span class="tier-pill tier-minimum">Minimum</span>', min.total)}
+        ${cell('<span class="tier-pill tier-mandatory">Mandatory</span>', min.total)}
         ${cell('<span class="tier-pill tier-recommended">Recommended</span>', rec.total)}
-        ${cell("Minimum + Recommended", min.total + rec.total, "sum-total")}
+        ${cell("Mandatory + Recommended", min.total + rec.total, "sum-total")}
         ${cell("Still to buy <small>(unticked)</small>", minLeft.total + recLeft.total, "sum-left")}
       </div>
       <p class="sum-note">For the quantities listed, using the cheapest option where there's a choice. Extra items aren't counted${state.engineer ? "" : ", and engineering items only count if you tick I have Engineering"}.${missing ? ` ${missing} item${missing === 1 ? " has" : "s have"} no listing right now and ${missing === 1 ? "isn't" : "aren't"} included.` : ""}</p>`;
@@ -735,15 +763,16 @@
       const all = $$(".item", sec), done = all.filter((li) => li.classList.contains("checked"));
       const el = $("[data-count]", sec);
       if (el) { el.textContent = all.length ? `${done.length} / ${all.length} packed` : ""; el.classList.toggle("done", all.length > 0 && done.length === all.length); }
-      for (const tier of $$(".tier", sec)) {
-        const ti = $$(".item", tier), td = ti.filter((li) => li.classList.contains("checked"));
-        const tc = $("[data-tier-count]", tier); if (tc) tc.textContent = `${td.length} / ${ti.length}`;
+      for (const block of $$(".tier, .sub", sec)) {
+        const ti = $$(".item", block), td = ti.filter((li) => li.classList.contains("checked"));
+        const tc = $(":scope > summary [data-tier-count], :scope > summary [data-sub-count]", block);
+        if (tc) { tc.textContent = `${td.length} / ${ti.length}`; tc.classList.toggle("done", ti.length > 0 && td.length === ti.length); }
       }
     }
     const prog = $("[data-progress]");
     if (prog) {
       const sets = {
-        minimum: $$(".tier-minimum .item"),
+        mandatory: $$(".tier-mandatory .item"),
         recommended: $$(".tier-recommended .item"),
         total: $$(".item"),
       };
@@ -793,7 +822,7 @@
     if (observer) observer.disconnect();
     const links = new Map($$("[data-toc] a[data-scroll]").map((a) => [a.dataset.scroll, a]));
     if (!links.size || !("IntersectionObserver" in window)) return;
-    const targets = $$("[data-section], #summary-top");
+    const targets = $$("details.tier, #summary-top");
     const visible = new Set();
     observer = new IntersectionObserver((entries) => {
       for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
@@ -806,6 +835,14 @@
   // ------------------------------------------------------------------ events
   function bindEvents() {
     window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+    // Remember which tiers and groups are folded ("toggle" doesn't bubble, so listen while capturing).
+    document.addEventListener("toggle", (e) => {
+      const d = e.target;
+      if (!(d instanceof HTMLDetailsElement) || !d.dataset.fold) return;
+      const folded = new Set(store.get(CONFIG.keys.folded, []));
+      if (d.open) folded.delete(d.dataset.fold); else folded.add(d.dataset.fold);
+      store.set(CONFIG.keys.folded, [...folded]);
+    }, true);
 
     document.addEventListener("change", (e) => {
       if (e.target.matches("[data-engineer]")) {
@@ -841,6 +878,7 @@
       if (sc) {
         e.preventDefault();
         const target = document.getElementById(sc.dataset.scroll);
+        if (target && target.tagName === "DETAILS") target.open = true;
         if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash"); }
         return;
       }
