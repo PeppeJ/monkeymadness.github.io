@@ -182,4 +182,15 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+
+  // "Show work in progress" on Home: shows the pages marked data-hidden-page in the nav and on Home on every page
+  // (the inline script in each page's head reads the same mm:show-hidden setting).
+  var wip = document.querySelector("[data-show-wip]");
+  if (wip) {
+    wip.checked = document.documentElement.classList.contains("show-hidden");
+    wip.addEventListener("change", function () {
+      try { localStorage.setItem("mm:show-hidden", wip.checked ? "1" : "0"); } catch (e) {}
+      document.documentElement.classList.toggle("show-hidden", wip.checked);
+    });
+  }
 })();

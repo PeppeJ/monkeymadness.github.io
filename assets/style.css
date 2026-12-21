@@ -1154,4 +1154,5 @@ html.show-hidden .topnav a[data-hidden-page]::after {
   margin: 0 0 18px; padding: 8px 12px; border-radius: var(--radius); font-size: 14px; color: var(--text-2);
   background: var(--rec-soft); border: 1px dashed color-mix(in srgb, var(--rec) 55%, transparent);
 }
+.wip-toggle span { height: 30px; font-size: 12.5px; }
 .wip-banner .wip-tag { margin-right: 6px; background: var(--bg); }

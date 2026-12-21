@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=56">
+  <link rel="stylesheet" href="assets/style.css?v=57">
   <script>/* Hidden pages: visit any page with ?preview=1 to show them in the nav and on Home (?preview=0 hides them again). */
     try { var pv = new URLSearchParams(location.search).get("preview"); if (pv !== null) localStorage.setItem("mm:show-hidden", pv === "0" ? "0" : "1");
       if (localStorage.getItem("mm:show-hidden") === "1") document.documentElement.classList.add("show-hidden"); } catch (e) {}</script>
@@ -52,7 +52,10 @@
       <p class="raids-foot" data-raids-foot></p>
     </section>
 
-    <h2 class="front-h2">Pages</h2>
+    <div class="raids-head">
+      <h2 class="front-h2">Pages</h2>
+      <label class="toggle-chip wip-toggle" title="Also show pages that are still being built and aren't ready for the guild yet. Remembered in this browser."><input type="checkbox" data-show-wip><span>Show work in progress</span></label>
+    </div>
     <div class="page-grid">
       <a class="page-card live" href="raids/" data-hidden-page>
         <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_09.jpg" alt="">
@@ -112,6 +115,6 @@
   <footer class="footer front-footer">
     <p>Item icons from <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>. Prices: <a href="https://umbralmarket.com/forever" target="_blank" rel="noopener">Data by Umbral Market</a>.</p>
   </footer>
-  <script src="assets/home.js?v=14"></script>
+  <script src="assets/home.js?v=15"></script>
 </body>
 </html>

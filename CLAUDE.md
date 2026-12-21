@@ -30,9 +30,10 @@ order. A new page gets a link in the `topnav` of **every** page (with `class="cu
 on Home, in the same position.
 
 **Hidden pages:** a page that isn't ready for the guild yet keeps its nav links and Home card but marks them
-`data-hidden-page` (Raid Strategy is hidden for now). They only show once someone opts in by opening any page with
-`?preview=1` (stored in `localStorage` as `mm:show-hidden`; `?preview=0` turns it off). Every page carries the small
-inline script after the `style.css` link that sets `html.show-hidden`. The page itself still works by its URL.
+`data-hidden-page` (Raid Strategy is hidden for now). They only show once someone opts in with the **"Show work in
+progress"** `toggle-chip` next to the "Pages" heading on Home (stored in `localStorage` as `mm:show-hidden`;
+`?preview=1` / `?preview=0` on any page still work as a shortcut). Every page carries the small inline script after
+the `style.css` link that sets `html.show-hidden`, so the choice holds on every page. The page itself still works by its URL.
 Hidden pages are always marked as work in progress, so nobody mistakes them for finished: the nav link gets an
 amber "WIP" pill (CSS), the Home card a `wip-tag` "Work in progress" pill and a dashed border, and the page itself a
 `wip-banner` at the top of `main` saying it isn't ready for the guild yet. To launch a page, remove its
