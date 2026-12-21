@@ -1,21 +1,7 @@
 {
-  "updated": "2026-12-20T22:45:54.250Z",
+  "updated": "2026-12-21T07:01:21.064Z",
   "serverId": "1567892877030326392",
   "events": [
-    {
-      "id": "1583088909854969907",
-      "title": "(CONTINUE) The Barrow Deeps (10man)",
-      "description": "Continuation where we try and beat the final boss; Well of Sorrow",
-      "start": 1797793200,
-      "end": 1797804000,
-      "close": 1797706800,
-      "leader": "Peppski Kong",
-      "signUps": 6,
-      "color": "#ff0000",
-      "image": null,
-      "softres": null,
-      "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1583088909854969907"
-    },
     {
       "id": "1582885746896011405",
       "title": "The Barrow Deeps (10man)",
