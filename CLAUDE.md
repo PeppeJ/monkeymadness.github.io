@@ -201,7 +201,8 @@ Raid-Helper, the armory and Recipe Registry where used.
   (8392)`, ending in `→ 3` when one turn-in gives 3; the Recipes workflow fetches their names and icons into `recipes.json` without adding them to Craft or
   Buy). Run the Recipes workflow after adding items so their craft and vendor data exist.
 - **Either/or options in the list:** wherever an item has a same-buff alternative, list it as Or / Or 2 on every row
-  that carries the item (Juju Might, Winterfall Firewater, Distilled Firewater). Firewaters only buff melee, so
+  that carries the item (Juju Might, Winterfall Firewater, Distilled Firewater). Every food row lists the other
+  foods with the same buff (or a close one, said in the note): Strength, Agility, Stamina, spell damage, healing, Intellect. Firewaters only buff melee, so
   hunters get Juju Might alone. Elixir of Minor Force (+1 Physical damage) is Extra in the Tanks, Melee DPS and
   Ranged DPS role essentials.
 - **Raid Strategy sheet:** its own Google Sheet, "Monkey Madness – Raid Strategy"

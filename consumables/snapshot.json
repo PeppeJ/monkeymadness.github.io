@@ -116,10 +116,10 @@
 "Protection Warrior",
 "Mandatory",
 "Bear Bruscitti",
-"",
+"Steaming Stag Steak",
 "",
 "stack",
-"+20 Strength, Well Fed."
+"+20 Strength, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Tanks",
@@ -176,10 +176,10 @@
 "Feral Druid (Bear)",
 "Mandatory",
 "Savory Turtle Stew",
-"",
-"",
+"Clam Linguine",
+"Plated Armorfish",
 "stack",
-"+20 Stamina, Well Fed. Plated Armorfish (+150 armor) also works."
+"+20 Stamina, Well Fed. Clam Linguine is the same buff; Plated Armorfish gives +150 armor instead."
 ],
 [
 "Tanks",
@@ -256,10 +256,10 @@
 "Protection Paladin",
 "Mandatory",
 "Lobster Stew",
-"",
+"Baked Salmon",
 "",
 "stack",
-"+28 spell damage, Well Fed. Baked Salmon gives the same buff."
+"+28 spell damage, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Tanks",
@@ -376,10 +376,10 @@
 "Role essentials",
 "Mandatory",
 "Sage's Tea",
-"",
+"Wicked Smoothie",
 "",
 "stack",
-"+44 healing, Well Fed. Wicked Smoothie (+20 Spirit) is an option."
+"+44 healing, Well Fed. Wicked Smoothie gives +20 Spirit instead."
 ],
 [
 "Healers",
@@ -706,10 +706,10 @@
 "Arms & Fury Warrior",
 "Mandatory",
 "Bear Bruscitti",
-"",
+"Steaming Stag Steak",
 "",
 "stack",
-"+20 Strength, Well Fed."
+"+20 Strength, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Melee DPS",
@@ -776,10 +776,10 @@
 "Rogue",
 "Mandatory",
 "Swiftstrike Steak",
-"",
+"Flank au Poivre",
 "",
 "stack",
-"+20 Agility, Well Fed."
+"+20 Agility, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Melee DPS",
@@ -876,10 +876,10 @@
 "Feral Druid (Cat)",
 "Mandatory",
 "Bear Bruscitti",
-"",
+"Steaming Stag Steak",
 "",
 "stack",
-"+20 Strength, Well Fed."
+"+20 Strength, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Melee DPS",
@@ -976,10 +976,10 @@
 "Retribution Paladin",
 "Mandatory",
 "Lobster Stew",
-"",
+"Baked Salmon",
 "",
 "stack",
-"+28 spell damage, Well Fed. Baked Salmon gives the same buff."
+"+28 spell damage, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Melee DPS",
@@ -1107,9 +1107,9 @@
 "Mandatory",
 "Bat Hachee",
 "Soaring Pamplona",
-"",
+"Prehistoric Pulled Raptor",
 "stack",
-"+20 Intellect, Well Fed. Same buff, buy the cheaper one."
+"+20 Intellect, Well Fed. Same buff, buy the cheapest."
 ],
 [
 "Melee DPS",
@@ -1246,10 +1246,10 @@
 "Role essentials",
 "Mandatory",
 "Lobster Stew",
-"",
+"Baked Salmon",
 "",
 "stack",
-"+28 spell damage, Well Fed. Baked Salmon gives the same buff."
+"+28 spell damage, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Caster DPS",
@@ -1606,10 +1606,10 @@
 "Role essentials",
 "Mandatory",
 "Swiftstrike Steak",
-"",
+"Flank au Poivre",
 "",
 "stack",
-"+20 Agility, Well Fed."
+"+20 Agility, Well Fed. Same buff, buy the cheaper one."
 ],
 [
 "Ranged DPS",
@@ -2647,6 +2647,48 @@
 "Distilled Firewater",
 "246948",
 "inv_potion_92",
+"20"
+],
+[
+"Steaming Stag Steak",
+"250071",
+"inv_misc_food_meat_cooked_01",
+"20"
+],
+[
+"Flank au Poivre",
+"250069",
+"inv_misc_food_meat_cooked_06",
+"20"
+],
+[
+"Clam Linguine",
+"250081",
+"inv_misc_bowl_01",
+"20"
+],
+[
+"Plated Armorfish",
+"286152",
+"inv_misc_fish_04",
+"20"
+],
+[
+"Baked Salmon",
+"13935",
+"inv_misc_fish_20",
+"20"
+],
+[
+"Wicked Smoothie",
+"249876",
+"inv_drink_15_color04",
+"20"
+],
+[
+"Prehistoric Pulled Raptor",
+"250075",
+"inv_misc_food_124_skewer",
 "20"
 ]
 ]
