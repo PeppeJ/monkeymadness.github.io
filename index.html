@@ -13,7 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=55">
+  <link rel="stylesheet" href="assets/style.css?v=56">
+  <script>/* Hidden pages: visit any page with ?preview=1 to show them in the nav and on Home (?preview=0 hides them again). */
+    try { var pv = new URLSearchParams(location.search).get("preview"); if (pv !== null) localStorage.setItem("mm:show-hidden", pv === "0" ? "0" : "1");
+      if (localStorage.getItem("mm:show-hidden") === "1") document.documentElement.classList.add("show-hidden"); } catch (e) {}</script>
 </head>
 <body class="home">
   <header class="topbar">
@@ -21,7 +24,7 @@
       <img class="brand-crest" src="assets/crest.png" alt="" width="34" height="34">
       <span class="brand-text"><span class="brand-guild">Monkey Madness</span><span class="brand-title">Home</span></span>
     </a>
-    <nav class="topnav" aria-label="Site"><a href="./" class="current">Home</a><a href="consumables/">Raid Consumables</a><a href="crafting/">Craft or Buy</a><a href="professions/">Professions</a></nav>
+    <nav class="topnav" aria-label="Site"><a href="./" class="current">Home</a><a href="raids/" data-hidden-page>Raid Strategy</a><a href="consumables/">Raid Consumables</a><a href="crafting/">Craft or Buy</a><a href="professions/">Professions</a></nav>
   </header>
 
   <main class="front">
@@ -51,6 +54,14 @@
 
     <h2 class="front-h2">Pages</h2>
     <div class="page-grid">
+      <a class="page-card live" href="raids/" data-hidden-page>
+        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_09.jpg" alt="">
+        <div>
+          <h3>Raid Strategy <span class="wip-tag">Work in progress</span></h3>
+          <p>Every boss and its abilities, with what your role, class and spec does on each fight. Starts with Barrow Deeps.</p>
+          <span class="go">Open →</span>
+        </div>
+      </a>
       <a class="page-card live" href="consumables/">
         <img src="https://wow.zamimg.com/images/wow/icons/large/inv_potion_62.jpg" alt="">
         <div>
@@ -91,10 +102,6 @@
       <div class="page-card planned">
         <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_key_10.jpg" alt="">
         <div><h3>Attunements</h3><p>Which raids need an attunement and who still needs one.</p><span class="soon">Planned</span></div>
-      </div>
-      <div class="page-card planned">
-        <img src="https://wow.zamimg.com/images/wow/icons/large/inv_misc_book_09.jpg" alt="">
-        <div><h3>Boss notes</h3><p>Short tactics for each boss: positions, resistances and what to use.</p><span class="soon">Planned</span></div>
       </div>
       <div class="page-card planned">
         <img src="https://wow.zamimg.com/images/wow/icons/large/inv_scroll_03.jpg" alt="">

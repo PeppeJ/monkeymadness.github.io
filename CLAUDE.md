@@ -20,13 +20,23 @@ commit**, without being asked:
 | Page | Folder | What it is |
 |---|---|---|
 | Home | `/` | Hero, upcoming raids (Raid-Helper), page cards |
+| Raid Strategy | `raids/` | Raid picker (`#/`), then one page per raid (`#/barrow-deeps`, `#/barrow-deeps/<boss>`): bosses, abilities, tips per role/class/spec |
 | Raid Consumables | `consumables/` | Spec list with an "on this page" column on the right (no left sidebar), 1180px wide |
 | Craft or Buy | `crafting/` | Every consumable: AH price, craft cost, guild crafters |
 | Professions | `professions/` | Members with 225+ in a profession, grouped by profession, with recipe lists |
 
-Nav order is always **Home, Raid Consumables, Craft or Buy, Professions**, and the Home page cards follow the same
+Nav order is always **Home, Raid Strategy, Raid Consumables, Craft or Buy, Professions**, and the Home page cards follow the same
 order. A new page gets a link in the `topnav` of **every** page (with `class="current"` on its own page) and a card
 on Home, in the same position.
+
+**Hidden pages:** a page that isn't ready for the guild yet keeps its nav links and Home card but marks them
+`data-hidden-page` (Raid Strategy is hidden for now). They only show once someone opts in by opening any page with
+`?preview=1` (stored in `localStorage` as `mm:show-hidden`; `?preview=0` turns it off). Every page carries the small
+inline script after the `style.css` link that sets `html.show-hidden`. The page itself still works by its URL.
+Hidden pages are always marked as work in progress, so nobody mistakes them for finished: the nav link gets an
+amber "WIP" pill (CSS), the Home card a `wip-tag` "Work in progress" pill and a dashed border, and the page itself a
+`wip-banner` at the top of `main` saying it isn't ready for the guild yet. To launch a page, remove its
+`data-hidden-page` attributes, its `wip-tag` and its `wip-banner`.
 
 ## New page skeleton
 
@@ -137,6 +147,14 @@ When two pages could look different, pick the **more compact** option or the one
 - **Mobile:** test at 390px wide. Grids switch to named `grid-template-areas`; labels come from `data-label`
   via `::before`. Breakpoints in use: 900px (table rows stack), 560px and 520px (phone tweaks). Nothing may spill
   out of its box: on Craft or Buy at ≤520px the AH box gets the full width and craft cost goes on the line under it.
+- **Raid Strategy:** all content comes from the sheet (see Data); a new raid is only new rows, no new page or
+  folder. Each boss is a folded `craft-group` (summary line, Raid/Info lines, "Bring" pills linking to Craft or
+  Buy `?q=`, map images, "What you do", Abilities with an amber timer pill and the tips tied to each ability, Loot
+  folded). The toolbar has search, then the `spec-pick` with **Show all** first. A tip only shows for the spec it's
+  for; with Show all every tip shows with a tag (16px round icon, class-colour ring for classes). Tips for a class
+  get a 4px class-colour left border, role tips `--accent`, Everyone tips none. The picked spec is shared with Raid
+  Consumables (`raid-consumables:spec:v1`, same `role/spec` slugs), so keep the spec list in `raids/app.js` (`ROLES`)
+  in step with the sheet's spec sections.
 - **Hover popovers:** show on hover only for `(hover: hover) and (pointer: fine)`. On touch, tap toggles, tapping
   outside, × or Escape closes. A click never pins a popover on a mouse device.
 
@@ -164,6 +182,13 @@ Raid-Helper, the armory and Recipe Registry where used.
 - The list itself lives in the guild's Google Sheet (tabs "Guild List" and "Guild Items"; `consumables/snapshot.json`
   is the fallback copy, refresh it when the sheet changes a lot). Guild Items columns: Item, Item ID, Icon, Max stack,
   How to get, Get it link. Run the Recipes workflow after adding items so their craft and vendor data exist.
+- **Raid Strategy tab** (same sheet; `raids/snapshot.json` is the fallback copy): columns
+  `Raid | Boss | For | Name | Text | Timer | Icon | Link`, one row per line on the page, in page order.
+  `For` is `Summary`, `Setup`, `Info` (Name = label), `Ability` (Name, Text, Timer, Icon), `Bring` (Name = item),
+  `Loot` (Name = item, Text = slot), `Map` (Link = image URL), or who a tip is for: `Everyone`, a role (`Tank`,
+  `Healer`, `Melee`, `Ranged`, `Caster`, `DPS`), a class or a spec (`Frost Mage`, `Holy Paladin`), comma-separated.
+  A tip's Name ties it to that ability. Text takes `**bold**` and `{Mage, Priest: text only they see}`.
+  Rows with an empty Boss describe the raid. Refresh the snapshot when the tab changes a lot.
 - **List content:** every spec's Mandatory tier includes its class reagents: 2 stacks of the ones used every raid
   (Arcane Powder, Sacred Candle, Wild Thornroot, Symbol of Kings, Flash Powder), 1 stack of rarely used ones (combat
   res seeds, Ankh, Symbol of Divinity, portal runes, Blinding Powder). Hunters carry ammo, Warlocks Soul Shards.
