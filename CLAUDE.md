@@ -82,7 +82,7 @@ When two pages could look different, pick the **more compact** option or the one
   - **Hovering the chip** (tap on touch) opens one card: the **reagent list** (each reagent's icon, how many you
     need for the listed quantity, where it's cheapest (AH, vendor, crafted) and its cost, then the total and how
     much less that is than buying), then **Guild crafters** (class-colour bar, skill, **Copy /w** button) and
-    "See on Professions →". With no known crafter it says "No guild crafter yet" and links to Craft or Buy.
+    "See on Professions →". With no known crafter it shows the "No guild crafter" pill and links to Craft or Buy.
   - **Vendor items** (reagents): when a vendor sells it for less than the AH (or the AH has none), the line
     shows the vendor price instead, with a `VENDOR` source pill in the chip column; the amount links to
     Wowhead's "Sold by" tab. Vendor prices come from `recipes.json` via `MMCraft` (`trustedVendor`, `vendorPrice`);
@@ -127,6 +127,10 @@ When two pages could look different, pick the **more compact** option or the one
   option in `--accent-soft`, arrow keys, Escape and a click outside close it. Plain text options can stay `<select>`.
 - **Small labels:** column headers and mobile cell labels are 10.5–11px, 700 weight, uppercase, `.05–.06em` spacing,
   `--text-3`.
+- **No guild crafter:** wherever a crafter list would be and nobody in the guild has the recipe, say so with the
+  `.no-crafter` pill ("No guild crafter": muted, dashed border); never leave the spot blank. The craft chip says
+  "· no guild crafter" (muted italic) in place of the name, and keeps it on phones, where that chip moves to its
+  own line under the amount. Craft or Buy shows the pill in its Guild crafters cell (phones too) and breakdown.
 - **Chips for people:** `.who` with `--cc` set to the class colour from `MMGuild.CLASS_COLORS`. A crafter's name
   copies `/w Name ` when clicked; use `MMGuild.copyFrom(button)` on a `[data-copy]` button (shows "Copied!").
   Item quality colours: `.rq2` green, `.rq3` blue, `.rq4` purple; never Wowhead's `q1` (white, invisible on light).

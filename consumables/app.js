@@ -324,7 +324,8 @@
     if (!who.length) {
       const href = names.length > 1 ? `../crafting/?q=${encodeURIComponent(names.join(", "))}` : `../crafting/#item-${craft.alt.id}`;
       return `<span class="cr-crafters"><span class="cc-h">Guild crafters</span>
-        <a class="cc-none" href="${href}" title="Nobody in the guild has shared this recipe yet. Opens Craft or Buy.">No guild crafter yet. See Craft or Buy →</a></span>`;
+        <span class="cc-none"><span class="no-crafter" title="Nobody in the guild has shared this recipe yet">No guild crafter</span>
+        <a href="${href}" title="Opens Craft or Buy">See Craft or Buy →</a></span></span>`;
     }
     const color = (c) => window.MMGuild.CLASS_COLORS[c.member?.classSlug] || "var(--line-strong)";
     return `<span class="cr-crafters"><span class="cc-h">Guild crafters</span>
@@ -360,7 +361,7 @@
     const whoTxt = who.length === 1 ? who[0].name : who.length ? `${who.length} crafters` : "";
     const aria = `Crafting ${a.name} costs ${moneyText(craft.value * n)}${p ? `, ${pct}% less than buying` : ""}. Show reagents and crafters`;
     return `<span class="crw" data-pop>
-      <button type="button" class="cr-chip${win ? " win" : ""}" data-pop-btn aria-expanded="false" aria-haspopup="true" aria-label="${esc(aria)}">${win ? '<span class="cr-tick" aria-hidden="true">✓</span>' : ""}${imgIcon(CRAFT_ICON)}<span class="cr-save">${p ? `save ${pct}%` : "craft"}</span>${whoTxt ? `<span class="cr-who">· ${esc(whoTxt)}</span>` : ""}</button>
+      <button type="button" class="cr-chip${win ? " win" : ""}" data-pop-btn aria-expanded="false" aria-haspopup="true" aria-label="${esc(aria)}">${win ? '<span class="cr-tick" aria-hidden="true">✓</span>' : ""}${imgIcon(CRAFT_ICON)}<span class="cr-save">${p ? `save ${pct}%` : "craft"}</span>${whoTxt ? `<span class="cr-who">· ${esc(whoTxt)}</span>` : '<span class="cr-who none">· no guild crafter</span>'}</button>
       <span class="cr-card pop-card" role="group" aria-label="Crafting ${esc(a.name)}">
         ${it.alts.length > 1 ? `<span class="cr-name">${esc(a.name)}</span>` : ""}${reagentListHtml(craft, p, n)}${crafterListHtml(it, craft)}
       </span>

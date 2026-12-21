@@ -451,6 +451,13 @@ a.pt-get:hover { text-decoration: underline; }
 .cr-chip.win { border-color: color-mix(in srgb, var(--done) 45%, transparent); }
 .cr-chip:hover, .crw.open .cr-chip { border-color: var(--done); }
 .cc-none { font-size: 12px; color: var(--text-3); }
+.cc-none a { color: var(--accent); }
+/* "No guild crafter": the same muted dashed pill everywhere a crafter list would be, so an empty list is never just blank */
+.no-crafter {
+  display: inline-flex; align-items: center; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1.6;
+  padding: 0 8px; border: 1px dashed var(--line-strong); border-radius: 999px; color: var(--text-2); background: var(--bg-subtle);
+}
+.cr-chip .cr-who.none { font-weight: 500; font-style: italic; opacity: .75; }
 .cr-card {
   display: none; position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: 300px; padding: 8px; text-align: left;
   background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 12px 32px rgba(16, 24, 40, .18); cursor: default;
@@ -463,7 +470,7 @@ a.pt-get:hover { text-decoration: underline; }
 .item:has([data-pop]:hover), .item:has([data-pop].open), .item:has([data-pop] :focus-visible) { position: relative; z-index: 6; } /* the card sits above the rows below */
 .cr-name { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; }
 .cr-crafters { display: block; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); }
-.cr-crafters .cc-none { display: block; padding: 2px 0; }
+.cr-crafters .cc-none { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 2px 0; }
 /* Reagent list inside the craft chip's card */
 .rg-list { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto max-content; column-gap: 8px; row-gap: 3px; align-items: center; font-size: 12.5px; }
 .rg-ic { line-height: 0; }
@@ -608,6 +615,9 @@ body:has(.craft-page) .front-footer { max-width: 1180px; }
   .item .price { grid-column: 2 / -1; grid-row: 2; text-align: left; } /* the price table gets the full width under the name */
   .ptab { column-gap: 5px; }
   .cr-chip .cr-who { display: none; } /* phones: just "save 12%"; the crafters are one tap away in the card */
+  /* ...but "no guild crafter" stays, so nobody taps through to find out: that chip gets its own line under the amount */
+  .cr-chip .cr-who.none { display: inline; }
+  .pt-x:has(.cr-who.none) { grid-column: 2 / -1; }
   .cr-card { width: min(300px, calc(100vw - 40px)); }
   .item .qty small { display: inline; margin-left: 4px; }
   .front { padding: calc(var(--topbar-h) + 16px) 14px 10px; }
@@ -907,7 +917,8 @@ details[open] > summary > .chev { transform: rotate(45deg); }
   .cah { grid-area: ah; align-items: flex-start; }
   .ccraft { grid-area: craft; align-items: flex-end; }
   .cguild { grid-area: guild; min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .cguild:not(.has) { display: none; }
+  .cguild:not(.has):not(.none) { display: none; }
+  .cguild.none::before { content: attr(data-label); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
   .cah::before, .ccraft::before, .cguild.has::before { content: attr(data-label); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
   .cah.wins::before, .ccraft.wins::before, .cguild.has::before { color: var(--done); }
   .win-tag { display: none; }

@@ -148,7 +148,7 @@
     const guildCell = who.length
       ? `<div class="cguild has" data-label="Guild crafters"><div class="gc-names">${who.slice(0, 2).map(copyBtn).join("")}${who.length > 2
             ? `<a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}" title="${esc(who.slice(2).map((c) => c.name).join(", "))}">+${who.length - 2} more</a>` : ""}</div></div>`
-      : `<div class="cguild" data-label="Guild crafters"><span class="gc-none">${r.craft ? "None in the guild yet" : "—"}</span></div>`;
+      : `<div class="cguild${r.craft ? " none" : ""}" data-label="Guild crafters">${r.craft ? '<span class="no-crafter" title="Nobody in the guild has shared this recipe yet">No guild crafter</span>' : '<span class="gc-none">—</span>'}</div>`;
     const ahWins = r.verdict === "buy" || r.verdict === "buy-missing";
     const craftWins = r.verdict === "craft" || r.verdict === "craft-only";
     const ahPrice = r.ah
@@ -176,7 +176,7 @@
 
   function craftersHtml(r) {
     const who = crafterList(r.id);
-    if (!who.length) return guild ? `<div class="bd-crafters"><span class="bd-label">Guild crafters</span><span class="bd-hint">Nobody has shared this recipe yet (Recipe Registry addon).</span></div>` : "";
+    if (!who.length) return guild ? `<div class="bd-crafters"><span class="bd-label">Guild crafters</span><span class="no-crafter">No guild crafter</span><span class="bd-hint">Nobody in the guild has shared this recipe yet (Recipe Registry addon).</span></div>` : "";
     return `<div class="bd-crafters"><span class="bd-label">Guild crafters</span>${who.map(copyBtn).join("")}
       <a class="gc-more" href="../professions/?q=${encodeURIComponent(r.name)}">See on Professions ↗</a><span class="bd-hint">Click a name to copy a whisper to them.</span></div>`;
   }
