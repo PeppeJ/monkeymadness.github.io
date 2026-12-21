@@ -93,6 +93,16 @@
 ],
 [
 "Tanks",
+"Role essentials",
+"Extra",
+"Elixir of Minor Force",
+"",
+"",
+"10",
+"+1 Physical damage per hit, 1 hr. Cheap. Doesn't stack with Bogling Root."
+],
+[
+"Tanks",
 "Protection Warrior",
 "Mandatory",
 "Elixir of the Mongoose",
@@ -127,9 +137,9 @@
 "Recommended",
 "Juju Might",
 "Winterfall Firewater",
-"",
+"Distilled Firewater",
 "10",
-"Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
+"Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
 "Tanks",
@@ -207,9 +217,9 @@
 "Recommended",
 "Juju Might",
 "Winterfall Firewater",
-"",
+"Distilled Firewater",
 "10",
-"Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
+"Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
 "Tanks",
@@ -663,6 +673,16 @@
 ],
 [
 "Melee DPS",
+"Role essentials",
+"Extra",
+"Elixir of Minor Force",
+"",
+"",
+"10",
+"+1 Physical damage per hit, 1 hr. Cheap. Doesn't stack with Bogling Root."
+],
+[
+"Melee DPS",
 "Arms & Fury Warrior",
 "Mandatory",
 "Flask of the Titans",
@@ -707,9 +727,9 @@
 "Recommended",
 "Juju Might",
 "Winterfall Firewater",
-"",
+"Distilled Firewater",
 "10",
-"Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
+"Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
 "Melee DPS",
@@ -747,9 +767,9 @@
 "Mandatory",
 "Juju Might",
 "Winterfall Firewater",
-"",
+"Distilled Firewater",
 "10",
-"Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
+"Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
 "Melee DPS",
@@ -897,9 +917,9 @@
 "Recommended",
 "Juju Might",
 "Winterfall Firewater",
-"",
+"Distilled Firewater",
 "10",
-"Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
+"Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
 "Melee DPS",
@@ -1037,9 +1057,9 @@
 "Extra",
 "Juju Might",
 "Winterfall Firewater",
-"",
+"Distilled Firewater",
 "10",
-"Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
+"Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
 "Melee DPS",
@@ -1157,9 +1177,9 @@
 "Extra",
 "Juju Might",
 "Winterfall Firewater",
-"",
+"Distilled Firewater",
 "10",
-"Same attack power buff, pick one. Juju Might (+40 AP) is better, Firewater is +35 AP."
+"Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
 "Melee DPS",
@@ -1579,7 +1599,7 @@
 "",
 "",
 "10",
-"+40 attack power, 10 min. Winterfall Firewater only buffs melee, so it does nothing for you."
+"+40 attack power, 10 min. Winterfall and Distilled Firewater only buff melee, so they do nothing for you."
 ],
 [
 "Ranged DPS",
@@ -1690,6 +1710,16 @@
 "",
 "10",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
+],
+[
+"Ranged DPS",
+"Role essentials",
+"Extra",
+"Elixir of Minor Force",
+"",
+"",
+"10",
+"+1 Physical damage per hit, 1 hr. Cheap. Doesn't stack with Bogling Root."
 ],
 [
 "Ranged DPS",
@@ -1899,7 +1929,8 @@
 "Icon",
 "Max stack",
 "How to get",
-"Get it link"
+"Get it link",
+"Turn in"
 ],
 [
 "Advanced Target Dummy",
@@ -1930,8 +1961,9 @@
 "8423",
 "inv_potion_32",
 "",
-"Blasted Lands quest, Bloodmage Lynnore",
-"https://www.wowhead.com/forever/npc=7506/bloodmage-lynnore"
+"Blasted Lands quest: The Basilisk's Bite",
+"https://www.wowhead.com/forever/quest=2601/the-basilisks-bite",
+"10 Basilisk Brain (8394), 2 Vulture Gizzard (8396)"
 ],
 [
 "Dark Rune",
@@ -2130,8 +2162,9 @@
 "8424",
 "inv_misc_food_30",
 "",
-"Blasted Lands quest, Bloodmage Lynnore",
-"https://www.wowhead.com/forever/npc=7506/bloodmage-lynnore"
+"Blasted Lands quest: Vulture's Vigor",
+"https://www.wowhead.com/forever/quest=2603/vultures-vigor",
+"10 Vulture Gizzard (8396), 2 Snickerfang Jowl (8391)"
 ],
 [
 "Goblin Sapper Charge",
@@ -2218,8 +2251,9 @@
 "8412",
 "inv_misc_dust_02",
 "",
-"Blasted Lands quest, Bloodmage Drazial",
-"https://www.wowhead.com/forever/npc=7505/bloodmage-drazial"
+"Blasted Lands quest: The Decisive Striker",
+"https://www.wowhead.com/forever/quest=2585/the-decisive-striker",
+"3 Scorpok Pincer (8393), 2 Vulture Gizzard (8396), 1 Blasted Boar Lung (8392)"
 ],
 [
 "Juju Might",
@@ -2274,8 +2308,9 @@
 "8411",
 "inv_drink_12",
 "",
-"Blasted Lands quest, Bloodmage Drazial",
-"https://www.wowhead.com/forever/npc=7505/bloodmage-drazial"
+"Blasted Lands quest: A Boar's Vitality",
+"https://www.wowhead.com/forever/quest=2583/a-boars-vitality",
+"3 Blasted Boar Lung (8392), 2 Scorpok Pincer (8393), 1 Basilisk Brain (8394)"
 ],
 [
 "Magic Resistance Potion",
@@ -2354,8 +2389,9 @@
 "8410",
 "inv_stone_15",
 "",
-"Blasted Lands quest, Bloodmage Drazial",
-"https://www.wowhead.com/forever/npc=7505/bloodmage-drazial"
+"Blasted Lands quest: Snickerfang Jowls",
+"https://www.wowhead.com/forever/quest=2581/snickerfang-jowls",
+"3 Snickerfang Jowl (8391), 2 Blasted Boar Lung (8392), 1 Scorpok Pincer (8393)"
 ],
 [
 "Rumsey Rum Black Label",
@@ -2604,6 +2640,12 @@
 "200",
 "Engineers make them",
 "https://www.wowhead.com/forever/item=15997/thorium-shells#created-by"
+],
+[
+"Distilled Firewater",
+"246948",
+"inv_potion_92",
+"20"
 ]
 ]
 }

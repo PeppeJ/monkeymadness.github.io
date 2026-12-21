@@ -40,17 +40,20 @@ async function get(url, tries = 4) {
 }
 
 // ---------------------------------------------------------------------------- the item list
+// Column B is the item; column G ("Turn in") lists a quest reward's turn-in items as "3 Snickerfang Jowl (8391), ...".
+// Those are fetched too (name, icon) so Raid Consumables can show them, but they don't join the Craft or Buy list.
 async function sheetItemIds() {
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(ITEMS_TAB)}&range=A:B`;
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(ITEMS_TAB)}&range=A:G`;
   const csv = await (await fetch(url)).text();
-  const ids = [];
+  const ids = [], turnIn = [];
   for (const line of csv.split(/\r?\n/).slice(1)) {
     const cells = line.match(/"((?:[^"]|"")*)"/g)?.map((c) => c.slice(1, -1).replace(/""/g, '"')) || [];
     const id = Number(cells[1]);
     if (Number.isInteger(id) && id > 0) ids.push(id);
+    for (const [, t] of (cells[6] || "").matchAll(/\((\d+)\)/g)) turnIn.push(Number(t));
   }
   if (!ids.length) throw new Error("No item IDs found on the Guild Items tab. Is the sheet shared with 'Anyone with the link'?");
-  return [...new Set(ids)];
+  return { ids: [...new Set(ids)], turnIn: [...new Set(turnIn)] };
 }
 
 // ---------------------------------------------------------------------------- Wowhead parsing
@@ -129,7 +132,7 @@ async function spell(id) {
 }
 
 // ---------------------------------------------------------------------------- build
-const ids = await sheetItemIds();
+const { ids, turnIn } = await sheetItemIds();
 console.log(`${ids.length} items on the Guild Items tab.`);
 
 const crafts = {};
@@ -153,6 +156,8 @@ for (const id of ids) {
   }
   console.log(`${it.n}: ${best ? `${PROFESSIONS[best.skill]} ${best.at || ""}` : "not craftable"}`);
 }
+
+for (const id of turnIn) await item(id, MAX_DEPTH); // quest turn-in items: name and icon only
 
 const body = { source: "Wowhead (WoW Forever)", professions: PROFESSIONS, list: ids, crafts, items };
 let previous = null;

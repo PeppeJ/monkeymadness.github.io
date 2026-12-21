@@ -427,6 +427,15 @@ a.pt-v:hover { text-decoration: underline; text-decoration-color: var(--line-str
 .pt-get { grid-column: 2 / -1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 600; color: var(--accent); }
 span.pt-get { color: var(--text-2); font-weight: 500; }
 a.pt-get:hover { text-decoration: underline; }
+/* Quest rewards: the "how to get" link opens the quest; hover (tap on touch) shows the items you turn in */
+.qw { grid-column: 2 / -1; min-width: 0; }
+.qw .pt-get { display: block; max-width: 100%; }
+.qw button.pt-get { padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+.qw .qw-card { left: 0; right: auto; }
+.qw-card .rg-n { white-space: normal; }
+.qw-card .rg-n a { color: inherit; }
+.qw-card .rg-n a:hover, .qw-card .rg-v a:hover { text-decoration: underline; }
+.qw-card .rg-v a { color: inherit; }
 /* Craft chip: "save 12% · Name", opens the reagents and guild crafters on hover (mouse) or tap (touch) */
 .crw { position: relative; display: inline-flex; max-width: 100%; min-width: 0; }
 .cr-chip {

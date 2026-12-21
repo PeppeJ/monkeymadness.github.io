@@ -107,6 +107,10 @@ When two pages could look different, pick the **more compact** option or the one
   - **No listing → how to get it:** when an item has no AH listing and no craft chip, the line shows the Guild Items
     tab's "How to get" text (map icon `inv_misc_map_01`) instead of "no listing", linked to "Get it link" when set.
     Entries that aren't items at all (Repair) have no Item ID and show only that text; they're never "missing".
+  - **Quest rewards** (the Blasted Lands buffs): "Get it link" points at the **quest**, never the quest giver, and
+    "How to get" names it ("Blasted Lands quest: Snickerfang Jowls"). Hovering the link (tap on touch, where the
+    first tap opens the card) shows a "Turn in" card from the Guild Items "Turn in" column: each item's icon, count,
+    an `AH` source pill and its AH cost when listed, the total, then "See the quest on Wowhead →".
   - Popovers on a page share one behaviour: wrap them in `[data-pop]` with a `[data-pop-btn]` trigger; hover on a
     mouse, tap to toggle on touch, a tap elsewhere or Escape closes, and they never tick the row's checkbox.
   - Links from an either/or item search for **every** option, comma-separated (`?q=A, B, C`); Professions and Craft
@@ -193,7 +197,13 @@ Raid-Helper, the armory and Recipe Registry where used.
   for every reagent in `recipes.json` too, not only for its own items.
 - The list itself lives in the guild's Google Sheet (tabs "Guild List" and "Guild Items"; `consumables/snapshot.json`
   is the fallback copy, refresh it when the sheet changes a lot). Guild Items columns: Item, Item ID, Icon, Max stack,
-  How to get, Get it link. Run the Recipes workflow after adding items so their craft and vendor data exist.
+  How to get, Get it link, Turn in (a quest reward's turn-in items: `3 Snickerfang Jowl (8391), 2 Blasted Boar Lung
+  (8392)`; the Recipes workflow fetches their names and icons into `recipes.json` without adding them to Craft or
+  Buy). Run the Recipes workflow after adding items so their craft and vendor data exist.
+- **Either/or options in the list:** wherever an item has a same-buff alternative, list it as Or / Or 2 on every row
+  that carries the item (Juju Might, Winterfall Firewater, Distilled Firewater). Firewaters only buff melee, so
+  hunters get Juju Might alone. Elixir of Minor Force (+1 Physical damage) is Extra in the Tanks, Melee DPS and
+  Ranged DPS role essentials.
 - **Raid Strategy sheet:** its own Google Sheet, "Monkey Madness – Raid Strategy"
   (`1FwVh9j8PWwiG8cZ_4NBjiuDdI6CYLdu4bg3vco3z4Cc`, `CONFIG.sheetId` in `raids/app.js`), tab "Raid Strategy", shared
   "anyone with the link can view" so the page can read it; `raids/snapshot.json` is the fallback copy. Item icons for

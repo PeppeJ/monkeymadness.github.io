@@ -147,7 +147,7 @@
 
   async function loadData() {
     try {
-      const [list, items] = await Promise.all([fetchTab(CONFIG.listTab, "A:H"), fetchTab(CONFIG.itemsTab, "A:F")]);
+      const [list, items] = await Promise.all([fetchTab(CONFIG.listTab, "A:H"), fetchTab(CONFIG.itemsTab, "A:G")]);
       const ok = (rows, col) => rows.length > 1 && rows[0].map(norm).includes(col);
       if (!ok(list, "role") || !ok(items, "item id")) throw new Error("unexpected columns");
       return { list, items, source: "live" };
@@ -170,6 +170,14 @@
     return Number.isFinite(n) ? { n, label: "" } : null;
   }
 
+  /** Guild Items "Turn in" column: "3 Snickerfang Jowl (8391), 1 Scorpok Pincer (8393)" → [{ n, name, id }]. */
+  function parseTurnIn(raw) {
+    return String(raw || "").split(",").map((part) => {
+      const m = part.trim().match(/^(\d+)\s*[x×]?\s+(.+?)\s*(?:\((\d+)\))?$/i);
+      return m ? { n: +m[1], name: m[2], id: m[3] ? +m[3] : null } : null;
+    }).filter(Boolean);
+  }
+
   function buildModel(listRows, itemRows) {
     const items = new Map();
     for (const o of toObjects(itemRows)) {
@@ -181,6 +189,7 @@
         stack: toInt(o["max stack"]),
         get: o["how to get"] || "",                        // e.g. "Blasted Lands quest, Bloodmage Lynnore"
         getUrl: /^https?:\/\//i.test(o["get it link"] || "") ? o["get it link"] : "",
+        turnIn: parseTurnIn(o["turn in"]),                 // quest items: "3 Snickerfang Jowl (8391), 2 Blasted Boar Lung (8392)"
       });
     }
 
@@ -372,6 +381,40 @@
   }
 
   /**
+   * A quest reward's "how to get" link (it opens the quest) with the items you turn in: hover (mouse) or tap (touch)
+   * shows them with their icons and, when listed, what they cost on the auction house for the amount you need.
+   */
+  function turnInHtml(a, n, label) {
+    const runs = n > 1 ? n : 1; // the quest gives one per turn-in
+    let total = 0, priced = 0;
+    const lines = a.turnIn.map((t) => {
+      const known = t.id && craftCalc ? craftCalc.item(t.id) : null;
+      const name = known && !/^Item \d+$/.test(known.n) ? known.n : t.name;
+      const icon = known && known.i !== "inv_misc_questionmark" ? known.i : "inv_misc_questionmark";
+      const count = t.n * runs;
+      const p = t.id ? prices.map.get(t.id) : null;
+      if (p) { total += p.value * count; priced++; }
+      const nameHtml = t.id ? `<a href="${CONFIG.wowhead(t.id)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name);
+      return `<span class="rg-ic">${imgIcon(icon)}</span><span class="rg-n"><b>${count}×</b> ${nameHtml}</span>
+        <span class="rg-src">${p ? MMCraft.srcTag("AH") : MMCraft.srcTag("")}</span>
+        <span class="rg-v">${p ? (t.id ? `<a href="${CONFIG.ah(t.id)}" target="_blank" rel="noopener" title="${esc(`${p.qty || "Some"} listed. Opens the live price page.`)}">${moneyHtml(Math.round(p.value * count))}</a>` : "") : ""}</span>`;
+    }).join("");
+    const all = priced === a.turnIn.length;
+    const aria = `Turn-in items for ${a.name}`;
+    const head = `Turn in${runs > 1 ? `<small>${runs} turn-ins</small>` : ""}`;
+    return `<span class="crw qw" data-pop>
+      ${a.getUrl ? `<a class="pt-get" href="${esc(a.getUrl)}" target="_blank" rel="noopener" data-pop-btn aria-expanded="false" aria-haspopup="true" aria-label="${esc(`${a.get}. ${aria}`)}">${label}</a>`
+        : `<button type="button" class="pt-get" data-pop-btn aria-expanded="false" aria-haspopup="true">${label}</button>`}
+      <span class="cr-card qw-card pop-card" role="group" aria-label="${esc(aria)}">
+        <span class="cc-h">${head}</span>
+        <span class="rg-list">${lines}
+          ${priced ? `<span class="rg-tot">${all ? "Total" : "Listed items"}</span><span class="rg-v rg-sum">${moneyHtml(Math.round(total))}</span>` : ""}</span>
+        ${a.getUrl ? `<a class="cc-all" href="${esc(a.getUrl)}" target="_blank" rel="noopener">See the quest on Wowhead →</a>` : ""}
+      </span>
+    </span>`;
+  }
+
+  /**
    * Price table: one line per option, level with its name: icon (coins, or the option's own icon for either/or
    * items) | AH amount | craft chip. The cheapest way across all of it is marked: a green highlighted amount when
    * that's buying, a ✓ inside the chip when it's crafting. Craft costs that don't beat buying stay on Craft or Buy.
@@ -391,7 +434,9 @@
     const getLine = (a) => {
       const label = `${esc(a.get)}${a.getUrl ? ' <span aria-hidden="true">↗</span>' : ""}`;
       const title = esc(`${a.id ? `No ${CONFIG.prices.label} listing right now. ` : ""}How to get ${a.name}: ${a.get}.`);
-      return `<span class="pt-k" title="How to get it">${imgIcon(multi ? a.icon : SOURCE_ICON)}</span>
+      const icon = `<span class="pt-k" title="How to get it">${imgIcon(multi ? a.icon : SOURCE_ICON)}</span>`;
+      if (a.turnIn?.length) return `${icon}${turnInHtml(a, n, label)}`;
+      return `${icon}
         ${a.getUrl ? `<a class="pt-get" href="${esc(a.getUrl)}" target="_blank" rel="noopener" title="${title}">${label}</a>` : `<span class="pt-get" title="${title}">${label}</span>`}`;
     };
     // The single cheapest way to get it, buying or crafting any of the options
@@ -902,6 +947,7 @@
       const pop = e.target.closest("[data-pop]");
       closePops(pop);
       if (pop && e.target.closest("[data-pop-btn]") && !matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        if (e.target.closest("a[data-pop-btn]")) e.preventDefault(); // first tap on a link shows its card; the card links on
         const open = pop.classList.toggle("open");
         $("[data-pop-btn]", pop).setAttribute("aria-expanded", String(open));
       }
