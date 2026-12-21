@@ -35,8 +35,8 @@
 "Barrow Deeps",
 "",
 "Info",
-"Nerfs",
-"Blizzard cut enemy melee damage by 25% on 10 Dec and boss health and damage on 16 Dec. Some timers below come from logs before that, so treat them as rough.",
+"Timers",
+"Times are from logs, many from before the 16 Dec nerfs, so treat them as rough.",
 "",
 "",
 ""
@@ -46,7 +46,7 @@
 "Chillhowl",
 "Summary",
 "",
-"Tank-swap fight. Spread 5+ yards, run away from the boss during Frigid Squall and be 20+ yards out when it ends.",
+"Tank-swap fight with one big mechanic: every ~51s [Frigid Squall] pulls everyone in. Run away first, cast again once you're 20+ yards out.",
 "",
 "spell_frost_frostshock",
 ""
@@ -64,10 +64,30 @@
 [
 "Barrow Deeps",
 "Chillhowl",
+"Everyone",
+"",
+"Clear the room first. The boss is tanked at the edge of the room so the ice puddles stay out of the middle.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Everyone",
+"",
+"Stand **5+ yards** from everyone else the whole fight.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
 "Ability",
 "Rime Slam",
-"Hard hit on the current tank. Adds a stack of **Bitter Cold** (+2% Rime Slam damage taken per stack, lasts the whole fight).",
-"1s cast · every ~10s",
+"Hard hit on the current tank that adds a stack of **Bitter Cold** (+2% Rime Slam damage taken per stack, for the whole fight).",
+"0:09, every ~10s",
 "spell_frost_frostshock",
 ""
 ],
@@ -76,9 +96,19 @@
 "Chillhowl",
 "Ability",
 "Snowlder Toss",
-"A snowball thrown at a random non-tank. Knocks back and hits hard within 5 yards of where it lands.",
-"1.5s cast · every ~26s",
+"A snowball at a random non-tank. Knocks back and hits hard within 5 yards of where it lands.",
+"0:16, every ~26s",
 "spell_frost_frostbolt02",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Everyone",
+"Snowlder Toss",
+"If it's on you, step off your spot before it lands so nobody else is within 5 yards.",
+"",
+"",
 ""
 ],
 [
@@ -86,9 +116,19 @@
 "Chillhowl",
 "Ability",
 "Stalagmite Upheaval",
-"Two stalagmites travel underground to random players and erupt, hitting everyone within 5 yards. Can't be dodged, only spread for.",
-"",
+"Two stalagmites travel underground to random players and erupt within 5 yards. Can't be dodged.",
+"random",
 "spell_nature_earthquake",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Everyone",
+"Stalagmite Upheaval",
+"Nothing to dodge: staying spread keeps it to one player.",
+"",
+"",
 ""
 ],
 [
@@ -96,9 +136,39 @@
 "Chillhowl",
 "Ability",
 "Frigid Squall",
-"Pulls everyone within 35 yards toward the boss for 10s while **Blizzard** hits the area. Your run speed is a bit faster than the pull.",
-"first ~34s · every ~51s",
+"Pulls everyone within 35 yards toward the boss for 10s while **Blizzard** hits the area. You run a little faster than the pull.",
+"0:34, every ~51s",
 "spell_frost_icestorm",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Everyone",
+"Frigid Squall",
+"**Stop casting and run away** from the boss as soon as the cast starts.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Everyone",
+"Frigid Squall",
+"Keep running until you're **20+ yards** from the boss, out of [Furious Smash] range.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Everyone",
+"Frigid Squall",
+"Then turn and **cast again** from there until the Squall ends. Instant casts can be used while running (see What you do).",
+"",
+"",
 ""
 ],
 [
@@ -106,7 +176,7 @@
 "Chillhowl",
 "Ability",
 "Furious Smash",
-"Ends every Squall: heavy damage within 20 yards of the boss and an ice puddle under each player hit.",
+"Ends every Squall: heavy damage within 20 yards of the boss, and an ice puddle under each player it hits.",
 "10s after each Squall",
 "spell_frost_frostnova",
 ""
@@ -115,38 +185,8 @@
 "Barrow Deeps",
 "Chillhowl",
 "Everyone",
-"",
-"Clear the room first. The boss is tanked in a corner or at the edge so the puddles stay out of the middle.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Chillhowl",
-"Everyone",
-"Frigid Squall",
-"Turn and run away from the boss the moment the pull starts. Be **20+ yards out** when the Squall ends.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Chillhowl",
-"DPS, Healer",
-"Snowlder Toss",
-"If it's on you, move off your spot before it lands so nobody else is in the 5 yards.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Chillhowl",
-"DPS, Healer",
-"",
-"Stay 5+ yards from everyone for Stalagmite Upheaval.",
+"Furious Smash",
+"Come back in only after the Smash, and stay out of the new puddles.",
 "",
 "",
 ""
@@ -156,7 +196,7 @@
 "Chillhowl",
 "Tank",
 "Rime Slam",
-"Swap at about 10 Bitter Cold stacks (stacks never fall off, so trade them evenly). Defensive cooldown on the high-stack Slams late in the fight.",
+"Swap at about **10 Bitter Cold** stacks. Stacks never fall off, so trade them evenly and save a defensive for the late, high-stack Slams.",
 "",
 "",
 ""
@@ -166,7 +206,7 @@
 "Chillhowl",
 "Tank",
 "",
-"Face the boss away from the raid at the edge of the room.",
+"Hold the boss at the edge of the room, facing away from the raid.",
 "",
 "",
 ""
@@ -176,7 +216,7 @@
 "Chillhowl",
 "Healer",
 "",
-"Spot heal the Rime Slam target. Use the Squall window for raid-wide heals, and save tank cooldowns for the late, high-stack Slams.",
+"Spot heal the [Rime Slam] target, and save tank cooldowns for the late, high-stack Slams.",
 "",
 "",
 ""
@@ -184,9 +224,9 @@
 [
 "Barrow Deeps",
 "Chillhowl",
-"Ranged",
+"Healer",
 "Frigid Squall",
-"You can get fully out of the Blizzard. Do it if healing is tight; it costs a little DPS.",
+"Heal the raid through Blizzard while you run; this is the busiest moment of the fight.",
 "",
 "",
 ""
@@ -204,9 +244,9 @@
 [
 "Barrow Deeps",
 "Chillhowl",
-"Druid, Shaman, Hunter",
+"Ranged",
 "Frigid Squall",
-"{Druid: Travel Form or Dash}{Shaman: Ghost Wolf}{Hunter: Aspect of the Cheetah (turn it off after)} gets you out of the pull easily.",
+"You can get fully out of the Blizzard. Do it if healing is tight; it costs a little DPS.",
 "",
 "",
 ""
@@ -216,7 +256,77 @@
 "Chillhowl",
 "Mage",
 "Frigid Squall",
-"Blink away from the boss as the pull starts.",
+"[Frigid Squall]: Blink away first. While running you can still Fire Blast, Arcane Explosion is useless out there, so save it.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Warlock",
+"Frigid Squall",
+"[Frigid Squall]: keep Corruption (if talented instant), your curse and Life Tap going while you run.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Hunter",
+"Frigid Squall",
+"[Frigid Squall]: Aspect of the Cheetah out (switch back after), then Arcane Shot and Serpent Sting while moving.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Priest",
+"Frigid Squall",
+"[Frigid Squall]: Renew, Power Word: Shield and Shadow Word: Pain are instant: use them while running.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Druid",
+"Frigid Squall",
+"[Frigid Squall]: Travel Form or Dash out. {Restoration Druid: Rejuvenation while running.}{Balance Druid: Moonfire while running.}",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Shaman",
+"Frigid Squall",
+"[Frigid Squall]: Ghost Wolf out. Earth Shock and Flame Shock are instant if you have to keep damage up.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Paladin",
+"Frigid Squall",
+"[Frigid Squall]: Holy Shock (if talented) and Blessing of Freedom don't stop you running.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Chillhowl",
+"Warrior, Rogue",
+"Frigid Squall",
+"Sprint or Intercept-free: just run, you'll be back in melee after the Smash.",
 "",
 "",
 ""
@@ -226,7 +336,7 @@
 "Chillhowl",
 "Bring",
 "Greater Frost Protection Potion",
-"Optional, takes the edge off Blizzard and Furious Smash.",
+"Optional: softens Blizzard and Furious Smash.",
 "",
 "",
 "https://www.wowhead.com/forever/item=13456"
@@ -346,7 +456,7 @@
 "Elder Tangleclaw",
 "Summary",
 "",
-"Totem fight. Spread 5 yards for Chain Lightning, kill totems as they drop (Fire, Wind, Water, Earth) and have them dead before 30%.",
+"Totem fight. Spread 5 yards, kill totems the moment they drop (Fire, Wind, Water, Earth), and have Fire and Wind dead before 30%, when all four come at once.",
 "",
 "spell_nature_earthbindtotem",
 ""
@@ -364,11 +474,41 @@
 [
 "Barrow Deeps",
 "Elder Tangleclaw",
+"Everyone",
+"",
+"Totem kill order: **a bubble on a melee or healer**, Fire, Wind, **a bubble on a ranged**, Water, Earth, then the boss.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Elder Tangleclaw",
+"Everyone",
+"",
+"Totems only take single-target damage: no AoE, no DoTs.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Elder Tangleclaw",
 "Ability",
 "Chain Lightning",
-"Hits a random player and bounces up to 5 times to anyone within 5 yards.",
-"3s cast · every ~15s",
+"Hits a random player and jumps up to 5 times to anyone within 5 yards.",
+"0:05, every ~15s",
 "spell_nature_chainlightning",
+""
+],
+[
+"Barrow Deeps",
+"Elder Tangleclaw",
+"Everyone",
+"Chain Lightning",
+"Stay 5+ yards apart the whole fight.",
+"",
+"",
 ""
 ],
 [
@@ -376,9 +516,19 @@
 "Elder Tangleclaw",
 "Ability",
 "Summon Totems",
-"Two random totems from the four below. Totems only take damage from single-target attacks.",
-"first ~13s · every ~46s",
+"Two random totems from the four below.",
+"0:13, every ~46s",
 "spell_nature_stoneclawtotem",
+""
+],
+[
+"Barrow Deeps",
+"Elder Tangleclaw",
+"Everyone",
+"Summon Totems",
+"Switch to the totems straight away, in the kill order above.",
+"",
+"",
 ""
 ],
 [
@@ -386,8 +536,8 @@
 "Elder Tangleclaw",
 "Ability",
 "Fire Totem",
-"Pulses Flame Nova every few seconds and stacks **Kindling Flame** (+20% damage per stack). Gets worse the longer it lives.",
-"",
+"Pulses Flame Nova and stacks **Kindling Flame** (+20% damage per stack). Gets worse the longer it lives.",
+"with Summon Totems",
 "spell_fire_sealoffire",
 ""
 ],
@@ -397,7 +547,7 @@
 "Ability",
 "Wind Totem",
 "Every boss melee hit stacks **Furious Assault** (+10% attack speed).",
-"",
+"with Summon Totems",
 "spell_nature_windfury",
 ""
 ],
@@ -406,8 +556,8 @@
 "Elder Tangleclaw",
 "Ability",
 "Water Totem",
-"**Crushing Waters**: a bubble traps a random player and damages them every 1.5s until the bubble is killed.",
-"",
+"**Crushing Waters**: traps a random player in a bubble that hurts every 1.5s until the bubble is killed.",
+"with Summon Totems",
 "spell_frost_summonwaterelemental",
 ""
 ],
@@ -417,8 +567,18 @@
 "Ability",
 "Earth Totem",
 "Spawns Raging Rumblers that daze and run at healers. They die with the totem.",
-"",
+"with Summon Totems",
 "spell_nature_strengthofearthtotem02",
+""
+],
+[
+"Barrow Deeps",
+"Elder Tangleclaw",
+"Phase",
+"Last 30%",
+"All four totems at once (any already up are healed to full). The hardest part of the fight.",
+"at 30%",
+"",
 ""
 ],
 [
@@ -426,7 +586,7 @@
 "Elder Tangleclaw",
 "Ability",
 "Totemic Resurgence",
-"All four totems at once; any already up are healed to full. The hardest part of the fight.",
+"Summons Fire, Wind, Water and Earth together.",
 "at 30%",
 "spell_nature_earthquake",
 ""
@@ -435,8 +595,8 @@
 "Barrow Deeps",
 "Elder Tangleclaw",
 "Everyone",
-"",
-"Kill order: **a bubble on a melee or healer**, Fire, Wind, **a bubble on a ranged**, Water, Earth, then the boss.",
+"Totemic Resurgence",
+"Before you push the boss to 30%, make sure no Fire or Wind totem is up.",
 "",
 "",
 ""
@@ -446,17 +606,7 @@
 "Elder Tangleclaw",
 "Everyone",
 "Totemic Resurgence",
-"Save cooldowns and potions for 30%. Make sure Fire and Wind are dead before you push it.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Elder Tangleclaw",
-"Everyone",
-"Chain Lightning",
-"Stay 5+ yards apart the whole fight.",
+"Use cooldowns and potions now and kill the totems in order again.",
 "",
 "",
 ""
@@ -476,7 +626,7 @@
 "Elder Tangleclaw",
 "Tank",
 "Earth Totem",
-"Pick up the Raging Rumblers before they reach the healers (an off-tank makes this easy).",
+"Pick up the Raging Rumblers before they reach the healers (easy with an off-tank).",
 "",
 "",
 ""
@@ -486,7 +636,7 @@
 "Elder Tangleclaw",
 "Healer",
 "",
-"Top the raid while a Fire Totem is up, spot heal the tank while a Wind Totem is up, and use a cooldown if the other healer is in a bubble.",
+"Top the raid while a Fire Totem is up and spot heal the tank while a Wind Totem is up. Use a cooldown if the other healer is in a bubble.",
 "",
 "",
 ""
@@ -496,7 +646,7 @@
 "Elder Tangleclaw",
 "Shadow Priest, Warlock",
 "",
-"Totems ignore DoTs, so {Warlock: use Shadow Bolt}{Shadow Priest: use Mind Blast and Mind Flay} on totems and keep DoTs for the boss.",
+"Totems ignore DoTs: {Warlock: Shadow Bolt}{Shadow Priest: Mind Blast and Mind Flay} on totems, DoTs only on the boss.",
 "",
 "",
 ""
@@ -506,17 +656,7 @@
 "Elder Tangleclaw",
 "Hunter",
 "Summon Totems",
-"Switch to totems instantly; you have the range to reach any of them.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Elder Tangleclaw",
-"Rogue",
-"Earth Totem",
-"Rumblers die with the totem; stay on totems, not the adds.",
+"You can reach any totem from where you stand: be first on them.",
 "",
 "",
 ""
@@ -526,7 +666,7 @@
 "Elder Tangleclaw",
 "Bring",
 "Greater Fire Protection Potion",
-"Optional for a long Fire Totem or the 30% phase.",
+"Optional, for a long Fire Totem or the 30% phase.",
 "",
 "",
 ""
@@ -636,7 +776,7 @@
 "Khalith the Dreadspinner",
 "Summary",
 "",
-"Two spiders. Tank Broodweaver Arrax in the middle, kite Khalith over Arrax so everyone cleaves both, keep Khalith slowed, and kill them close together.",
+"Two spiders. Tank Broodweaver Arrax in the middle; Khalith can't be tanked and chases one player, who kites it around Arrax so everyone cleaves both. Keep Khalith slowed and kill both close together.",
 "",
 "ability_hunter_pet_spider",
 ""
@@ -654,21 +794,41 @@
 [
 "Barrow Deeps",
 "Khalith the Dreadspinner",
-"Ability",
-"Fixate",
-"Khalith can't be tanked: it fixates a player and runs at them for 20s.",
-"1s cast · every ~21s",
-"ability_hunter_pet_spider",
+"Everyone",
+"",
+"Bring both spiders down together: about 10s after one dies, the other goes berserk.",
+"",
+"",
 ""
 ],
 [
 "Barrow Deeps",
 "Khalith the Dreadspinner",
 "Ability",
-"Coiled Gallows",
-"If Khalith reaches its target it cocoons them. The cocoon can be broken.",
-"4s cast · around 24%",
-"spell_nature_web",
+"Fixate",
+"Khalith fixates a player and runs at them for 20s.",
+"pull, every ~21s",
+"ability_hunter_pet_spider",
+""
+],
+[
+"Barrow Deeps",
+"Khalith the Dreadspinner",
+"Everyone",
+"Fixate",
+"If it's you: kite Khalith in circles **around Arrax**, so the raid keeps cleaving both.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Khalith the Dreadspinner",
+"Everyone",
+"Fixate",
+"Stay out of the webs at the room's edge: they slow you.",
+"",
+"",
 ""
 ],
 [
@@ -677,7 +837,7 @@
 "Ability",
 "Dreadful Pierce",
 "Arrax hits the tank for massive damage.",
-"2s cast · every ~15s",
+"0:11, every ~15s",
 "ability_warrior_riposte",
 ""
 ],
@@ -686,18 +846,28 @@
 "Khalith the Dreadspinner",
 "Ability",
 "Ruinous Blight",
-"Heavy Nature damage to ~10 players at once plus a poison (375 every 3s for 15s). The most dangerous part of the fight.",
-"every ~26s",
+"Heavy Nature damage to about 10 players at once, plus a poison (375 every 3s for 15s). The most dangerous part of the fight.",
+"0:20, every ~26s",
 "spell_nature_corrosivebreath",
 ""
 ],
 [
 "Barrow Deeps",
 "Khalith the Dreadspinner",
-"Ability",
-"Webs",
-"Webbing at the room edges slows anyone standing in it.",
+"Everyone",
+"Ruinous Blight",
+"Healers heal everyone up first, then the poison gets removed.",
 "",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Khalith the Dreadspinner",
+"Ability",
+"Coiled Gallows",
+"If Khalith reaches its target, it cocoons them. Break the cocoon.",
+"around 24%",
 "spell_nature_web",
 ""
 ],
@@ -706,29 +876,9 @@
 "Khalith the Dreadspinner",
 "Ability",
 "Berserk",
-"When one spider dies, the other goes berserk about 10s later.",
-"",
+"The spider left alive goes berserk.",
+"~10s after the first dies",
 "racial_orc_berserkerstrength",
-""
-],
-[
-"Barrow Deeps",
-"Khalith the Dreadspinner",
-"Everyone",
-"",
-"Bring both spiders down together and burn the last one fast.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Khalith the Dreadspinner",
-"Everyone",
-"Fixate",
-"If Khalith fixates you, kite it in circles **around Arrax** so the raid keeps cleaving both. Stay out of the webs.",
-"",
-"",
 ""
 ],
 [
@@ -736,7 +886,7 @@
 "Khalith the Dreadspinner",
 "Tank",
 "Dreadful Pierce",
-"A cooldown or Greater Stoneshield Potion for every Pierce. Hold Arrax in the middle of the room.",
+"A cooldown or a Greater Stoneshield Potion for every Pierce. Hold Arrax in the middle of the room.",
 "",
 "",
 ""
@@ -746,7 +896,7 @@
 "Khalith the Dreadspinner",
 "Healer",
 "Ruinous Blight",
-"Heal everyone up first, then dispel the poison.",
+"Heal everyone up first, then dispel.",
 "",
 "",
 ""
@@ -756,7 +906,7 @@
 "Khalith the Dreadspinner",
 "Paladin, Shaman, Druid",
 "Ruinous Blight",
-"You can remove the poison. {Shaman: Poison Cleansing Totem only covers your party, so it needs more than one shaman.}",
+"You can remove the poison. {Shaman: Poison Cleansing Totem only covers your party.}",
 "",
 "",
 ""
@@ -766,7 +916,7 @@
 "Khalith the Dreadspinner",
 "Mage",
 "Fixate",
-"Keep Khalith slowed: Frostbolt, and Frost Nova or Cone of Cold when it's close.",
+"Keep Khalith slowed: Frostbolt, plus Frost Nova or Cone of Cold when it's close.",
 "",
 "",
 ""
@@ -786,7 +936,7 @@
 "Khalith the Dreadspinner",
 "Warlock",
 "Fixate",
-"Curse of Exhaustion on Khalith if no mage or hunter is keeping it slowed.",
+"Curse of Exhaustion on Khalith if no mage or hunter has it slowed.",
 "",
 "",
 ""
@@ -796,7 +946,7 @@
 "Khalith the Dreadspinner",
 "Warrior",
 "Fixate",
-"Hamstring Khalith when it runs past you.",
+"Hamstring Khalith whenever it runs past you.",
 "",
 "",
 ""
@@ -806,7 +956,7 @@
 "Khalith the Dreadspinner",
 "Rogue",
 "Fixate",
-"Crippling Poison on your off-hand keeps Khalith slow when it runs past you.",
+"Crippling Poison on your off-hand keeps Khalith slow.",
 "",
 "",
 ""
@@ -936,7 +1086,7 @@
 "Well of Sorrow",
 "Summary",
 "",
-"DPS race with a 4-minute berserk. Spread 8 yards, use Power Overwhelming for damage, and clear it in a Tears puddle before it kills you.",
+"DPS race with a berserk at 4:00. Spread 8 yards, use Power Overwhelming for damage, and clear it in a Corrupted Tears puddle before the stacks kill you.",
 "",
 "spell_frost_summonwaterelemental_2",
 ""
@@ -946,7 +1096,27 @@
 "Well of Sorrow",
 "Setup",
 "",
-"1 tank · 2 healers · 7 DPS",
+"1 tank · 2 healers · 7 DPS (the second tank DPSes)",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Well of Sorrow",
+"Everyone",
+"",
+"Stay **8 yards** apart.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Well of Sorrow",
+"Everyone",
+"",
+"Below 30% boss health, stop clearing Power Overwhelming and burn.",
 "",
 "",
 ""
@@ -956,29 +1126,29 @@
 "Well of Sorrow",
 "Ability",
 "Power Overwhelming",
-"On 3 players: free spells and stacking haste, but stacking damage that also hits everyone within 8 yards. Stand in a Corrupted Tears puddle to clear it.",
-"3s cast · every ~30s",
+"On 3 players: free spells and stacking haste, but stacking damage that also hits everyone within 8 yards.",
+"0:11, every ~30s",
 "spell_shadow_unholyfrenzy",
 ""
 ],
 [
 "Barrow Deeps",
 "Well of Sorrow",
-"Ability",
-"Summon Tears",
-"3 elite Corrupted Tears. Each leaves a puddle when it dies.",
-"first ~30s · every ~41s",
-"spell_frost_summonwaterelemental",
+"Everyone",
+"Power Overwhelming",
+"If it's on you: push as much damage (or healing) as you can while it lasts.",
+"",
+"",
 ""
 ],
 [
 "Barrow Deeps",
 "Well of Sorrow",
-"Ability",
-"Merciless Flood",
-"Raid-wide Frost damage.",
-"2s cast · every ~27s",
-"spell_frost_icestorm",
+"Everyone",
+"Power Overwhelming",
+"At about **18 stacks**, step into a Tears puddle to clear it.",
+"",
+"",
 ""
 ],
 [
@@ -987,7 +1157,7 @@
 "Ability",
 "Hydraulic Press",
 "Instant heavy Frost hit on the tank.",
-"every ~18s",
+"0:18, every ~18s",
 "spell_frost_glacier",
 ""
 ],
@@ -995,8 +1165,38 @@
 "Barrow Deeps",
 "Well of Sorrow",
 "Ability",
+"Merciless Flood",
+"Raid-wide Frost damage.",
+"0:23, every ~27s",
+"spell_frost_icestorm",
+""
+],
+[
+"Barrow Deeps",
+"Well of Sorrow",
+"Ability",
+"Summon Tears",
+"3 elite Corrupted Tears. Each leaves a puddle when it dies.",
+"0:30, every ~41s",
+"spell_frost_summonwaterelemental",
+""
+],
+[
+"Barrow Deeps",
+"Well of Sorrow",
+"Everyone",
+"Summon Tears",
+"Kill them in different spots: overlapping puddles are punished.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Well of Sorrow",
+"Ability",
 "Violent Swell",
-"If nobody is in melee range, the boss hits everyone hard every 0.25s. Also punishes overlapping puddles.",
+"If nobody is in melee range, the boss hits everyone hard every 0.25s.",
 "",
 "spell_frost_frostnova",
 ""
@@ -1007,28 +1207,8 @@
 "Ability",
 "Berserk",
 "Much faster, harder attacks. Almost always a wipe unless the boss is nearly dead.",
-"at 4:00",
+"4:00",
 "racial_orc_berserkerstrength",
-""
-],
-[
-"Barrow Deeps",
-"Well of Sorrow",
-"Everyone",
-"",
-"Stay **8 yards** apart. Don't kill two Tears on the same spot (puddles must not stack).",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Well of Sorrow",
-"Everyone",
-"Power Overwhelming",
-"Push damage while you have it, step into a puddle when your stacks get high (about 18). Below 30% boss health, stop clearing and burn.",
-"",
-"",
 ""
 ],
 [
@@ -1036,7 +1216,7 @@
 "Well of Sorrow",
 "Tank",
 "",
-"Never leave melee range (Violent Swell). Pick up the Tears fast. Health potion after a Press if you're low. The second tank can DPS here.",
+"Never leave melee range ([Violent Swell]). Pick up the Tears fast, and use a health potion after a Press if you're low.",
 "",
 "",
 ""
@@ -1046,7 +1226,17 @@
 "Well of Sorrow",
 "Healer",
 "",
-"Top the raid before Merciless Flood and spot heal the tank after Hydraulic Press. If you get Power Overwhelming, spam your big heals: they're free.",
+"Top the raid before [Merciless Flood] and spot heal the tank after [Hydraulic Press].",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Well of Sorrow",
+"Healer",
+"Power Overwhelming",
+"If it's on you, spam your biggest heals: they're free.",
 "",
 "",
 ""
@@ -1066,7 +1256,7 @@
 "Well of Sorrow",
 "Warrior",
 "Summon Tears",
-"Gather the Tears for AoE.",
+"Gather the Tears together for AoE.",
 "",
 "",
 ""
@@ -1076,7 +1266,7 @@
 "Well of Sorrow",
 "Bring",
 "Greater Frost Protection Potion",
-"2 per kill. Frost resistance helps against Flood and Press.",
+"2 per kill: Frost resistance helps against Flood and Press.",
 "",
 "",
 "https://www.wowhead.com/forever/item=13456"
@@ -1166,7 +1356,7 @@
 "Amethrax",
 "Summary",
 "",
-"Tank fight on a fixed one-minute loop. Tanks swap on Crystal Breaker, everyone stays behind the boss and moves away from each Unstable Amethyst. Running out of room is the soft enrage.",
+"Tank fight on a fixed one-minute loop. Tanks swap on Crystal Breaker; everyone stays behind the boss and moves clockwise away from each Unstable Amethyst. Crystals stay, so running out of room is the soft enrage.",
 "",
 "inv_misc_gem_amethyst_02",
 ""
@@ -1184,10 +1374,30 @@
 [
 "Barrow Deeps",
 "Amethrax",
-"Info",
-"Pattern",
-"Every ~61s: Geode Pulse ×2 → Amethyst Attunement → Crystal Breaker ×3 → Amethyst Expulsion, then again.",
+"Everyone",
 "",
+"Clear the room before the pull.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Amethrax",
+"Everyone",
+"",
+"Stay **behind** the boss; never in front.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Amethrax",
+"Phase",
+"The loop",
+"The same order every ~61s: 2× Geode Pulse, Amethyst Attunement, 3× Crystal Breaker, Amethyst Expulsion.",
+"every ~61s",
 "",
 ""
 ],
@@ -1196,8 +1406,8 @@
 "Amethrax",
 "Ability",
 "Geode Pulse",
-"Arcane damage to the whole raid, then a smaller amount over 5s. Cast twice in a row. Can't be outranged.",
-"1.9s cast · ~6s and ~18s into each loop",
+"Arcane damage to the whole raid, then a little more over 5s. Cast twice. Can't be outranged.",
+"0:06 and 0:18 of each loop",
 "spell_arcane_arcane04",
 ""
 ],
@@ -1206,9 +1416,29 @@
 "Amethrax",
 "Ability",
 "Amethyst Attunement",
-"Pulls in the small crystals (they hit anyone in their path) and spawns an Unstable Amethyst that hurts everyone near it.",
-"3s cast · ~30s into each loop",
+"Pulls the small crystals in (they hit anyone in their path) and spawns an Unstable Amethyst that hurts everyone near it.",
+"0:30 of each loop",
 "inv_misc_gem_amethyst_01",
+""
+],
+[
+"Barrow Deeps",
+"Amethrax",
+"Everyone",
+"Amethyst Attunement",
+"Get out of the crystals' path to the boss.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Amethrax",
+"Everyone",
+"Amethyst Attunement",
+"Move **clockwise** with the tank, away from the new Unstable Amethyst.",
+"",
+"",
 ""
 ],
 [
@@ -1217,7 +1447,7 @@
 "Ability",
 "Crystal Breaker",
 "Frontal cone: hits hard, knocks back, wipes the target's threat and stacks **Jagged Wounds** (+20% Breaker damage taken, 20s). Three stacks can kill a tank.",
-"1s cast · 3 casts ~10s apart",
+"0:40, 0:50, 1:00 of each loop",
 "inv_misc_gem_amethyst_02",
 ""
 ],
@@ -1226,8 +1456,8 @@
 "Amethrax",
 "Ability",
 "Amethyst Expulsion",
-"Throws small crystals across the room and spawns another Unstable Amethyst.",
-"3s cast · end of each loop",
+"Throws crystals across the room and spawns another Unstable Amethyst.",
+"end of each loop",
 "spell_arcane_arcanetorrent",
 ""
 ],
@@ -1235,8 +1465,8 @@
 "Barrow Deeps",
 "Amethrax",
 "Everyone",
-"",
-"Clear the room before the pull. Stay behind the boss and move clockwise with the raid when an Unstable Amethyst spawns. Crystals stay, so kill it quickly.",
+"Amethyst Expulsion",
+"Move clockwise again, away from the new Amethyst.",
 "",
 "",
 ""
@@ -1246,7 +1476,7 @@
 "Amethrax",
 "Tank",
 "Crystal Breaker",
-"Tank 1 takes #1, the other tank taunts right away for #2, tank 1 taunts back for #3 with a cooldown. Keep your back to the wall and never let both tanks get hit.",
+"Tank 1 takes #1, the other tank taunts right away for #2, tank 1 taunts back for #3 with a cooldown. Never let both tanks get hit.",
 "",
 "",
 ""
@@ -1256,7 +1486,7 @@
 "Amethrax",
 "Tank",
 "Amethyst Attunement",
-"The active tank walks the boss away from each Unstable Amethyst, back mostly to a wall.",
+"Walk the boss away from each Unstable Amethyst, keeping your back mostly to a wall.",
 "",
 "",
 ""
@@ -1266,7 +1496,7 @@
 "Amethrax",
 "Healer",
 "Geode Pulse",
-"Top the raid before and during the two Pulses; spot heal the active tank on each Breaker.",
+"Top the raid before and during the two Pulses, and spot heal the active tank on each Breaker.",
 "",
 "",
 ""
@@ -1276,7 +1506,7 @@
 "Amethrax",
 "Melee",
 "Crystal Breaker",
-"Never stand in front: the cone hits everyone in it.",
+"The cone hits everyone in front: stay behind.",
 "",
 "",
 ""
@@ -1386,7 +1616,7 @@
 "Del'lynar Songwood",
 "Summary",
 "",
-"Dance fight. Two soak groups take Arcane Orbs in turns, stay away from the casting images, and run to the far side on Inexorable Advance. At 10% he stops time and leaves.",
+"Dance fight. The raid splits in two groups that take turns soaking Arcane Orbs, stays away from the casting images, and runs to the far side on Inexorable Advance. At 10% he stops time and leaves: that's the kill.",
 "",
 "spell_arcane_portaldalaran",
 ""
@@ -1396,7 +1626,37 @@
 "Del'lynar Songwood",
 "Setup",
 "",
-"2 tanks · 2 healers · 6 DPS, split into two groups of 1 tank, 1 healer, 3 DPS",
+"2 tanks · 2 healers · 6 DPS, in two groups of 1 tank, 1 healer, 3 DPS",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Del'lynar Songwood",
+"Everyone",
+"",
+"Know your group (1 or 2). Groups take turns: never soak two orbs in a row.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Del'lynar Songwood",
+"Ability",
+"Arcane Cascade",
+"Four Arcane Images (from the pull) channel a pulsing AoE for 24s, then each dashes to a random player and channels again.",
+"pull, every 24s",
+"spell_arcane_blast",
+""
+],
+[
+"Barrow Deeps",
+"Del'lynar Songwood",
+"Everyone",
+"Arcane Cascade",
+"Stay away from images while they channel.",
 "",
 "",
 ""
@@ -1406,7 +1666,7 @@
 "Del'lynar Songwood",
 "Ability",
 "Arcane Orb",
-"Flies at the current tank and hits the whole raid when it arrives, less for each player (up to 3) it passes through. Players hit get **Arcane Vulnerability** (+500% orb damage, 30s).",
+"Flies at the current tank and hits the whole raid on arrival, less for each player (up to 3) it passes through. Players hit get **Arcane Vulnerability** (+500% orb damage, 30s).",
 "",
 "spell_arcane_arcane04",
 ""
@@ -1414,11 +1674,21 @@
 [
 "Barrow Deeps",
 "Del'lynar Songwood",
-"Ability",
-"Arcane Cascade",
-"Four Arcane Images (from the pull) channel a pulsing AoE for 24s, then each dashes to a random player and channels again.",
-"every 24s",
-"spell_arcane_blast",
+"Everyone",
+"Arcane Orb",
+"On your group's orb: stand between that tank and the boss so the orb passes through you.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Del'lynar Songwood",
+"Everyone",
+"Arcane Orb",
+"On the other group's orb: stay out of its path.",
+"",
+"",
 ""
 ],
 [
@@ -1434,6 +1704,26 @@
 [
 "Barrow Deeps",
 "Del'lynar Songwood",
+"Everyone",
+"Inexorable Advance",
+"Run to the **opposite** side of the room.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Del'lynar Songwood",
+"Everyone",
+"Inexorable Advance",
+"Wait there for the images to dash to you, then come back to the centre.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Del'lynar Songwood",
 "Ability",
 "Runic Tempest",
 "A random player pulses heavy damage to themselves and everyone within 5 yards.",
@@ -1444,9 +1734,19 @@
 [
 "Barrow Deeps",
 "Del'lynar Songwood",
+"Everyone",
+"Runic Tempest",
+"If it's on you: walk 5+ yards from the group and use a defensive.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Del'lynar Songwood",
 "Ability",
 "Time Stop",
-"Stuns everyone for 12s, then he opens a portal and leaves. The kill.",
+"Stuns everyone for 12s, then he opens a portal and leaves.",
 "at 10%",
 "spell_nature_timestop",
 ""
@@ -1454,29 +1754,9 @@
 [
 "Barrow Deeps",
 "Del'lynar Songwood",
-"Everyone",
+"Tank",
 "Arcane Orb",
-"Your group soaks **every 2nd orb**; never soak two in a row. Stand between the orb's tank and the boss.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Del'lynar Songwood",
-"Everyone",
-"Inexorable Advance",
-"Run to the opposite side, wait for the images to dash there, then come back to the centre.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Del'lynar Songwood",
-"Everyone",
-"Runic Tempest",
-"Walk 5+ yards from the group and use a defensive.",
+"Swap after every orb. The orb's target steps a little away so their group can stand in between.",
 "",
 "",
 ""
@@ -1485,8 +1765,8 @@
 "Barrow Deeps",
 "Del'lynar Songwood",
 "Tank",
-"Arcane Orb",
-"Swap after every orb. The orb's target steps a little away so their group can stand in between. Move the boss away from the images about every 24s.",
+"Arcane Cascade",
+"Move the boss away from the images about every 24s, leaving room for both groups.",
 "",
 "",
 ""
@@ -1634,11 +1914,11 @@
 [
 "Barrow Deeps",
 "Ravus and Darlissa",
-"Ability",
-"Love Crazed",
-"If the bosses get near each other (or a charmed player reaches one): +50% attack speed and +300 physical damage.",
+"Everyone",
 "",
-"spell_shadow_unholyfrenzy",
+"Never stand within 30 yards of both bosses: you'd take two [Passion Nova]s.",
+"",
+"",
 ""
 ],
 [
@@ -1666,37 +1946,17 @@
 "Ravus and Darlissa",
 "Ability",
 "Out With a Bang",
-"Pink orb on 2 random players. After 6s it hits everyone within 15 yards and leaves a **Wicked Discharge** puddle (heavy damage over time) that stays.",
-"every ~30s · 6s fuse",
+"A pink orb on 2 random players. After 6s it hits everyone within 15 yards and leaves a **Wicked Discharge** puddle that stays all fight.",
+"every ~30s, 6s fuse",
 "spell_shadow_gathershadows",
 ""
 ],
 [
 "Barrow Deeps",
 "Ravus and Darlissa",
-"Ability",
-"Primal Attraction",
-"Each boss charms the furthest non-tank, who walks to that boss. Reaching it kills them and Love Crazes the boss. Drop them to 50% health to break it.",
-"every ~40s",
-"spell_shadow_charm",
-""
-],
-[
-"Barrow Deeps",
-"Ravus and Darlissa",
 "Everyone",
-"",
-"Never stand within 30 yards of both bosses (two Passion Novas).",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Ravus and Darlissa",
-"Everyone",
-"Primal Attraction",
-"Switch at once to the charmed player: crowd control and damage until they're at 50%. Then stop: remove slows and DoTs.",
+"Out With a Bang",
+"If it's on you: walk to the nearest wall, next to older puddles.",
 "",
 "",
 ""
@@ -1706,7 +1966,7 @@
 "Ravus and Darlissa",
 "Everyone",
 "Out With a Bang",
-"Drop it at the walls, next to older puddles, and keep the middle clear.",
+"Drop it there and walk back. Keep the middle clear.",
 "",
 "",
 ""
@@ -1714,9 +1974,49 @@
 [
 "Barrow Deeps",
 "Ravus and Darlissa",
+"Ability",
+"Primal Attraction",
+"Each boss charms the furthest non-tank, who walks to that boss. Reaching it kills them and Love Crazes the boss. Dropping them to 50% health breaks it.",
+"every ~40s",
+"spell_shadow_charm",
+""
+],
+[
+"Barrow Deeps",
+"Ravus and Darlissa",
+"Everyone",
+"Primal Attraction",
+"Switch to the charmed player straight away: crowd control and damage.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Ravus and Darlissa",
+"Everyone",
+"Primal Attraction",
+"Stop at 50% health, then remove slows and DoTs from them.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Ravus and Darlissa",
+"Ability",
+"Love Crazed",
+"If the bosses get near each other, or a charmed player reaches one: +50% attack speed and +300 physical damage.",
+"",
+"spell_shadow_unholyfrenzy",
+""
+],
+[
+"Barrow Deeps",
+"Ravus and Darlissa",
 "Tank",
 "",
-"Keep the bosses at opposite ends of the room. Defensives for Ravish.",
+"Keep the bosses at opposite ends of the room, and use defensives for [Ravish].",
 "",
 "",
 ""
@@ -1726,7 +2026,7 @@
 "Ravus and Darlissa",
 "Healer",
 "",
-"Top the raid before Passion Nova finishes. Spot heal both tanks on Ravish, with cooldowns for big hits.",
+"Top the raid before [Passion Nova] finishes, and spot heal both tanks on [Ravish].",
 "",
 "",
 ""
@@ -1736,7 +2036,7 @@
 "Ravus and Darlissa",
 "Melee",
 "Primal Attraction",
-"One melee stands on the far side of each boss to be the 'furthest' player and bait the charm.",
+"One melee stands on the far side of each boss to be the furthest player and bait the charm.",
 "",
 "",
 ""
@@ -1746,7 +2046,7 @@
 "Ravus and Darlissa",
 "Ranged",
 "",
-"Stay in the centre, in range of both sides, close to a wall you can drop Out With a Bang on.",
+"Stay in the centre, in range of both sides, near a wall for [Out With a Bang].",
 "",
 "",
 ""
@@ -1756,7 +2056,7 @@
 "Ravus and Darlissa",
 "Mage",
 "Primal Attraction",
-"Frost Nova or Polymorph roots the charmed player on the way in.",
+"Frost Nova or Polymorph the charmed player on the way in.",
 "",
 "",
 ""
@@ -1766,7 +2066,7 @@
 "Ravus and Darlissa",
 "Priest",
 "Primal Attraction",
-"Use Mind Blast to get them to 50%, not Shadow Word: Pain: DoTs keep ticking after the charm breaks.",
+"Mind Blast to get them to 50%, not Shadow Word: Pain: DoTs keep ticking after the charm breaks.",
 "",
 "",
 ""
@@ -1886,7 +2186,7 @@
 "Sonya Darkhallow",
 "Summary",
 "",
-"Four phases with three dark intermissions at 75, 50 and 25%. Tanks swap on every Shadow Strike; in the dark, group at the marker and step counter-clockwise out of each Shadow Barrage.",
+"Four phases with a dark 22-second intermission at 75, 50 and 25%. Tanks swap on every Shadow Strike. In the dark, the raid groups at a marker and steps counter-clockwise out of each Shadow Barrage.",
 "",
 "ability_rogue_shadowstrike",
 ""
@@ -1904,10 +2204,20 @@
 [
 "Barrow Deeps",
 "Sonya Darkhallow",
-"Info",
-"Phases",
-"P1 100–75% · intermission · P2 75–50% (1 Mark of the Raven) · intermission · P3 50–25% (2 marks) · intermission · P4 25–0% (Avatar of Vengeance). Each intermission lasts 22s. Intermission markers: Star, then Moon, then Cross.",
+"Everyone",
 "",
+"Never step on a Trap of Night, and walk Mark of the Raven beams away from other players.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Phase",
+"Phase 1",
+"Tank-focused: Forceful Kick, Shadow Strike and Fan of Knives.",
+"100–75%",
 "",
 ""
 ],
@@ -1926,7 +2236,7 @@
 "Sonya Darkhallow",
 "Ability",
 "Shadow Strike",
-"Shadow hit and DoT (every 2s); slows 25% and cuts armor by **95%** for 14s.",
+"Shadow hit and DoT; slows 25% and cuts armor by **95%** for 14s.",
 "every ~15s",
 "ability_rogue_shadowstrike",
 ""
@@ -1944,21 +2254,21 @@
 [
 "Barrow Deeps",
 "Sonya Darkhallow",
-"Ability",
-"Enveloping Shadows",
-"Starts each intermission: low damage over time and you can barely see.",
-"75%, 50%, 25% · 22s",
-"spell_shadow_twilight",
+"Everyone",
+"Fan of Knives",
+"Ranged and healers stay spread so it hits one player.",
+"",
+"",
 ""
 ],
 [
 "Barrow Deeps",
 "Sonya Darkhallow",
-"Ability",
-"Trap of Night",
-"Glowing rune traps placed in intermissions. Stepping in roots you and anyone near you for 6s.",
+"Phase",
+"Intermissions",
+"Enveloping Shadows (low damage, you can barely see), Trap of Night runes and 3 Shadow Barrages. Markers: Star, then Moon, then Cross.",
+"75%, 50%, 25% · 22s",
 "",
-"spell_shadow_nethercloak",
 ""
 ],
 [
@@ -1974,29 +2284,9 @@
 [
 "Barrow Deeps",
 "Sonya Darkhallow",
-"Ability",
-"Mark of the Raven",
-"A Guardian Effigy beams a random player; the beam follows them and pulses damage to anyone inside it.",
-"P2: 1 · P3–4: 2 · 15s",
-"spell_shadow_auraofdarkness",
-""
-],
-[
-"Barrow Deeps",
-"Sonya Darkhallow",
-"Ability",
-"Avatar of Vengeance",
-"Sonya is stunned 5s and hits harder for the rest of the fight. The Avatar add takes 99% less damage from Sonya, and its Spirits cast Shadow Spheres that ramp up until it dies.",
-"at 25%",
-"spell_shadow_shadowfury",
-""
-],
-[
-"Barrow Deeps",
-"Sonya Darkhallow",
 "Everyone",
-"",
-"Avoid Trap of Night, walk Mark of the Raven beams away from people, and find your own way out of each Barrage.",
+"Shadow Barrage",
+"Group at the marker on the room's edge.",
 "",
 "",
 ""
@@ -2006,7 +2296,87 @@
 "Sonya Darkhallow",
 "Everyone",
 "Shadow Barrage",
-"Group at the marker on the room's edge, step **counter-clockwise** out of each Barrage, then regroup to bait the next.",
+"When she blinks in, step **counter-clockwise** out of the area.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Everyone",
+"Shadow Barrage",
+"Regroup to bait the next one.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Ability",
+"Trap of Night",
+"Glowing rune traps. Stepping in roots you and anyone near you for 6s.",
+"intermissions",
+"spell_shadow_nethercloak",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Phase",
+"Phases 2 and 3",
+"Like phase 1, plus Mark of the Raven: one beam in phase 2, two in phase 3.",
+"75–25%",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Ability",
+"Mark of the Raven",
+"A Guardian Effigy beams a random player; the beam follows them and pulses damage to anyone inside.",
+"lasts 15s",
+"spell_shadow_auraofdarkness",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Everyone",
+"Mark of the Raven",
+"If it's on you, walk the beam away from everyone.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Phase",
+"Phase 4",
+"Two beams, plus the Avatar of Vengeance.",
+"25–0%",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Ability",
+"Avatar of Vengeance",
+"Sonya is stunned 5s and hits harder for the rest of the fight. The Avatar takes 99% less damage from Sonya, and its Spirits cast Shadow Spheres that ramp up until it dies.",
+"at 25%",
+"spell_shadow_shadowfury",
+""
+],
+[
+"Barrow Deeps",
+"Sonya Darkhallow",
+"Everyone",
+"Avatar of Vengeance",
+"Kill the Avatar first, with your cooldowns.",
 "",
 "",
 ""
@@ -2016,7 +2386,7 @@
 "Sonya Darkhallow",
 "Tank",
 "Shadow Strike",
-"Taunt the moment Shadow Strike lands on the other tank; at -95% armor they won't survive her melee.",
+"Taunt the moment it lands on the other tank: at -95% armor they won't survive her melee.",
 "",
 "",
 ""
@@ -2046,7 +2416,7 @@
 "Sonya Darkhallow",
 "Healer",
 "",
-"Spot heal Fan of Knives targets; in phase 4 focus the Shadow Sphere targets.",
+"Spot heal [Fan of Knives] targets; in phase 4 focus the Shadow Sphere targets.",
 "",
 "",
 ""
@@ -2066,7 +2436,7 @@
 "Sonya Darkhallow",
 "Ranged",
 "",
-"Spread for Fan of Knives. Save cooldowns for the Avatar and kill it as fast as you can.",
+"Spread for [Fan of Knives], and save cooldowns for the Avatar.",
 "",
 "",
 ""
@@ -2076,7 +2446,7 @@
 "Sonya Darkhallow",
 "Priest, Paladin, Shaman, Druid",
 "",
-"Umbrinoth: after the kill, someone has to resurrect Sonya's body to open his door.",
+"For Umbrinoth: after the kill, resurrect Sonya's body to open his door.",
 "",
 "",
 ""
@@ -2146,7 +2516,7 @@
 "Umbrinoth",
 "Summary",
 "",
-"Optional hidden boss (resurrect Sonya's body to open his door). Share every Infernal Slash between two soak groups, run out with your mark, kill the portal demons, and beat the berserk at about 8:30.",
+"Optional hidden boss: resurrect Sonya's body to open his door. Share every Infernal Slash between two soak groups, run out with your mark, kill the portal demons, and beat the berserk at about 8:30.",
 "",
 "spell_shadow_summoninfernal",
 ""
@@ -2156,7 +2526,17 @@
 "Umbrinoth",
 "Setup",
 "",
-"2 tanks · 2 healers · 6 DPS, split into a melee and a ranged soak group",
+"2 tanks · 2 healers · 6 DPS, in a melee and a ranged soak group",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Everyone",
+"",
+"Save Goblin Sapper Charges, dynamite and big cooldowns for the last 20%.",
 "",
 "",
 ""
@@ -2167,8 +2547,48 @@
 "Ability",
 "Infernal Slash",
 "Big Fire hit split between everyone in front of him. Each hit adds +50% damage taken from the next Slash for 20s.",
-"every ~20s",
+"0:10, every ~20s",
 "spell_fire_incinerate",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Everyone",
+"Infernal Slash",
+"Soak in turns: your group steps in front right after each [Rain of Chaos]. Never let the tank take it alone.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Ability",
+"Marks of the Legion",
+"**Mark of Doom** on one player (kills them after 10s unless dispelled; the dispel hits everyone within 3 yards hard) and **Mark of Chaos** on another (Legion Flames under them, then an Infernal spawns there).",
+"0:10, every ~40s",
+"spell_shadow_auraofdarkness",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Everyone",
+"Marks of the Legion",
+"If you're marked, leave the group straight away.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Everyone",
+"Marks of the Legion",
+"Mark of Doom: wait alone for the dispel. Mark of Chaos: drop the flames away from everyone.",
+"",
+"",
 ""
 ],
 [
@@ -2177,28 +2597,28 @@
 "Ability",
 "Rain of Chaos",
 "Fire damage in an area every 0.5s for 6s. More than half of all damage taken.",
-"every ~30s",
+"0:30, every ~30s",
 "spell_fire_rainoffire",
 ""
 ],
 [
 "Barrow Deeps",
 "Umbrinoth",
-"Ability",
-"Mark of Doom",
-"Kills its target after 10s unless dispelled. When dispelled it hits everyone within 3 yards for ~18k Shadow.",
-"every ~40s",
-"spell_shadow_auraofdarkness",
+"Everyone",
+"Rain of Chaos",
+"Move out of it.",
+"",
+"",
 ""
 ],
 [
 "Barrow Deeps",
 "Umbrinoth",
-"Ability",
-"Mark of Chaos",
-"Legion Flames under the target for 10s, then an Infernal spawns there (Hellfire aura, 10 yards).",
-"every ~40s",
-"spell_shadow_summoninfernal",
+"Phase",
+"Portals",
+"At 80% Fel Imps, 60% an Enraged Felguard, 40% Felhunters.",
+"80 / 60 / 40%",
+"",
 ""
 ],
 [
@@ -2206,9 +2626,29 @@
 "Umbrinoth",
 "Ability",
 "Nether Tear",
-"A demon portal: Fel Imps (80%), Enraged Felguard (60%), Felhunters (40%), all three (20%). Imps blink with Phase Explosion; the Felguard heals on every hit.",
+"Opens a demon portal. Imps blink with Phase Explosion; the Felguard heals itself on every hit.",
 "80 / 60 / 40 / 20%",
 "spell_shadow_summonfelguard",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Everyone",
+"Nether Tear",
+"Kill the imps fast, chain-stun the Felguard, then the Felhunters.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Phase",
+"Last 20%",
+"All three portals at once, Might of the Legion and Cave In.",
+"20%",
+"",
 ""
 ],
 [
@@ -2227,7 +2667,7 @@
 "Ability",
 "Cave In",
 "Stuns the raid for 2s.",
-"4s cast · after the 20% portal",
+"4s cast after the 20% portal",
 "spell_nature_earthquake",
 ""
 ],
@@ -2247,45 +2687,15 @@
 "Ability",
 "Fiery Remains",
 "On death, burns everyone within 15 yards.",
-"",
+"on death",
 "spell_fire_immolation",
 ""
 ],
 [
 "Barrow Deeps",
 "Umbrinoth",
-"Everyone",
-"Infernal Slash",
-"Soak in turns: your group steps in right after each Rain of Chaos. Never let the tank take it alone.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Umbrinoth",
-"Everyone",
-"Mark of Doom",
-"Leave the group straight away so it can be dispelled safely.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Umbrinoth",
-"Everyone",
-"Nether Tear",
-"Kill the imps fast, chain-stun the Felguard, then the Felhunters. Save cooldowns for the last 20%.",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Umbrinoth",
 "Tank",
-"Mark of Chaos",
+"Marks of the Legion",
 "Hold him on a marker and move to a fresh one whenever Legion Flames cover your spot. Save cooldowns for 20%.",
 "",
 "",
@@ -2295,8 +2705,18 @@
 "Barrow Deeps",
 "Umbrinoth",
 "Healer",
-"Mark of Doom",
-"Dispel once the target is alone. Prioritise healing Rain of Chaos and top everyone before Cave In.",
+"Marks of the Legion",
+"Dispel Mark of Doom once its target is alone.",
+"",
+"",
+""
+],
+[
+"Barrow Deeps",
+"Umbrinoth",
+"Healer",
+"",
+"Prioritise healing [Rain of Chaos] and top everyone before [Cave In].",
 "",
 "",
 ""
@@ -2306,7 +2726,7 @@
 "Umbrinoth",
 "Paladin",
 "Nether Tear",
-"Holy Wrath on the imps.",
+"Holy Wrath on the imps, Hammer of Justice in the Felguard stun rotation.",
 "",
 "",
 ""
@@ -2324,19 +2744,9 @@
 [
 "Barrow Deeps",
 "Umbrinoth",
-"Warrior, Rogue, Paladin",
+"Warrior, Rogue",
 "Nether Tear",
-"Take turns stunning the Felguard: {Rogue: Kidney Shot, Gouge.}{Warrior: Concussion Blow, Intimidating Shout.}{Paladin: Hammer of Justice.}",
-"",
-"",
-""
-],
-[
-"Barrow Deeps",
-"Umbrinoth",
-"Everyone",
-"Might of the Legion",
-"Goblin Sapper Charges, dynamite and big cooldowns go in the last 20%.",
+"Take turns stunning the Felguard: {Rogue: Kidney Shot, then Gouge.}{Warrior: Concussion Blow, then Intimidating Shout.}",
 "",
 "",
 ""
@@ -2356,7 +2766,7 @@
 "Umbrinoth",
 "Bring",
 "Goblin Sapper Charge",
-"Engineers, for the 20% portal.",
+"Engineers, for the last 20%.",
 "",
 "",
 ""

@@ -148,14 +148,20 @@ When two pages could look different, pick the **more compact** option or the one
 - **Mobile:** test at 390px wide. Grids switch to named `grid-template-areas`; labels come from `data-label`
   via `::before`. Breakpoints in use: 900px (table rows stack), 560px and 520px (phone tweaks). Nothing may spill
   out of its box: on Craft or Buy at ≤520px the AH box gets the full width and craft cost goes on the line under it.
-- **Raid Strategy:** all content comes from the sheet (see Data); a new raid is only new rows, no new page or
-  folder. Each boss is a folded `craft-group` (summary line, Raid/Info lines, "Bring" pills linking to Craft or
-  Buy `?q=`, map images, "What you do", Abilities with an amber timer pill and the tips tied to each ability, Loot
-  folded). The toolbar has search, then the `spec-pick` with **Show all** first. A tip only shows for the spec it's
-  for; with Show all every tip shows with a tag (16px round icon, class-colour ring for classes). Tips for a class
-  get a 4px class-colour left border, role tips `--accent`, Everyone tips none. The picked spec is shared with Raid
-  Consumables (`raid-consumables:spec:v1`, same `role/spec` slugs), so keep the spec list in `raids/app.js` (`ROLES`)
-  in step with the sheet's spec sections.
+- **Raid Strategy:** all content comes from its own sheet (see Data); a new raid is only new rows, no new page or
+  folder. A raid page shows **one boss at a time**: boss tabs (icon, number, name; they wrap on desktop and scroll
+  sideways on phones), then one boss card with a prev/next pager. The card has two columns (one on ≤900px):
+  - **left:** "Overview" (the summary in larger text, the Everyone tips with no ability as bullets, Info lines,
+    maps), then "Timeline": abilities and `Phase` rows in sheet order on a rail, the timer in an amber gutter on the
+    left, each ability's Everyone tips as **numbered steps** on a subtle box (the order matters: "run first, then
+    cast");
+  - **right:** "What you do": the role/class/spec tips, grouped under a heading per audience (roles, then classes,
+    then specs; class headings get the class-colour ring), each bullet starting with its ability (icon + bold) unless
+    the text already does; then Bring (links to Craft or Buy `?q=`) and a folded Loot list.
+  The toolbar is only the `spec-pick`, **Show all specs** first; no search box. A tip only shows for the spec it's
+  for; `{Class: ...}` parts show with a tag in Show all. Keep the padding generous and the pills few: one tag per
+  inline class part, no pill per tip. The picked spec is shared with Raid Consumables (`raid-consumables:spec:v1`,
+  same `role/spec` slugs), so keep the spec list in `raids/app.js` (`ROLES`) in step with the sheet's spec sections.
 - **Hover popovers:** show on hover only for `(hover: hover) and (pointer: fine)`. On touch, tap toggles, tapping
   outside, × or Escape closes. A click never pins a popover on a mouse device.
 
@@ -183,13 +189,19 @@ Raid-Helper, the armory and Recipe Registry where used.
 - The list itself lives in the guild's Google Sheet (tabs "Guild List" and "Guild Items"; `consumables/snapshot.json`
   is the fallback copy, refresh it when the sheet changes a lot). Guild Items columns: Item, Item ID, Icon, Max stack,
   How to get, Get it link. Run the Recipes workflow after adding items so their craft and vendor data exist.
-- **Raid Strategy tab** (same sheet; `raids/snapshot.json` is the fallback copy): columns
-  `Raid | Boss | For | Name | Text | Timer | Icon | Link`, one row per line on the page, in page order.
-  `For` is `Summary`, `Setup`, `Info` (Name = label), `Ability` (Name, Text, Timer, Icon), `Bring` (Name = item),
-  `Loot` (Name = item, Text = slot), `Map` (Link = image URL), or who a tip is for: `Everyone`, a role (`Tank`,
-  `Healer`, `Melee`, `Ranged`, `Caster`, `DPS`), a class or a spec (`Frost Mage`, `Holy Paladin`), comma-separated.
-  A tip's Name ties it to that ability. Text takes `**bold**` and `{Mage, Priest: text only they see}`.
-  Rows with an empty Boss describe the raid. Refresh the snapshot when the tab changes a lot.
+- **Raid Strategy sheet:** its own Google Sheet, "Monkey Madness – Raid Strategy"
+  (`1FwVh9j8PWwiG8cZ_4NBjiuDdI6CYLdu4bg3vco3z4Cc`, `CONFIG.sheetId` in `raids/app.js`), tab "Raid Strategy", shared
+  "anyone with the link can view" so the page can read it; `raids/snapshot.json` is the fallback copy. Item icons for
+  Bring lines still come from the guild sheet's Guild Items tab (`CONFIG.itemsSheetId`). All cells are formatted as
+  plain text so timers like `4:00` or `20%` stay as typed. Columns `Raid | Boss | For | Name | Text | Timer | Icon |
+  Link`, one row per line on the page, in page order.
+  `For` is `Summary`, `Setup`, `Info` (Name = label), `Ability` (Name, Text, Timer, Icon), `Phase` (Name, Text,
+  Timer: a divider in the timeline), `Bring` (Name = item), `Loot` (Name = item, Text = slot), `Map` (Link = image
+  URL), or who a tip is for: `Everyone`, a role (`Tank`, `Healer`, `Melee`, `Ranged`, `Caster`, `DPS`), a class or a
+  spec (`Frost Mage`, `Holy Paladin`), comma-separated. A tip's Name ties it to that ability: an `Everyone` tip with
+  a Name is a numbered step under that ability in the timeline; other tips go in "What you do". Text takes
+  `**bold**`, `[Ability name]` (shows that ability's icon) and `{Mage, Priest: text only they see}`.
+  Rows with an empty Boss describe the raid. Refresh the snapshot when the sheet changes a lot.
 - **List content:** every spec's Mandatory tier includes its class reagents: 2 stacks of the ones used every raid
   (Arcane Powder, Sacred Candle, Wild Thornroot, Symbol of Kings, Flash Powder), 1 stack of rarely used ones (combat
   res seeds, Ankh, Symbol of Divinity, portal runes, Blinding Powder). Hunters carry ammo, Warlocks Soul Shards.
