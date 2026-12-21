@@ -98,6 +98,12 @@
     var desc = plain(e.description);
     var cta = e.url ? '<a class="raid-cta" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + (closed ? "View in Discord" : "Sign up in Discord") + ' ↗</a>' : "";
     var extras = '<a class="raid-sub" href="' + esc(consumables.href) + '">' + esc(consumables.label) + ' →</a>';
+    // Raid-Helper's own web pages for the event; both open without logging in.
+    if (e.id) {
+      var rh = encodeURIComponent(e.id);
+      extras += '<a class="raid-sub" href="https://raid-helper.xyz/event/' + rh + '" target="_blank" rel="noopener" title="Who signed up, by role and class, on Raid-Helper">Roster ↗</a>' +
+        '<a class="raid-sub" href="https://raid-helper.xyz/raidplan/' + rh + '" target="_blank" rel="noopener" title="Group setup, buffs and cooldowns on Raid-Helper">Raid plan ↗</a>';
+    }
     if (e.softres) extras += '<a class="raid-sub" href="https://softres.it/raid/' + encodeURIComponent(e.softres) + '" target="_blank" rel="noopener">Soft reserve ↗</a>';
     var links = cta + '<span class="raid-subs">' + extras + '</span>';
 
