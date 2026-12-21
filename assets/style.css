@@ -278,8 +278,8 @@ h1 .role-ico { width: 36px; height: 36px; border-radius: 6px; border: 1px solid 
 }
 /* Tiers and the groups inside them fold; a folded block still shows its "ticked / total" count */
 details.tier { scroll-margin-top: calc(var(--topbar-h, 56px) + 16px); }
-details.tier > summary, details.sub > summary { list-style: none; cursor: pointer; }
-details.tier > summary::-webkit-details-marker, details.sub > summary::-webkit-details-marker { display: none; }
+details.tier > summary { list-style: none; cursor: pointer; }
+details.tier > summary::-webkit-details-marker { display: none; }
 .fold-chev {
   width: 8px; height: 8px; flex: none; margin: 0 3px 0 1px; opacity: .75;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease;
@@ -287,35 +287,25 @@ details.tier > summary::-webkit-details-marker, details.sub > summary::-webkit-d
 details[open] > summary .fold-chev { transform: rotate(45deg) translate(-2px, -1px); }
 details.tier:not([open]) > summary h3 { margin-bottom: 0; }
 details.tier > summary:hover h3 { filter: brightness(.97); }
-.tier-count.done::after, .sub-count.done::after { content: " ✓"; }
-.tier-count.done, .sub-count.done { color: var(--done); }
-/* Groups hang off a rail on the left (class colour for the spec group), so it's clear where each one starts and ends */
-details.sub {
+.tier-count.done::after { content: " ✓"; }
+.tier-count.done { color: var(--done); }
+/* Inside a tier, items are grouped by who they're for under a small label (not clickable; only tiers fold).
+   Each group hangs off a rail on the left (class colour for the spec group), so it's clear where it starts and ends. */
+.sub {
   margin: 0 0 12px 8px; padding-left: 12px;
   border-left: 2px solid color-mix(in srgb, var(--c, var(--text-3)) 55%, transparent);
 }
-details.sub:not([open]) { margin-bottom: 6px; }
-details.sub > summary.sub-head {
-  display: flex; align-items: center; gap: 7px; padding: 3px 4px 7px 0;
+.sub-head {
+  display: flex; align-items: center; gap: 7px; padding: 2px 4px 6px 0;
   font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2);
 }
-details.sub:not([open]) > summary.sub-head { padding-bottom: 3px; }
-details.sub > summary.sub-head:hover { color: var(--text); }
-.sub-head .fold-chev { width: 6px; height: 6px; border-width: 0 1.5px 1.5px 0; }
 .sub-ico {
   width: 18px; height: 18px; flex: none; border-radius: 50%;
   box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c, var(--line-strong)) 75%, transparent);
 }
-/* Progress right after the label: a small bar and "ticked / total"; green with a ✓ when the group is done */
-.sub-count {
-  display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; padding: 2px 8px; border-radius: 999px;
-  background: var(--bg-hover); border: 1px solid var(--line);
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; color: var(--text-2);
-}
+/* The progress pill (tier headers): a small bar and "ticked / total" */
 .sub-bar { width: 34px; height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .sub-bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; transition: width .25s ease; }
-.sub-count.done { background: var(--done-soft); border-color: color-mix(in srgb, var(--done) 35%, transparent); }
-.sub-count.done .sub-bar i { background: var(--done); }
 .tier-name { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; }
 .tier .hint { font-weight: 500; font-size: 13px; opacity: .85; flex: 1; }
 /* Tier progress: a pill right after the tier name, bar in the tier colour; green with a ✓ when the tier is done */

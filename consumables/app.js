@@ -577,8 +577,8 @@
   }
 
   /**
-   * The spec list: one collapsible block per tier, and inside it one collapsible group per audience
-   * (spec, role, raid). Folded blocks still show how many of their items are ticked. No "tick all" box.
+   * The spec list: one collapsible block per tier (its header shows how many items are ticked; no "tick all" box),
+   * and inside it the items grouped by audience (spec, role, raid) under small labels. Only the tiers fold.
    */
   function listHtml(groups) {
     const folded = new Set(store.get(CONFIG.keys.folded, []));
@@ -590,11 +590,10 @@
       return `<details class="tier tier-${tid}" id="tier-${tid}" data-fold="${tid}"${folded.has(tid) ? "" : " open"}>
         <summary><h3>${chev}<span class="tier-name">${esc(t)}</span><span class="tier-count" data-tier-count title="Ticked in this tier"><span class="sub-bar" aria-hidden="true"><i></i></span><b></b></span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span></h3></summary>
         ${subs.map(({ g, items }) => {
-          const fid = `${tid}/${g.key}`;
-          return `<details class="sub sub-${g.key}" data-fold="${fid}"${folded.has(fid) ? "" : " open"}${g.color ? ` style="--c:${g.color}"` : ""}>
-            <summary class="sub-head">${chev}<span class="sub-label">${esc(g.label)}</span><img class="sub-ico" src="${esc(g.icon)}" alt="" ${imgFallback}><span class="sub-count" data-sub-count title="Ticked in this group"><span class="sub-bar" aria-hidden="true"><i></i></span><b></b></span></summary>
+          return `<div class="sub sub-${g.key}"${g.color ? ` style="--c:${g.color}"` : ""}>
+            <div class="sub-head"><span class="sub-label">${esc(g.label)}</span><img class="sub-ico" src="${esc(g.icon)}" alt="" ${imgFallback}></div>
             <ul class="items">${items.map(itemHtml).join("")}</ul>
-          </details>`;
+          </div>`;
         }).join("")}
       </details>`;
     }).join("");
@@ -763,9 +762,9 @@
       const all = $$(".item", sec), done = all.filter((li) => li.classList.contains("checked"));
       const el = $("[data-count]", sec);
       if (el) { el.textContent = all.length ? `${done.length} / ${all.length} packed` : ""; el.classList.toggle("done", all.length > 0 && done.length === all.length); }
-      for (const block of $$(".tier, .sub", sec)) {
+      for (const block of $$(".tier", sec)) {
         const ti = $$(".item", block), td = ti.filter((li) => li.classList.contains("checked"));
-        const tc = $(":scope > summary [data-tier-count], :scope > summary [data-sub-count]", block);
+        const tc = $(":scope > summary [data-tier-count]", block);
         if (tc) {
           const text = `${td.length} / ${ti.length}`;
           const b = $("b", tc), bar = $(".sub-bar i", tc);

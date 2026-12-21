@@ -100,14 +100,12 @@ When two pages could look different, pick the **more compact** option or the one
   are grouped by who they're for, in this order: the spec, "All <role>", "Everyone in the raid", then Engineers
   (only when "I have Engineering" is ticked). Each group has a small uppercase label with its icon on the
   **right** of the label (spec icon with a class-colour ring, role icon, the raid icon `spell_holy_prayerofhealing`,
-  `trade_engineering`), then its progress **right after the icon**: a pill with a small bar and "ticked / total"
-  (green with a ✓ when done). Each group hangs off a 2px rail on its left (class colour for the spec group,
-  muted for the others) and is indented under its tier, so it's clear where a group starts and ends. Rows carry no
-  extra spec marker; the group label says it once.
-- **Collapsible blocks:** tiers and the groups inside them are `<details data-fold>` and remember being folded
-  (`localStorage`). Both show progress the same way, as a pill right after the name (tier: right after the tier
-  name, before its hint; group: right after its icon) with a small bar and "ticked / total"; the tier's bar is in
-  the tier colour. It's green with a ✓ when all are ticked, and stays visible when folded.
+  `trade_engineering`). The labels are plain text, **not** clickable or collapsible, and carry no count. Each
+  group hangs off a 2px rail on its left (class colour for the spec group, muted for the others) and is indented
+  under its tier, so it's clear where a group starts and ends. Rows carry no extra spec marker; the label says it once.
+- **Collapsible tiers:** only the tiers fold (`<details data-fold>`, remembered in `localStorage`); groups inside a
+  tier never fold on their own. A tier header shows progress as a pill right after the tier name, before its hint:
+  a small bar in the tier colour and "ticked / total", green with a ✓ when all are ticked, visible when folded.
   There is **no** "tick everything in this block" checkbox.
 - **No left sidebars or outliners.** Navigation is the top bar, breadcrumbs and in-page controls.
 - **Dropdowns with icons:** a native `<select>` can't show images, so pickers whose options have icons (the spec
