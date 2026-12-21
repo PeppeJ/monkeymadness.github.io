@@ -37,10 +37,13 @@ window.MMCraft = (() => {
     // A few of those also drop from mobs but are on every reagent, poison or food vendor all the same.
     const trustedVendor = (id) => { const s = item(id).src || []; return s.includes(5) && (ALWAYS_SOLD.has(+id) || ![2, 17, 19, 23].some((x) => s.includes(x))); };
 
-    /** Cheapest way to get one of a reagent: AH, vendor, or (if neither) crafting it. */
+    /**
+     * How to get one of a reagent: anything every vendor sells always counts as Vendor (a dependable price, even if
+     * a few AH listings undercut it), otherwise the AH, a limited-stock vendor, or (if none) crafting it.
+     */
     function unitCost(id, depth = 0) {
       const ah = ahPrice(id), vendor = vendorPrice(id);
-      if (vendor && trustedVendor(id) && (!ah || vendor <= ah)) return { value: vendor, how: "Vendor" };
+      if (vendor && trustedVendor(id)) return { value: vendor, how: "Vendor" };
       if (ah) return { value: ah, how: "AH" };
       if (vendor) return { value: vendor, how: "Vendor" }; // limited-stock vendor, only when the AH has none
       const sp = item(id).sp?.[0];

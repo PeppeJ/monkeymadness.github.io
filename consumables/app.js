@@ -289,12 +289,15 @@
   }
 
   /** Cheapest listed alternative for an item row: { alt, value } or null. */
-  /** What buying one costs: the AH price, or a reagent vendor's when that's cheaper (or the AH has none). */
+  /**
+   * What buying one costs. Anything every vendor sells (reagents, seeds, runes) is always shown and counted at the
+   * vendor price, even when a few AH listings undercut it by a copper or two; the AH price goes in the tooltip.
+   */
   function buyPrice(a) {
     if (!a.id) return null;
     const ah = prices.map.get(a.id) || null;
     const vendor = craftCalc && craftCalc.trustedVendor(a.id) ? craftCalc.vendorPrice(a.id) : 0;
-    if (vendor && (!ah || vendor <= ah.value)) return { value: vendor, qty: 0, vendor: true };
+    if (vendor) return { value: vendor, qty: 0, vendor: true, ah: ah?.value || 0 };
     return ah;
   }
 
@@ -405,7 +408,7 @@
       const ahWin = compared && win?.o === o && win.how === "ah";
       const crWin = compared && win?.o === o && win.how === "craft";
       if (p?.vendor) {
-        const vTitle = `${a.name} from a reagent vendor: ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}. Opens Wowhead's list of vendors.`;
+        const vTitle = `${a.name} from a vendor: ${moneyText(p.value * n)}${n > 1 ? ` for ${n} (${moneyText(p.value)} each)` : ""}.${p.ah ? ` Auction house right now: ${moneyText(p.ah * n)}.` : ""} Opens Wowhead's list of vendors.`;
         return `<span class="pt-k" title="${esc(multi ? `${a.name} from a vendor` : "Vendor")}">${imgIcon(multi ? a.icon : AH_ICON)}</span>
           <a class="pt-v${ahWin ? " win" : ""}" href="${CONFIG.wowhead(a.id)}#sold-by" target="_blank" rel="noopener" title="${esc(vTitle)}">${moneyHtml(p.value * n)}</a>
           <span class="pt-x">${MMCraft.srcTag("Vendor", "Sold by vendors in every city")}${o.chip ? craftChipHtml(it, o, n, crWin) : ""}</span>`;

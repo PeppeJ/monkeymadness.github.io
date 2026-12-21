@@ -83,9 +83,9 @@ When two pages could look different, pick the **more compact** option or the one
     need for the listed quantity, where it's cheapest (AH, vendor, crafted) and its cost, then the total and how
     much less that is than buying), then **Guild crafters** (class-colour bar, skill, **Copy /w** button) and
     "See on Professions →". With no known crafter it shows the "No guild crafter" pill and links to Craft or Buy.
-  - **Vendor items** (reagents): when a vendor sells it for less than the AH (or the AH has none), the line
-    shows the vendor price instead, with a `VENDOR` source pill in the chip column; the amount links to
-    Wowhead's "Sold by" tab. Vendor prices come from `recipes.json` via `MMCraft` (`trustedVendor`, `vendorPrice`);
+  - **Vendor items** (reagents, seeds, runes, vials): anything every vendor sells **always** shows the vendor price
+    with a `VENDOR` source pill in the chip column, and is counted at that price in totals and craft costs, even
+    when a few AH listings undercut it; the AH price goes in the tooltip. The amount links to Wowhead's "Sold by" tab. Vendor prices come from `recipes.json` via `MMCraft` (`trustedVendor`, `vendorPrice`);
     bundle-priced items (Symbol of Kings, 20 for 30s) are divided in `scripts/build-recipes.mjs` (`VENDOR_BUNDLE`).
     An item Wowhead also lists as a drop only counts as a vendor item when it's in `ALWAYS_SOLD` in
     `assets/craft-cost.js` (sold in unlimited supply anyway: Flash Powder, Refreshing Spring Water, Morning Glory Dew).

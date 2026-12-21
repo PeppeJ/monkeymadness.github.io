@@ -109,7 +109,7 @@
     else if (it.src?.includes(2)) how = "Drop";
     else if (it.src?.includes(4)) how = "Quest";
     // Same rule as reagents: a vendor price counts when the recipe is a plain vendor recipe, or when the AH has none.
-    const value = vendor && (trustedVendor(recipeId) || !ah) && (!ah || vendor <= ah) ? vendor : ah;
+    const value = vendor && (trustedVendor(recipeId) || !ah) ? vendor : ah; // a plain vendor recipe always counts at its vendor price
     return { id: recipeId, name: it.n, icon: it.i, q: it.q, how, value, vendor, ah, skill: it.rr };
   }
 
