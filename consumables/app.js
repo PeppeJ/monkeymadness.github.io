@@ -585,7 +585,7 @@
 
   /**
    * The spec list: one collapsible block per tier (its header shows how many items are ticked; no "tick all" box),
-   * and inside it the items grouped by audience (spec, role, raid), each on its own rail, with no labels. Only the tiers fold.
+   * and inside it the items grouped by audience (spec, role, raid), shown as one unified list (no labels, no rails). Only the tiers fold.
    */
   function listHtml(groups) {
     const folded = new Set(store.get(CONFIG.keys.folded, []));
@@ -597,7 +597,7 @@
       return `<details class="tier tier-${tid}" id="tier-${tid}" data-fold="${tid}"${folded.has(tid) ? "" : " open"}>
         <summary><h3>${chev}<span class="tier-name">${esc(t)}</span><span class="tier-count" data-tier-count title="Ticked in this tier"><span class="sub-bar" aria-hidden="true"><i></i></span><b></b></span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span></h3></summary>
         ${subs.map(({ g, items }) => {
-          return `<div class="sub sub-${g.key}" role="group" aria-label="${esc(g.label)}"${g.color ? ` style="--c:${g.color}"` : ""}>
+          return `<div class="sub sub-${g.key}" role="group" aria-label="${esc(g.label)}">
             <ul class="items">${items.map(itemHtml).join("")}</ul>
           </div>`;
         }).join("")}

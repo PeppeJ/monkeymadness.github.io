@@ -104,10 +104,9 @@ When two pages could look different, pick the **more compact** option or the one
 - **Spec list (Raid Consumables):** one list, never a separate raid-wide block at the bottom. Tiers are
   **Mandatory, Recommended, Extra** (the sheet may still say "Minimum"; the code maps it). Inside each tier the items
   are grouped by who they're for, in this order: the spec, "All <role>", "Everyone in the raid", then Engineers
-  (only when "I have Engineering" is ticked). Groups have **no** labels or headers (no "spec", "All <role>" or
-  "Everyone" sub-headers). Each group hangs off a 2px rail on its left (class colour for the spec group, muted for
-  the others) and is indented under its tier, so it's clear where a group starts and ends. Rows carry no extra
-  spec marker.
+  (only when "I have Engineering" is ticked). The tier still reads as **one unified list**: no labels or
+  headers (no "spec", "All <role>" or "Everyone" sub-headers), no coloured rails, no indent, and the same 6px gap
+  between groups as between rows. Rows carry no extra spec marker.
 - **Collapsible tiers:** only the tiers fold (`<details data-fold>`, remembered in `localStorage`); groups inside a
   tier never fold on their own. A tier header shows progress as a pill right after the tier name, before its hint:
   a small bar in the tier colour and "ticked / total", green with a ✓ when all are ticked, visible when folded.
