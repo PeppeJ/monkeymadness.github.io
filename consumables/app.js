@@ -591,8 +591,8 @@
         <summary><h3>${chev}<span class="tier-name">${esc(t)}</span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span><span class="tier-count" data-tier-count></span></h3></summary>
         ${subs.map(({ g, items }) => {
           const fid = `${tid}/${g.key}`;
-          return `<details class="sub sub-${g.key}" data-fold="${fid}"${folded.has(fid) ? "" : " open"}>
-            <summary class="sub-head">${chev}<span class="sub-label">${esc(g.label)}</span><img class="sub-ico" src="${esc(g.icon)}" alt="" ${g.color ? `style="--c:${g.color}"` : ""} ${imgFallback}><span class="sub-count" data-sub-count></span></summary>
+          return `<details class="sub sub-${g.key}" data-fold="${fid}"${folded.has(fid) ? "" : " open"}${g.color ? ` style="--c:${g.color}"` : ""}>
+            <summary class="sub-head">${chev}<span class="sub-label">${esc(g.label)}</span><img class="sub-ico" src="${esc(g.icon)}" alt="" ${imgFallback}><span class="sub-count" data-sub-count title="Ticked in this group"><span class="sub-bar" aria-hidden="true"><i></i></span><b></b></span></summary>
             <ul class="items">${items.map(itemHtml).join("")}</ul>
           </details>`;
         }).join("")}
@@ -766,7 +766,13 @@
       for (const block of $$(".tier, .sub", sec)) {
         const ti = $$(".item", block), td = ti.filter((li) => li.classList.contains("checked"));
         const tc = $(":scope > summary [data-tier-count], :scope > summary [data-sub-count]", block);
-        if (tc) { tc.textContent = `${td.length} / ${ti.length}`; tc.classList.toggle("done", ti.length > 0 && td.length === ti.length); }
+        if (tc) {
+          const text = `${td.length} / ${ti.length}`;
+          const b = $("b", tc), bar = $(".sub-bar i", tc);
+          if (b) b.textContent = text; else tc.textContent = text;
+          if (bar) bar.style.width = ti.length ? `${(td.length / ti.length) * 100}%` : "0";
+          tc.classList.toggle("done", ti.length > 0 && td.length === ti.length);
+        }
       }
     }
     const prog = $("[data-progress]");

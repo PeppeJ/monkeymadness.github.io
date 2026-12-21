@@ -100,8 +100,10 @@ When two pages could look different, pick the **more compact** option or the one
   are grouped by who they're for, in this order: the spec, "All <role>", "Everyone in the raid", then Engineers
   (only when "I have Engineering" is ticked). Each group has a small uppercase label with its icon on the
   **right** of the label (spec icon with a class-colour ring, role icon, the raid icon `spell_holy_prayerofhealing`,
-  `trade_engineering`), and a "ticked / total" count at the far right. Rows carry no extra spec marker; the group
-  label says it once.
+  `trade_engineering`), then its progress **right after the icon**: a pill with a small bar and "ticked / total"
+  (green with a ✓ when done). Each group hangs off a 2px rail on its left (class colour for the spec group,
+  muted for the others) and is indented under its tier, so it's clear where a group starts and ends. Rows carry no
+  extra spec marker; the group label says it once.
 - **Collapsible blocks:** tiers and the groups inside them are `<details data-fold>` and remember being folded
   (`localStorage`). A folded block still shows its "ticked / total" count, green with a ✓ when all are ticked.
   There is **no** "tick everything in this block" checkbox.
