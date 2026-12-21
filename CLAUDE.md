@@ -105,7 +105,9 @@ When two pages could look different, pick the **more compact** option or the one
   muted for the others) and is indented under its tier, so it's clear where a group starts and ends. Rows carry no
   extra spec marker; the group label says it once.
 - **Collapsible blocks:** tiers and the groups inside them are `<details data-fold>` and remember being folded
-  (`localStorage`). A folded block still shows its "ticked / total" count, green with a ✓ when all are ticked.
+  (`localStorage`). Both show progress the same way, as a pill right after the name (tier: right after the tier
+  name, before its hint; group: right after its icon) with a small bar and "ticked / total"; the tier's bar is in
+  the tier colour. It's green with a ✓ when all are ticked, and stays visible when folded.
   There is **no** "tick everything in this block" checkbox.
 - **No left sidebars or outliners.** Navigation is the top bar, breadcrumbs and in-page controls.
 - **Dropdowns with icons:** a native `<select>` can't show images, so pickers whose options have icons (the spec

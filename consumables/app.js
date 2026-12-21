@@ -588,7 +588,7 @@
       if (!subs.length) return "";
       const tid = slug(t);
       return `<details class="tier tier-${tid}" id="tier-${tid}" data-fold="${tid}"${folded.has(tid) ? "" : " open"}>
-        <summary><h3>${chev}<span class="tier-name">${esc(t)}</span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span><span class="tier-count" data-tier-count></span></h3></summary>
+        <summary><h3>${chev}<span class="tier-name">${esc(t)}</span><span class="tier-count" data-tier-count title="Ticked in this tier"><span class="sub-bar" aria-hidden="true"><i></i></span><b></b></span><span class="hint">${esc(CONFIG.tierHints[t] || "")}</span></h3></summary>
         ${subs.map(({ g, items }) => {
           const fid = `${tid}/${g.key}`;
           return `<details class="sub sub-${g.key}" data-fold="${fid}"${folded.has(fid) ? "" : " open"}${g.color ? ` style="--c:${g.color}"` : ""}>

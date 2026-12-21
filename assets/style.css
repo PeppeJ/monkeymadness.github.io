@@ -318,7 +318,16 @@ details.sub > summary.sub-head:hover { color: var(--text); }
 .sub-count.done .sub-bar i { background: var(--done); }
 .tier-name { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; }
 .tier .hint { font-weight: 500; font-size: 13px; opacity: .85; flex: 1; }
-.tier-count { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Tier progress: a pill right after the tier name, bar in the tier colour; green with a ✓ when the tier is done */
+.tier-count {
+  display: inline-flex; align-items: center; gap: 7px; padding: 2px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 75%, transparent); border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 12.5px; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+.tier-count .sub-bar { width: 48px; height: 6px; background: color-mix(in srgb, currentColor 18%, transparent); }
+.tier-count .sub-bar i { background: currentColor; }
+.tier-count.done { background: var(--done-soft); border-color: color-mix(in srgb, var(--done) 40%, transparent); }
+.tier-count.done .sub-bar i { background: var(--done); }
 .tier-mandatory h3 { color: var(--min); background: var(--min-soft); border-color: var(--min); }
 .tier-recommended h3 { color: var(--rec); background: var(--rec-soft); border-color: var(--rec); }
 .tier-extra h3 { color: var(--ext); background: var(--ext-soft); border-color: var(--ext); }
@@ -982,6 +991,8 @@ body.panel-open { overflow: hidden; }
 .rp-list li { padding: 3px 0; }
 .rp-empty { color: var(--text-3); }
 @media (max-width: 560px) {
+  .tier h3 { flex-wrap: wrap; row-gap: 2px; }
+  .tier .hint { flex-basis: 100%; padding-left: 24px; font-size: 12px; } /* the hint gets its own line under the name and progress */
   .prow-list { grid-template-columns: 1fr; }
   .prow { grid-template-columns: minmax(0, 1fr) 56px max-content; gap: 8px; padding: 7px 10px; }
   .prow .pp-bar { grid-column: 1 / -1; grid-row: 2; }
