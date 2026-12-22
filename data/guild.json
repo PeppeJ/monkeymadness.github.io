@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:35:19.468Z",
+ "updated": "2026-12-22T13:01:21.677Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -16,7 +16,7 @@
      "id": 165,
      "name": "Leatherworking",
      "kind": "primary",
-     "skill": 251,
+     "skill": 291,
      "max": 300
     },
     {
@@ -698,6 +698,45 @@
    ]
   },
   {
+   "name": "Krp Bloom",
+   "slug": "krp-bloom",
+   "level": 38,
+   "rank": 2,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "High Order Skyborne",
+   "professions": [
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 255,
+     "max": 300
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 241,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 55,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
    "name": "Krp Il",
    "slug": "krp-il",
    "level": 11,
@@ -1072,7 +1111,7 @@
   {
    "name": "Geef Res",
    "slug": "geef-res",
-   "level": 19,
+   "level": 21,
    "rank": 3,
    "class": "Priest",
    "classSlug": "priest",
@@ -1090,7 +1129,7 @@
   {
    "name": "Green Gang",
    "slug": "green-gang",
-   "level": 49,
+   "level": 51,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1136,7 +1175,7 @@
   {
    "name": "Het Archief",
    "slug": "het-archief",
-   "level": 18,
+   "level": 20,
    "rank": 3,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1484,7 +1523,7 @@
   {
    "name": "Gwyn Fortuyn",
    "slug": "gwyn-fortuyn",
-   "level": 15,
+   "level": 18,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1559,45 +1598,6 @@
      "kind": "secondary",
      "skill": 75,
      "max": 150
-    }
-   ]
-  },
-  {
-   "name": "Krp Bloom",
-   "slug": "krp-bloom",
-   "level": 36,
-   "rank": 4,
-   "class": "Druid",
-   "classSlug": "druid",
-   "race": "High Order Skyborne",
-   "professions": [
-    {
-     "id": 393,
-     "name": "Skinning",
-     "kind": "primary",
-     "skill": 217,
-     "max": 300
-    },
-    {
-     "id": 182,
-     "name": "Herbalism",
-     "kind": "primary",
-     "skill": 219,
-     "max": 300
-    },
-    {
-     "id": 185,
-     "name": "Cooking",
-     "kind": "secondary",
-     "skill": 55,
-     "max": 75
-    },
-    {
-     "id": 129,
-     "name": "First Aid",
-     "kind": "secondary",
-     "skill": 1,
-     "max": 75
     }
    ]
   },
@@ -1777,7 +1777,7 @@
   {
    "name": "Reverend Pikilik",
    "slug": "reverend-pikilik",
-   "level": 15,
+   "level": 18,
    "rank": 4,
    "class": "Priest",
    "classSlug": "priest",
