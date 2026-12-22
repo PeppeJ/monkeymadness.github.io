@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T14:55:53.645Z",
+  "updated": "2026-12-22T15:15:51.128Z",
   "serverId": "1567892877030326392",
   "events": [
     {
@@ -15,6 +15,20 @@
       "image": null,
       "softres": null,
       "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1582885746896011405"
+    },
+    {
+      "id": "1584950008715935797",
+      "title": "Hyjal Summit (20man)",
+      "description": "There's enough of us to go fuck up Hyjal so lets fucking go!!\nNeed 2 tanks, 4 heals. This will not be a blind run,\nif you've not done Hyjal yet look up this guide for tactics https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar",
+      "start": 1798657200,
+      "end": 1798671600,
+      "close": 1798484400,
+      "leader": "Peppski Kong",
+      "signUps": 6,
+      "color": "#d1d339",
+      "image": null,
+      "softres": null,
+      "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1584950008715935797"
     }
   ]
 }
