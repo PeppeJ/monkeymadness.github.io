@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T13:01:21.677Z",
+ "updated": "2026-12-23T12:45:38.794Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -568,7 +568,7 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 230,
+     "skill": 234,
      "max": 300
     },
     {
@@ -654,7 +654,7 @@
   {
    "name": "Fafner Laestadius",
    "slug": "fafner-laestadius",
-   "level": 43,
+   "level": 44,
    "rank": 2,
    "class": "Paladin",
    "classSlug": "paladin",
@@ -664,7 +664,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 192,
+     "skill": 195,
      "max": 225
     },
     {
@@ -700,41 +700,12 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 38,
+   "level": 39,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
    "race": "High Order Skyborne",
-   "professions": [
-    {
-     "id": 393,
-     "name": "Skinning",
-     "kind": "primary",
-     "skill": 255,
-     "max": 300
-    },
-    {
-     "id": 182,
-     "name": "Herbalism",
-     "kind": "primary",
-     "skill": 241,
-     "max": 300
-    },
-    {
-     "id": 185,
-     "name": "Cooking",
-     "kind": "secondary",
-     "skill": 55,
-     "max": 75
-    },
-    {
-     "id": 129,
-     "name": "First Aid",
-     "kind": "secondary",
-     "skill": 1,
-     "max": 75
-    }
-   ]
+   "professions": []
   },
   {
    "name": "Krp Il",
@@ -962,10 +933,10 @@
      "max": 300
     },
     {
-     "id": 333,
-     "name": "Enchanting",
+     "id": 182,
+     "name": "Herbalism",
      "kind": "primary",
-     "skill": 131,
+     "skill": 69,
      "max": 150
     },
     {
@@ -1111,7 +1082,7 @@
   {
    "name": "Geef Res",
    "slug": "geef-res",
-   "level": 21,
+   "level": 22,
    "rank": 3,
    "class": "Priest",
    "classSlug": "priest",
@@ -1129,7 +1100,7 @@
   {
    "name": "Green Gang",
    "slug": "green-gang",
-   "level": 51,
+   "level": 52,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1175,7 +1146,7 @@
   {
    "name": "Het Archief",
    "slug": "het-archief",
-   "level": 20,
+   "level": 21,
    "rank": 3,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1523,7 +1494,7 @@
   {
    "name": "Gwyn Fortuyn",
    "slug": "gwyn-fortuyn",
-   "level": 18,
+   "level": 19,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1548,12 +1519,34 @@
   {
    "name": "Kandarin Druid",
    "slug": "kandarin-druid",
-   "level": 8,
+   "level": 10,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
    "race": "Night Elf",
-   "professions": []
+   "professions": [
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 34,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 6,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
   },
   {
    "name": "Khargrim Stonefist",
@@ -1777,7 +1770,7 @@
   {
    "name": "Reverend Pikilik",
    "slug": "reverend-pikilik",
-   "level": 18,
+   "level": 19,
    "rank": 4,
    "class": "Priest",
    "classSlug": "priest",
@@ -1879,6 +1872,16 @@
      "max": 75
     }
    ]
+  },
+  {
+   "name": "Uwv Sumc",
+   "slug": "uwv-sumc",
+   "level": 20,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Gnome",
+   "professions": []
   },
   {
    "name": "Vlees Maxxing",
