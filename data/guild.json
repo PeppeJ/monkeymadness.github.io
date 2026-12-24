@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:45:38.794Z",
+ "updated": "2026-12-24T12:51:19.162Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -664,7 +664,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 195,
+     "skill": 196,
      "max": 225
     },
     {
@@ -705,7 +705,36 @@
    "class": "Druid",
    "classSlug": "druid",
    "race": "High Order Skyborne",
-   "professions": []
+   "professions": [
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 256,
+     "max": 300
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 241,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 55,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
   },
   {
    "name": "Krp Il",
@@ -828,6 +857,52 @@
      "kind": "secondary",
      "skill": 150,
      "max": 150
+    }
+   ]
+  },
+  {
+   "name": "Rosbief Mishandelaar",
+   "slug": "rosbief-mishandelaar",
+   "level": 60,
+   "rank": 2,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 209,
+     "max": 225
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 51,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 150,
+     "max": 225
     }
    ]
   },
@@ -1100,7 +1175,7 @@
   {
    "name": "Green Gang",
    "slug": "green-gang",
-   "level": 52,
+   "level": 56,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1440,6 +1515,16 @@
    ]
   },
   {
+   "name": "Bartho Boomie",
+   "slug": "bartho-boomie",
+   "level": 9,
+   "rank": 4,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "High Order Skyborne",
+   "professions": []
+  },
+  {
    "name": "Bueno Delen",
    "slug": "bueno-delen",
    "level": 3,
@@ -1448,6 +1533,52 @@
    "classSlug": "warlock",
    "race": "Gnome",
    "professions": []
+  },
+  {
+   "name": "Dagobert Daniël",
+   "slug": "dagobert-daniël",
+   "level": 12,
+   "rank": 4,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Human",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 71,
+     "max": 150
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 61,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
   },
   {
    "name": "Droge Beer",
@@ -1519,7 +1650,7 @@
   {
    "name": "Kandarin Druid",
    "slug": "kandarin-druid",
-   "level": 10,
+   "level": 14,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1529,14 +1660,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 34,
+     "skill": 38,
      "max": 75
     },
     {
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 6,
+     "skill": 12,
      "max": 75
     },
     {
@@ -1690,6 +1821,26 @@
    "professions": []
   },
   {
+   "name": "Nii Senpai",
+   "slug": "nii-senpai",
+   "level": 7,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Gnome",
+   "professions": []
+  },
+  {
+   "name": "Nii Sham",
+   "slug": "nii-sham",
+   "level": 1,
+   "rank": 4,
+   "class": "Shaman",
+   "classSlug": "shaman",
+   "race": "Dwarf",
+   "professions": []
+  },
+  {
    "name": "Pantzerfaust Pzf",
    "slug": "pantzerfaust-pzf",
    "level": 17,
@@ -1786,58 +1937,22 @@
    ]
   },
   {
-   "name": "Rosbief Mishandelaar",
-   "slug": "rosbief-mishandelaar",
-   "level": 60,
-   "rank": 4,
-   "class": "Druid",
-   "classSlug": "druid",
-   "race": "Night Elf",
-   "professions": [
-    {
-     "id": 165,
-     "name": "Leatherworking",
-     "kind": "primary",
-     "skill": 209,
-     "max": 225
-    },
-    {
-     "id": 393,
-     "name": "Skinning",
-     "kind": "primary",
-     "skill": 300,
-     "max": 300
-    },
-    {
-     "id": 185,
-     "name": "Cooking",
-     "kind": "secondary",
-     "skill": 51,
-     "max": 150
-    },
-    {
-     "id": 356,
-     "name": "Fishing",
-     "kind": "secondary",
-     "skill": 1,
-     "max": 75
-    },
-    {
-     "id": 129,
-     "name": "First Aid",
-     "kind": "secondary",
-     "skill": 150,
-     "max": 225
-    }
-   ]
-  },
-  {
    "name": "Uwv Bank",
    "slug": "uwv-bank",
    "level": 1,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
+   "race": "Human",
+   "professions": []
+  },
+  {
+   "name": "Uwv Morrowgrain",
+   "slug": "uwv-morrowgrain",
+   "level": 1,
+   "rank": 4,
+   "class": "Mage",
+   "classSlug": "mage",
    "race": "Human",
    "professions": []
   },
