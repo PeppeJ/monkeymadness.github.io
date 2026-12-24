@@ -1,21 +1,7 @@
 {
-  "updated": "2026-12-23T07:46:09.877Z",
+  "updated": "2026-12-24T07:01:29.939Z",
   "serverId": "1567892877030326392",
   "events": [
-    {
-      "id": "1582885746896011405",
-      "title": "The Barrow Deeps (10man)",
-      "description": "",
-      "start": 1798052400,
-      "end": 1798063200,
-      "close": 1797879600,
-      "leader": "Peppski Kong",
-      "signUps": 13,
-      "color": "#ff0000",
-      "image": null,
-      "softres": null,
-      "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1582885746896011405"
-    },
     {
       "id": "1584950008715935797",
       "title": "Hyjal Summit (20man)",
