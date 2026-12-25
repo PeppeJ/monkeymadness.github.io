@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:51:19.162Z",
+ "updated": "2026-12-25T12:40:32.642Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -239,7 +239,7 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 231,
+     "skill": 232,
      "max": 300
     },
     {
@@ -700,7 +700,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 39,
+   "level": 40,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
@@ -1175,7 +1175,7 @@
   {
    "name": "Green Gang",
    "slug": "green-gang",
-   "level": 56,
+   "level": 60,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1185,7 +1185,7 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 234,
+     "skill": 235,
      "max": 300
     },
     {
@@ -1308,6 +1308,38 @@
    "classSlug": "mage",
    "race": "Gnome",
    "professions": []
+  },
+  {
+   "name": "Nii Sham",
+   "slug": "nii-sham",
+   "level": 17,
+   "rank": 3,
+   "class": "Shaman",
+   "classSlug": "shaman",
+   "race": "Dwarf",
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 23,
+     "max": 75
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 107,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 4,
+     "max": 75
+    }
+   ]
   },
   {
    "name": "Onee Sama",
@@ -1483,6 +1515,16 @@
    "professions": []
   },
   {
+   "name": "Bartho Black",
+   "slug": "bartho-black",
+   "level": 6,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Gnome",
+   "professions": []
+  },
+  {
    "name": "Bartho Blessed",
    "slug": "bartho-blessed",
    "level": 10,
@@ -1517,12 +1559,48 @@
   {
    "name": "Bartho Boomie",
    "slug": "bartho-boomie",
-   "level": 9,
+   "level": 10,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
    "race": "High Order Skyborne",
-   "professions": []
+   "professions": [
+    {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 44,
+     "max": 75
+    },
+    {
+     "id": 393,
+     "name": "Skinning",
+     "kind": "primary",
+     "skill": 99,
+     "max": 150
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
+    }
+   ]
   },
   {
    "name": "Bueno Delen",
@@ -1537,7 +1615,7 @@
   {
    "name": "Dagobert Daniël",
    "slug": "dagobert-daniël",
-   "level": 12,
+   "level": 15,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1547,22 +1625,22 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 71,
+     "skill": 76,
      "max": 150
     },
     {
      "id": 202,
      "name": "Engineering",
      "kind": "primary",
-     "skill": 61,
-     "max": 75
+     "skill": 124,
+     "max": 150
     },
     {
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 1,
-     "max": 75
+     "skill": 76,
+     "max": 150
     },
     {
      "id": 356,
@@ -1575,7 +1653,7 @@
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 1,
+     "skill": 39,
      "max": 75
     }
    ]
@@ -1650,31 +1728,38 @@
   {
    "name": "Kandarin Druid",
    "slug": "kandarin-druid",
-   "level": 14,
+   "level": 16,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
    "race": "Night Elf",
    "professions": [
     {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 150,
+     "max": 150
+    },
+    {
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 38,
-     "max": 75
+     "skill": 77,
+     "max": 150
     },
     {
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 12,
+     "skill": 19,
      "max": 75
     },
     {
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 1,
+     "skill": 40,
      "max": 75
     }
    ]
@@ -1811,6 +1896,16 @@
    ]
   },
   {
+   "name": "Morytania Paladin",
+   "slug": "morytania-paladin",
+   "level": 9,
+   "rank": 4,
+   "class": "Paladin",
+   "classSlug": "paladin",
+   "race": "Dwarf",
+   "professions": []
+  },
+  {
    "name": "Natte Kat",
    "slug": "natte-kat",
    "level": 8,
@@ -1828,16 +1923,6 @@
    "class": "Warlock",
    "classSlug": "warlock",
    "race": "Gnome",
-   "professions": []
-  },
-  {
-   "name": "Nii Sham",
-   "slug": "nii-sham",
-   "level": 1,
-   "rank": 4,
-   "class": "Shaman",
-   "classSlug": "shaman",
-   "race": "Dwarf",
    "professions": []
   },
   {
