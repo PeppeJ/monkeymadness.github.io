@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:40:32.642Z",
+ "updated": "2026-12-26T11:59:59.189Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -105,11 +105,11 @@
    "race": "Gnome",
    "professions": [
     {
-     "id": 393,
-     "name": "Skinning",
+     "id": 333,
+     "name": "Enchanting",
      "kind": "primary",
-     "skill": 300,
-     "max": 300
+     "skill": 140,
+     "max": 150
     },
     {
      "id": 202,
@@ -129,7 +129,7 @@
      "id": 356,
      "name": "Fishing",
      "kind": "secondary",
-     "skill": 1,
+     "skill": 20,
      "max": 75
     },
     {
@@ -700,7 +700,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 40,
+   "level": 41,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
@@ -710,14 +710,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 256,
+     "skill": 267,
      "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 241,
+     "skill": 266,
      "max": 300
     },
     {
@@ -1302,7 +1302,7 @@
   {
    "name": "Nii Sama",
    "slug": "nii-sama",
-   "level": 1,
+   "level": 7,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1312,7 +1312,7 @@
   {
    "name": "Nii Sham",
    "slug": "nii-sham",
-   "level": 17,
+   "level": 19,
    "rank": 3,
    "class": "Shaman",
    "classSlug": "shaman",
@@ -1471,10 +1471,10 @@
    "race": "Human",
    "professions": [
     {
-     "id": 186,
-     "name": "Mining",
+     "id": 333,
+     "name": "Enchanting",
      "kind": "primary",
-     "skill": 3,
+     "skill": 21,
      "max": 75
     },
     {
@@ -1615,7 +1615,7 @@
   {
    "name": "Dagobert Daniël",
    "slug": "dagobert-daniël",
-   "level": 15,
+   "level": 20,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1625,7 +1625,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 76,
+     "skill": 81,
      "max": 150
     },
     {
@@ -2020,6 +2020,16 @@
      "max": 75
     }
    ]
+  },
+  {
+   "name": "Thaad Castle",
+   "slug": "thaad-castle",
+   "level": 7,
+   "rank": 4,
+   "class": "Warrior",
+   "classSlug": "warrior",
+   "race": "Night Elf",
+   "professions": []
   },
   {
    "name": "Uwv Bank",
