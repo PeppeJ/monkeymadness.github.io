@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:59:59.189Z",
+ "updated": "2026-12-27T12:08:21.993Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -331,7 +331,7 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 231,
+     "skill": 232,
      "max": 300
     },
     {
@@ -700,7 +700,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 41,
+   "level": 42,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
@@ -710,7 +710,7 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 267,
+     "skill": 272,
      "max": 300
     },
     {
@@ -1011,8 +1011,8 @@
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 69,
-     "max": 150
+     "skill": 182,
+     "max": 225
     },
     {
      "id": 185,
@@ -1302,7 +1302,7 @@
   {
    "name": "Nii Sama",
    "slug": "nii-sama",
-   "level": 7,
+   "level": 8,
    "rank": 3,
    "class": "Mage",
    "classSlug": "mage",
@@ -1312,7 +1312,7 @@
   {
    "name": "Nii Sham",
    "slug": "nii-sham",
-   "level": 19,
+   "level": 21,
    "rank": 3,
    "class": "Shaman",
    "classSlug": "shaman",
@@ -1615,7 +1615,7 @@
   {
    "name": "Dagobert Daniël",
    "slug": "dagobert-daniël",
-   "level": 20,
+   "level": 22,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1625,7 +1625,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 81,
+     "skill": 89,
      "max": 150
     },
     {
@@ -1653,8 +1653,8 @@
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 39,
-     "max": 75
+     "skill": 75,
+     "max": 150
     }
    ]
   },
@@ -1703,7 +1703,7 @@
   {
    "name": "Gwyn Fortuyn",
    "slug": "gwyn-fortuyn",
-   "level": 19,
+   "level": 20,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1728,7 +1728,7 @@
   {
    "name": "Kandarin Druid",
    "slug": "kandarin-druid",
-   "level": 16,
+   "level": 20,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1745,14 +1745,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 77,
+     "skill": 120,
      "max": 150
     },
     {
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 19,
+     "skill": 62,
      "max": 75
     },
     {
@@ -1928,7 +1928,7 @@
   {
    "name": "Pantzerfaust Pzf",
    "slug": "pantzerfaust-pzf",
-   "level": 17,
+   "level": 18,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1938,14 +1938,14 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 8,
+     "skill": 25,
      "max": 75
     },
     {
      "id": 164,
      "name": "Blacksmithing",
      "kind": "primary",
-     "skill": 1,
+     "skill": 14,
      "max": 75
     },
     {
@@ -1954,6 +1954,13 @@
      "kind": "secondary",
      "skill": 1,
      "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 81,
+     "max": 150
     }
    ]
   },
@@ -2006,7 +2013,7 @@
   {
    "name": "Reverend Pikilik",
    "slug": "reverend-pikilik",
-   "level": 19,
+   "level": 20,
    "rank": 4,
    "class": "Priest",
    "classSlug": "priest",
@@ -2024,12 +2031,41 @@
   {
    "name": "Thaad Castle",
    "slug": "thaad-castle",
-   "level": 7,
+   "level": 12,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
    "race": "Night Elf",
-   "professions": []
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 3,
+     "max": 75
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 22,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 5,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 23,
+     "max": 75
+    }
+   ]
   },
   {
    "name": "Uwv Bank",
