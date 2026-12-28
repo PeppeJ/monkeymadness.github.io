@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:08:21.993Z",
+ "updated": "2026-12-28T14:54:09.428Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -85,52 +85,6 @@
      "kind": "secondary",
      "skill": 300,
      "max": 300
-    },
-    {
-     "id": 129,
-     "name": "First Aid",
-     "kind": "secondary",
-     "skill": 300,
-     "max": 300
-    }
-   ]
-  },
-  {
-   "name": "Marcus Kale",
-   "slug": "marcus-kale",
-   "level": 60,
-   "rank": 1,
-   "class": "Rogue",
-   "classSlug": "rogue",
-   "race": "Gnome",
-   "professions": [
-    {
-     "id": 333,
-     "name": "Enchanting",
-     "kind": "primary",
-     "skill": 140,
-     "max": 150
-    },
-    {
-     "id": 202,
-     "name": "Engineering",
-     "kind": "primary",
-     "skill": 300,
-     "max": 300
-    },
-    {
-     "id": 185,
-     "name": "Cooking",
-     "kind": "secondary",
-     "skill": 140,
-     "max": 150
-    },
-    {
-     "id": 356,
-     "name": "Fishing",
-     "kind": "secondary",
-     "skill": 20,
-     "max": 75
     },
     {
      "id": 129,
@@ -700,7 +654,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 42,
+   "level": 44,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
@@ -710,14 +664,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 272,
+     "skill": 281,
      "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 266,
+     "skill": 273,
      "max": 300
     },
     {
@@ -1011,8 +965,8 @@
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 182,
-     "max": 225
+     "skill": 237,
+     "max": 300
     },
     {
      "id": 185,
@@ -1376,7 +1330,7 @@
   {
    "name": "Paly Dins",
    "slug": "paly-dins",
-   "level": 31,
+   "level": 32,
    "rank": 3,
    "class": "Paladin",
    "classSlug": "paladin",
@@ -1386,7 +1340,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 140,
+     "skill": 147,
      "max": 225
     },
     {
@@ -1728,7 +1682,7 @@
   {
    "name": "Kandarin Druid",
    "slug": "kandarin-druid",
-   "level": 20,
+   "level": 23,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1738,14 +1692,14 @@
      "id": 165,
      "name": "Leatherworking",
      "kind": "primary",
-     "skill": 150,
-     "max": 150
+     "skill": 156,
+     "max": 225
     },
     {
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 120,
+     "skill": 150,
      "max": 150
     },
     {
@@ -1916,6 +1870,16 @@
    "professions": []
   },
   {
+   "name": "Nii Druid",
+   "slug": "nii-druid",
+   "level": 4,
+   "rank": 4,
+   "class": "Druid",
+   "classSlug": "druid",
+   "race": "Night Elf",
+   "professions": []
+  },
+  {
    "name": "Nii Senpai",
    "slug": "nii-senpai",
    "level": 7,
@@ -2031,7 +1995,7 @@
   {
    "name": "Thaad Castle",
    "slug": "thaad-castle",
-   "level": 12,
+   "level": 16,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -2041,28 +2005,28 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 3,
+     "skill": 10,
      "max": 75
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 22,
+     "skill": 23,
      "max": 75
     },
     {
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 5,
+     "skill": 11,
      "max": 75
     },
     {
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 23,
+     "skill": 55,
      "max": 75
     }
    ]
