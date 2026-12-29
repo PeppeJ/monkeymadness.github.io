@@ -24,6 +24,15 @@
       Extra: "Nice to have, or for specific fights",
     },
     defaultStack: 20,
+    // Buffs lost when you die, for the "Rebuff per death" estimate (one of each is counted). From the "Persists
+    // through death" flag on Wowhead's WoW Forever spell pages: flasks and Well Fed have it, these don't. Oils,
+    // stones and staff scrolls are on the weapon, so they stay. Potions are used per fight and aren't rebuffs.
+    // `one`: only one buff of that kind can be active, so only the first on the list is counted.
+    lostOnDeath: [
+      { re: /\belixir\b|\bfirewater$|^juju |^gift of arthas$|^dragonbreath chili$|^scroll of cat familiar$/i },
+      { re: /^(r\.o\.i\.d\.s\.|ground scorpok assay|cerebral cortex compound|gizzard gum|lung juice cocktail)$/i, one: "Blasted Lands" },
+      { re: /^(rumsey rum|kreeg's stout)/i, one: "alcohol" },
+    ],
     // Auction house prices: Umbral Market, WoW Forever, EU, PvE realm type ("B"), Alliance.
     prices: {
       enabled: true,
@@ -800,6 +809,40 @@
     paintSummary();
   }
 
+  /** The Mandatory and Recommended buffs you lose when you die, one of each, with what replacing them costs. */
+  function rebuffs(items) {
+    const seen = new Set(), out = [];
+    for (const tier of ["Mandatory", "Recommended"]) {
+      for (const it of items) {
+        if (it.tier !== tier) continue;
+        const rule = CONFIG.lostOnDeath.find((r) => r.re.test(it.alts[0].name));
+        if (!rule || (rule.one && seen.has(rule.one))) continue;
+        if (rule.one) seen.add(rule.one);
+        out.push({ it, tier, best: cheapest(it) });
+      }
+    }
+    return out;
+  }
+
+  function rebuffHtml(items) {
+    const list = rebuffs(items);
+    if (!list.length) return "";
+    const sum = (tier) => list.reduce((t, b) => t + (b.tier === tier && b.best ? b.best.value : 0), 0);
+    const min = sum("Mandatory"), rec = sum("Recommended");
+    const amount = (label, v) => `<span class="rb-sum"><small>${label}</small><b>${v ? moneyHtml(v, { short: true }) : "–"}</b></span>`;
+    const icons = list.map(({ it, best }) => {
+      const a = best ? best.alt : it.alts[0];
+      const title = `${a.name}: ${best ? moneyText(best.value) : "no listing right now, not included"}`;
+      return `<a class="${best ? "" : "none"}" href="${CONFIG.wowhead(a.id)}" target="_blank" rel="noopener" aria-label="${esc(title)}"><img src="${esc(CONFIG.icon(a.icon || "inv_misc_questionmark"))}" alt="" title="${esc(title)}" width="22" height="22" loading="lazy" ${imgFallback}></a>`;
+    }).join("");
+    const none = list.filter((b) => !b.best).length;
+    return `<div class="rebuff">
+        <div class="rb-head"><span>Rebuff per death</span><span class="rb-icons">${icons}</span></div>
+        <div class="rb-sums">${amount("Mandatory", min)}${amount("Mandatory + Recommended", min + rec)}</div>
+        <p>One of each buff you lose when you die. Flasks, food, and weapon oils and stones stay on, and potions aren't counted.${none ? ` ${none} dimmed item${none === 1 ? " has" : "s have"} no listing right now and ${none === 1 ? "isn't" : "aren't"} included.` : ""}</p>
+      </div>`;
+  }
+
   function paintSummary() {
     const el = $("[data-summary]");
     const page = state.page;
@@ -826,6 +869,7 @@
         ${cell("Mandatory + Recommended", min.total + rec.total, "sum-total")}
         ${cell("Still to buy <small>(unticked)</small>", minLeft.total + recLeft.total, "sum-left")}
       </div>
+      ${rebuffHtml(page.items)}
       <p class="sum-note">For the quantities listed, using the cheapest option where there's a choice. Extra items aren't counted${state.engineer ? "" : ", and engineering items only count if you tick I have Engineering"}.${missing ? ` ${missing} item${missing === 1 ? " has" : "s have"} no listing right now and ${missing === 1 ? "isn't" : "aren't"} included.` : ""}</p>`;
   }
 
