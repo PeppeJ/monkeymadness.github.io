@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:54:09.428Z",
+ "updated": "2026-12-29T14:01:39.462Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -193,7 +193,7 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 232,
+     "skill": 233,
      "max": 300
     },
     {
@@ -654,7 +654,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 44,
+   "level": 46,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
@@ -664,14 +664,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 281,
+     "skill": 282,
      "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 273,
+     "skill": 275,
      "max": 300
     },
     {
@@ -965,7 +965,7 @@
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 237,
+     "skill": 300,
      "max": 300
     },
     {
@@ -1139,7 +1139,7 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 235,
+     "skill": 268,
      "max": 300
     },
     {
@@ -1266,7 +1266,7 @@
   {
    "name": "Nii Sham",
    "slug": "nii-sham",
-   "level": 21,
+   "level": 23,
    "rank": 3,
    "class": "Shaman",
    "classSlug": "shaman",
@@ -1330,7 +1330,7 @@
   {
    "name": "Paly Dins",
    "slug": "paly-dins",
-   "level": 32,
+   "level": 34,
    "rank": 3,
    "class": "Paladin",
    "classSlug": "paladin",
@@ -1340,7 +1340,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 147,
+     "skill": 151,
      "max": 225
     },
     {
@@ -1513,25 +1513,25 @@
   {
    "name": "Bartho Boomie",
    "slug": "bartho-boomie",
-   "level": 10,
+   "level": 17,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
    "race": "High Order Skyborne",
    "professions": [
     {
-     "id": 165,
-     "name": "Leatherworking",
+     "id": 197,
+     "name": "Tailoring",
      "kind": "primary",
-     "skill": 44,
-     "max": 75
+     "skill": 68,
+     "max": 150
     },
     {
-     "id": 393,
-     "name": "Skinning",
+     "id": 333,
+     "name": "Enchanting",
      "kind": "primary",
-     "skill": 99,
-     "max": 150
+     "skill": 15,
+     "max": 75
     },
     {
      "id": 185,
@@ -1569,7 +1569,7 @@
   {
    "name": "Dagobert Daniël",
    "slug": "dagobert-daniël",
-   "level": 22,
+   "level": 24,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1579,7 +1579,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 89,
+     "skill": 94,
      "max": 150
     },
     {
@@ -1607,7 +1607,7 @@
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 75,
+     "skill": 82,
      "max": 150
     }
    ]
@@ -1657,7 +1657,7 @@
   {
    "name": "Gwyn Fortuyn",
    "slug": "gwyn-fortuyn",
-   "level": 20,
+   "level": 21,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1682,7 +1682,7 @@
   {
    "name": "Kandarin Druid",
    "slug": "kandarin-druid",
-   "level": 23,
+   "level": 27,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1699,22 +1699,22 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 150,
-     "max": 150
+     "skill": 157,
+     "max": 225
     },
     {
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 62,
-     "max": 75
+     "skill": 186,
+     "max": 225
     },
     {
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 40,
-     "max": 75
+     "skill": 210,
+     "max": 225
     }
    ]
   },
@@ -1807,6 +1807,52 @@
      "kind": "secondary",
      "skill": 42,
      "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Marcus Kale",
+   "slug": "marcus-kale",
+   "level": 60,
+   "rank": 4,
+   "class": "Rogue",
+   "classSlug": "rogue",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 140,
+     "max": 150
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 140,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
     }
    ]
   },
@@ -1977,7 +2023,7 @@
   {
    "name": "Reverend Pikilik",
    "slug": "reverend-pikilik",
-   "level": 20,
+   "level": 21,
    "rank": 4,
    "class": "Priest",
    "classSlug": "priest",
