@@ -130,6 +130,13 @@ When two pages could look different, pick the **more compact** option or the one
   top bar or at the bottom of the list: a small uppercase "Options" label, then `toggle-chip` toggles on the left
   ("I have Engineering", "Hide packed"), then plain `opt-btn` actions pushed to the right ("Expand all / Collapse
   all", "Reset checkboxes"). Settings are remembered in `localStorage`.
+- **Rebuff per death:** one box inside the cost estimate, under the four totals: icons of the buffs you lose, then
+  "Mandatory" and "Mandatory + Recommended" for **one of each**, then a line saying what stays. Which buffs count is
+  `CONFIG.lostOnDeath` in `consumables/app.js`; go by the "Persists through death" flag on Wowhead's WoW Forever
+  spell pages, not by guides (they disagree). Lost: elixirs, firewaters, Jujus, Gift of Arthas, Blasted Lands buffs,
+  alcohol, Dragonbreath Chili. Kept: flasks, food (Well Fed), weapon oils and stones, staff scrolls. Potions, runes,
+  reagents and Extra items never count. Only one Blasted Lands buff and one alcohol are counted (the first on the
+  list). A new buff item that isn't an "Elixir" needs adding there.
 - **Either/or items:** no stacked or fanned icon. Each option gets its own 22px icon in the icon column, one name
   line tall, level with its name and its price line, with a thin 1px `--line` rule between options across icon,
   name and price so each option reads as its own line. On phones (≤860px), where names can wrap, the icon moves
@@ -223,6 +230,7 @@ Raid-Helper, the armory and Recipe Registry where used.
   a Name is a numbered step under that ability in the timeline; other tips go in "What you do". Text takes
   `**bold**`, `[Ability name]` (shows that ability's icon) and `{Mage, Priest: text only they see}`.
   Rows with an empty Boss describe the raid. Refresh the snapshot when the sheet changes a lot.
+- **Protection potions** (fire, shadow, nature, arcane) are all Extra, never Recommended.
 - **List content:** every spec's Mandatory tier includes its class reagents: 2 stacks of the ones used every raid
   (Arcane Powder, Sacred Candle, Wild Thornroot, Symbol of Kings, Flash Powder), 1 stack of rarely used ones (combat
   res seeds, Ankh, Symbol of Divinity, portal runes, Blinding Powder). Hunters carry ammo, Warlocks Soul Shards.
