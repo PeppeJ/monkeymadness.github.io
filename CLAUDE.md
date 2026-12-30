@@ -255,4 +255,4 @@ starts. Scratch pages and screenshots stay out of the repo (`.gitignore`); `_dev
 2. Check the page at desktop (about 1300px) and phone (390px) widths, light and dark, with no console errors:
    `python3 _dev/preview.py <page> ...` does all four and lists errors and anything spilling out of its box.
    Look at the screenshots in `_dev/shots/`, don't just read the output.
-3. Push to `main`, wait for the Pages build to finish, then look at the live page on raid.peppej.se.
+3. Push to `main` (no pull requests, the guild leader wants changes merged directly), wait for the Pages build to finish, then look at the live page on raid.peppej.se.
