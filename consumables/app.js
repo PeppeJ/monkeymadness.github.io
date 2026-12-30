@@ -631,13 +631,13 @@
       <summary><h2>How it works</h2></summary>
       <div class="legend">
         ${CONFIG.tiers.map((t) => `<div><span class="tier-pill tier-${slug(t)}">${esc(t)}</span>${esc(
-          t === "Mandatory" ? "A flask, two elixirs, food and a weapon oil or stone. Turn up with these every raid."
-          : t === "Recommended" ? "The next step up: potions, runes, extra buffs."
+          t === "Mandatory" ? "Your core buffs and class reagents: flasks, elixirs, food, weapon oils or stones. Turn up with these every raid."
+          : t === "Recommended" ? "The next step up: potions, runes and extra buffs."
           : "Situational or optional: resistance potions, explosives, backups.")}</div>`).join("")}
       </div>
       <ul>
         <li>Tick items as you pack them. Ticks are saved in this browser only.</li>
-        <li><b>Reset checkboxes</b> in the top bar clears every tick before the next raid.</li>
+        <li><b>Reset checkboxes</b> in the options bar clears every tick before the next raid.</li>
         <li>Hover an item for its in-game tooltip. Click the name to open it on Wowhead.</li>
         <li>Prices are the current ${esc(CONFIG.prices.label)} market value. Click a price to open the item's live auction house page.</li>
         <li>A green <b>save %</b> chip means it’s cheaper to craft. Hover or tap it for the reagents and who in the guild can make it. A ✓ in the chip, or a green price, marks the cheapest way to get it.</li>

@@ -230,6 +230,11 @@ Raid-Helper, the armory and Recipe Registry where used.
   a Name is a numbered step under that ability in the timeline; other tips go in "What you do". Text takes
   `**bold**`, `[Ability name]` (shows that ability's icon) and `{Mage, Priest: text only they see}`.
   Rows with an empty Boss describe the raid. Refresh the snapshot when the sheet changes a lot.
+- **Quantities:** every consumable is a full stack (`stack` in the Qty column, so it follows the item's Max stack in
+  Guild Items, taken from the "Max Stack" on Wowhead's WoW Forever tooltip; fill that in for every item that stacks),
+  flasks are `2`. Items that don't stack keep a plain number: Lesser Mana Oil and Wizard Oil `2`, Blasted Lands buffs `1`
+  (unique), Soul Shards `20`. Class reagents and ammo follow the List content rule below.
+- **"How it works" box:** says what kind of thing each tier holds, never exact amounts (the list has those).
 - **Protection potions** (fire, shadow, nature, arcane) are all Extra, never Recommended.
 - **List content:** every spec's Mandatory tier includes its class reagents: 2 stacks of the ones used every raid
   (Arcane Powder, Sacred Candle, Wild Thornroot, Symbol of Kings, Flash Powder), 1 stack of rarely used ones (combat
@@ -250,4 +255,4 @@ starts. Scratch pages and screenshots stay out of the repo (`.gitignore`); `_dev
 2. Check the page at desktop (about 1300px) and phone (390px) widths, light and dark, with no console errors:
    `python3 _dev/preview.py <page> ...` does all four and lists errors and anything spilling out of its box.
    Look at the screenshots in `_dev/shots/`, don't just read the output.
-3. Push to `main`, wait for the Pages build to finish, then look at the live page on raid.peppej.se.
+3. Push to `main` (no pull requests, the guild leader wants changes merged directly), wait for the Pages build to finish, then look at the live page on raid.peppej.se.
