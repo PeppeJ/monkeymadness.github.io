@@ -235,6 +235,7 @@ Raid-Helper, the armory and Recipe Registry where used.
   flasks are `2`. Items that don't stack keep a plain number: Lesser Mana Oil and Wizard Oil `2`, Blasted Lands buffs `1`
   (unique), Field Repair Bot 74A `1` (Extra, Engineers only), Soul Shards `20`. Class reagents and ammo follow the List content rule below.
 - **"How it works" box:** says what kind of thing each tier holds, never exact amounts (the list has those).
+- **Rumsey Rum Black Label** is Mandatory for every spec (in each role's essentials).
 - **Protection potions** (fire, shadow, nature, arcane) are all Extra, never Recommended.
 - **List content:** every spec's Mandatory tier includes its class reagents: 2 stacks of the ones used every raid
   (Arcane Powder, Sacred Candle, Wild Thornroot, Symbol of Kings, Flash Powder), 1 stack of rarely used ones (combat
