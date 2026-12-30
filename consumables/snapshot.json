@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21",
+"generated": "2026-12-30",
 "list": [
 [
 "Role",
@@ -38,7 +38,7 @@
 "Flask of the Titans",
 "",
 "",
-"1",
+"2",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -48,7 +48,7 @@
 "Elixir of the Phalanx",
 "",
 "",
-"10",
+"stack",
 "+400 HP and +500 armor, 30 min."
 ],
 [
@@ -78,7 +78,7 @@
 "Greater Stoneshield Potion",
 "",
 "",
-"5",
+"stack",
 "+2000 armor, 2 min. Shares the potion cooldown."
 ],
 [
@@ -88,7 +88,7 @@
 "Gift of Arthas",
 "",
 "",
-"10",
+"stack",
 "+10 Shadow resistance, 30 min. Attackers can catch a disease that makes them take more damage."
 ],
 [
@@ -98,7 +98,7 @@
 "Elixir of Minor Force",
 "",
 "",
-"10",
+"stack",
 "+1 Physical damage per hit, 1 hr. Cheap. Doesn't stack with Bogling Root."
 ],
 [
@@ -108,7 +108,7 @@
 "Elixir of the Mongoose",
 "",
 "",
-"10",
+"stack",
 "+25 Agility and +2% crit, 1 hr."
 ],
 [
@@ -128,7 +128,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -138,7 +138,7 @@
 "Juju Might",
 "Winterfall Firewater",
 "Distilled Firewater",
-"10",
+"stack",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
@@ -148,7 +148,7 @@
 "Mighty Rage Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -168,7 +168,7 @@
 "Elixir of the Mongoose",
 "",
 "",
-"10",
+"stack",
 "+25 Agility and +2% crit, 1 hr."
 ],
 [
@@ -208,7 +208,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -218,7 +218,7 @@
 "Juju Might",
 "Winterfall Firewater",
 "Distilled Firewater",
-"10",
+"stack",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
@@ -228,7 +228,7 @@
 "Greater Mageblood Elixir",
 "",
 "",
-"10",
+"stack",
 "Mana for shifting. 20 mana every 5 sec, 30 min."
 ],
 [
@@ -238,7 +238,7 @@
 "Mighty Rage Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -248,7 +248,7 @@
 "Elixir of Holy Power",
 "",
 "",
-"10",
+"stack",
 "+40 Holy spell damage, 30 min. More threat."
 ],
 [
@@ -288,7 +288,7 @@
 "Major Mana Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -298,7 +298,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -308,7 +308,7 @@
 "Elixir of the Mongoose",
 "",
 "",
-"10",
+"stack",
 "+25 Agility and +2% crit, 1 hr."
 ],
 [
@@ -318,7 +318,7 @@
 "Demonic Rune",
 "Dark Rune",
 "",
-"20",
+"stack",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
 [
@@ -348,7 +348,7 @@
 "Flask of Distilled Wisdom",
 "",
 "",
-"1",
+"2",
 "+2000 max mana. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -358,7 +358,7 @@
 "Greater Cleric's Elixir",
 "",
 "",
-"10",
+"stack",
 "+40 healing, 30 min."
 ],
 [
@@ -368,7 +368,7 @@
 "Greater Mageblood Elixir",
 "",
 "",
-"10",
+"stack",
 "20 mana every 5 sec, 30 min."
 ],
 [
@@ -398,7 +398,7 @@
 "Major Mana Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -408,7 +408,7 @@
 "Demonic Rune",
 "Dark Rune",
 "",
-"20",
+"stack",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
 [
@@ -438,7 +438,7 @@
 "Elixir of the Mongoose",
 "Elixir of Sages",
 "Elixir of the Owl",
-"10",
+"stack",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
 [
@@ -458,7 +458,7 @@
 "Elixir of the Phalanx",
 "Elixir of Greater Fortitude",
 "",
-"10",
+"stack",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
 [
@@ -598,7 +598,7 @@
 "Elixir of the Mongoose",
 "",
 "",
-"10",
+"stack",
 "+25 Agility and +2% crit, 1 hr."
 ],
 [
@@ -648,7 +648,7 @@
 "Potion of Demon Slaying",
 "",
 "",
-"5",
+"stack",
 "+180 attack power against Demons, 5 min. Shares the potion cooldown."
 ],
 [
@@ -658,7 +658,7 @@
 "Potion of Beast Slaying",
 "",
 "",
-"5",
+"stack",
 "+180 attack power against Beasts, 5 min. Shares the potion cooldown."
 ],
 [
@@ -668,7 +668,7 @@
 "Elixir of the Phalanx",
 "Elixir of Greater Fortitude",
 "",
-"10",
+"stack",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
 [
@@ -678,7 +678,7 @@
 "Elixir of Minor Force",
 "",
 "",
-"10",
+"stack",
 "+1 Physical damage per hit, 1 hr. Cheap. Doesn't stack with Bogling Root."
 ],
 [
@@ -688,7 +688,7 @@
 "Flask of the Titans",
 "",
 "",
-"1",
+"2",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -698,7 +698,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -728,7 +728,7 @@
 "Juju Might",
 "Winterfall Firewater",
 "Distilled Firewater",
-"10",
+"stack",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
@@ -738,7 +738,7 @@
 "Mighty Rage Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -758,7 +758,7 @@
 "Flask of the Titans",
 "",
 "",
-"1",
+"2",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -768,7 +768,7 @@
 "Juju Might",
 "Winterfall Firewater",
 "Distilled Firewater",
-"10",
+"stack",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
@@ -818,7 +818,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -838,7 +838,7 @@
 "Major Frenzy Potion",
 "",
 "",
-"20",
+"stack",
 "+80 attack power for 30 sec. Shares the potion cooldown."
 ],
 [
@@ -858,7 +858,7 @@
 "Flask of the Titans",
 "",
 "",
-"1",
+"2",
 "+1200 HP. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -868,7 +868,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -918,7 +918,7 @@
 "Juju Might",
 "Winterfall Firewater",
 "Distilled Firewater",
-"10",
+"stack",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
@@ -938,7 +938,7 @@
 "Greater Mageblood Elixir",
 "",
 "",
-"10",
+"stack",
 "Mana for powershifting. 20 mana every 5 sec, 30 min."
 ],
 [
@@ -948,7 +948,7 @@
 "Mighty Rage Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -958,7 +958,7 @@
 "Flask of Supreme Power",
 "",
 "",
-"1",
+"2",
 "+150 spell damage. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -968,7 +968,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -988,7 +988,7 @@
 "Shadow Oil",
 "Frost Oil",
 "",
-"2",
+"stack",
 "Weapon imbue. Shadow Oil (Shadow Bolt on hit) is better than Frost Oil."
 ],
 [
@@ -1018,7 +1018,7 @@
 "Greater Arcane Elixir",
 "",
 "",
-"10",
+"stack",
 "+35 spell damage, 1 hr."
 ],
 [
@@ -1028,7 +1028,7 @@
 "Elixir of Holy Power",
 "",
 "",
-"10",
+"stack",
 "+40 Holy spell damage, 30 min."
 ],
 [
@@ -1038,7 +1038,7 @@
 "Greater Mageblood Elixir",
 "",
 "",
-"10",
+"stack",
 "20 mana every 5 sec, 30 min."
 ],
 [
@@ -1048,7 +1048,7 @@
 "Major Mana Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -1058,7 +1058,7 @@
 "Juju Might",
 "Winterfall Firewater",
 "Distilled Firewater",
-"10",
+"stack",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
@@ -1068,7 +1068,7 @@
 "Major Spellblasting Potion",
 "",
 "",
-"20",
+"stack",
 "+47 spell damage for 30 sec. Shares the potion cooldown."
 ],
 [
@@ -1078,7 +1078,7 @@
 "Potion of Elemental Purging",
 "",
 "",
-"5",
+"stack",
 "+105 spell damage against Elementals, 5 min. Shares the potion cooldown."
 ],
 [
@@ -1088,7 +1088,7 @@
 "Flask of Supreme Power",
 "",
 "",
-"1",
+"2",
 "+150 spell damage. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -1098,7 +1098,7 @@
 "Juju Power",
 "Elixir of Greater Strength",
 "",
-"10",
+"stack",
 "Same Strength buff, pick one. Juju Power (+30 Str) is better, Greater Strength is +25 Str."
 ],
 [
@@ -1118,7 +1118,7 @@
 "Shadow Oil",
 "Frost Oil",
 "",
-"2",
+"stack",
 "Weapon imbue. Shadow Oil (Shadow Bolt on hit) is better than Frost Oil."
 ],
 [
@@ -1138,7 +1138,7 @@
 "Elixir of Nature Power",
 "",
 "",
-"10",
+"stack",
 "+40 Nature spell damage, 30 min."
 ],
 [
@@ -1148,7 +1148,7 @@
 "Greater Arcane Elixir",
 "",
 "",
-"10",
+"stack",
 "+35 spell damage, 1 hr."
 ],
 [
@@ -1158,7 +1158,7 @@
 "Greater Mageblood Elixir",
 "",
 "",
-"10",
+"stack",
 "20 mana every 5 sec, 30 min."
 ],
 [
@@ -1168,7 +1168,7 @@
 "Major Mana Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -1178,7 +1178,7 @@
 "Juju Might",
 "Winterfall Firewater",
 "Distilled Firewater",
-"10",
+"stack",
 "Same attack power buff, pick one. Juju Might (+40 AP) is better, both Firewaters are +35 AP."
 ],
 [
@@ -1188,7 +1188,7 @@
 "Major Spellblasting Potion",
 "",
 "",
-"20",
+"stack",
 "+47 spell damage for 30 sec. Shares the potion cooldown."
 ],
 [
@@ -1228,7 +1228,7 @@
 "Flask of Supreme Power",
 "",
 "",
-"1",
+"2",
 "+150 spell damage. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -1238,7 +1238,7 @@
 "Greater Arcane Elixir",
 "",
 "",
-"10",
+"stack",
 "+35 spell damage, 1 hr."
 ],
 [
@@ -1268,7 +1268,7 @@
 "Greater Mageblood Elixir",
 "",
 "",
-"10",
+"stack",
 "20 mana every 5 sec, 30 min."
 ],
 [
@@ -1278,7 +1278,7 @@
 "Major Mana Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -1288,7 +1288,7 @@
 "Major Spellblasting Potion",
 "",
 "",
-"20",
+"stack",
 "+47 spell damage for 30 sec. Shares the potion cooldown."
 ],
 [
@@ -1318,7 +1318,7 @@
 "Demonic Rune",
 "Dark Rune",
 "",
-"20",
+"stack",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
 [
@@ -1328,7 +1328,7 @@
 "Potion of Elemental Purging",
 "",
 "",
-"5",
+"stack",
 "+105 spell damage against Elementals, 5 min. Shares the potion cooldown."
 ],
 [
@@ -1358,7 +1358,7 @@
 "Elixir of the Phalanx",
 "Elixir of Greater Fortitude",
 "",
-"10",
+"stack",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
 [
@@ -1368,7 +1368,7 @@
 "Elixir of the Mongoose",
 "Elixir of Sages",
 "Elixir of the Owl",
-"10",
+"stack",
 "Your second elixir. Only here for the 2% crit, so buy the cheapest (usually Mongoose)."
 ],
 [
@@ -1408,7 +1408,7 @@
 "Scroll of Imbue Greater Flame",
 "Scroll of Imbue Precision",
 "",
-"10",
+"stack",
 "Staff only, 1 hr, one staff scroll at a time. Works alongside Wizard Oil. Greater Flame (+20 Fire damage) for Fire, Precision (+1% crit) otherwise."
 ],
 [
@@ -1418,7 +1418,7 @@
 "Scroll of Cat Familiar",
 "",
 "",
-"10",
+"stack",
 "+12 Intellect while the cat is out, 1 hr."
 ],
 [
@@ -1428,7 +1428,7 @@
 "Elixir of Shadow Power",
 "",
 "",
-"10",
+"stack",
 "+40 Shadow spell damage, 30 min."
 ],
 [
@@ -1448,7 +1448,7 @@
 "Elixir of the Mongoose",
 "Elixir of Sages",
 "Elixir of the Owl",
-"10",
+"stack",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
 [
@@ -1458,7 +1458,7 @@
 "Elixir of Shadow Power",
 "",
 "",
-"10",
+"stack",
 "+40 Shadow spell damage, 30 min."
 ],
 [
@@ -1478,7 +1478,7 @@
 "Elixir of the Mongoose",
 "Elixir of Sages",
 "Elixir of the Owl",
-"10",
+"stack",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
 [
@@ -1488,7 +1488,7 @@
 "Elixir of Nature Power",
 "",
 "",
-"10",
+"stack",
 "+40 Nature spell damage, 30 min."
 ],
 [
@@ -1518,7 +1518,7 @@
 "Elixir of the Mongoose",
 "Elixir of Sages",
 "Elixir of the Owl",
-"10",
+"stack",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
 [
@@ -1528,7 +1528,7 @@
 "Elixir of Nature Power",
 "",
 "",
-"10",
+"stack",
 "+40 Nature spell damage, 30 min."
 ],
 [
@@ -1548,7 +1548,7 @@
 "Elixir of the Mongoose",
 "Elixir of Sages",
 "Elixir of the Owl",
-"10",
+"stack",
 "Only here for the 2% crit, so buy whichever is cheapest (usually Mongoose)."
 ],
 [
@@ -1578,7 +1578,7 @@
 "Flask of Distilled Wisdom",
 "",
 "",
-"1",
+"2",
 "+2000 max mana. Lasts through death, only 1 flask at a time."
 ],
 [
@@ -1588,7 +1588,7 @@
 "Elixir of the Mongoose",
 "",
 "",
-"10",
+"stack",
 "+25 Agility and +2% crit, 1 hr."
 ],
 [
@@ -1598,7 +1598,7 @@
 "Juju Might",
 "",
 "",
-"10",
+"stack",
 "+40 attack power, 10 min. Winterfall and Distilled Firewater only buff melee, so they do nothing for you."
 ],
 [
@@ -1628,7 +1628,7 @@
 "Greater Mageblood Elixir",
 "",
 "",
-"10",
+"stack",
 "20 mana every 5 sec, 30 min."
 ],
 [
@@ -1638,7 +1638,7 @@
 "Major Frenzy Potion",
 "",
 "",
-"20",
+"stack",
 "+80 attack power for 30 sec. Shares the potion cooldown."
 ],
 [
@@ -1648,7 +1648,7 @@
 "Major Mana Potion",
 "",
 "",
-"20",
+"stack",
 "Shares the potion cooldown."
 ],
 [
@@ -1678,7 +1678,7 @@
 "Demonic Rune",
 "Dark Rune",
 "",
-"20",
+"stack",
 "Separate cooldown from potions. Same effect, buy the cheaper one."
 ],
 [
@@ -1688,7 +1688,7 @@
 "Potion of Demon Slaying",
 "",
 "",
-"5",
+"stack",
 "+180 attack power against Demons, 5 min. Shares the potion cooldown."
 ],
 [
@@ -1698,7 +1698,7 @@
 "Potion of Beast Slaying",
 "",
 "",
-"5",
+"stack",
 "+180 attack power against Beasts, 5 min. Shares the potion cooldown."
 ],
 [
@@ -1708,7 +1708,7 @@
 "Elixir of the Phalanx",
 "Elixir of Greater Fortitude",
 "",
-"10",
+"stack",
 "Optional survivability. Phalanx (+400 HP, +500 armor) is better than Greater Fortitude (+400 HP)."
 ],
 [
@@ -1718,7 +1718,7 @@
 "Elixir of Minor Force",
 "",
 "",
-"10",
+"stack",
 "+1 Physical damage per hit, 1 hr. Cheap. Doesn't stack with Bogling Root."
 ],
 [
@@ -1788,7 +1788,7 @@
 "Free Action Potion",
 "",
 "",
-"5",
+"stack",
 "Immune to stuns and movement impairing effects, 30 sec."
 ],
 [
@@ -1798,7 +1798,7 @@
 "Limited Invulnerability Potion",
 "",
 "",
-"5",
+"stack",
 "Immune to physical damage for 6 sec."
 ],
 [
@@ -1808,7 +1808,7 @@
 "Greater Fire Protection Potion",
 "",
 "",
-"5",
+"stack",
 "Onyxia and other fire fights."
 ],
 [
@@ -1818,7 +1818,7 @@
 "Greater Shadow Protection Potion",
 "",
 "",
-"5",
+"stack",
 "Absorbs 1950-3250 Shadow damage, 2 min."
 ],
 [
@@ -1828,7 +1828,7 @@
 "Greater Nature Protection Potion",
 "",
 "",
-"5",
+"stack",
 "Absorbs 1950-3250 Nature damage, 2 min."
 ],
 [
@@ -1838,7 +1838,7 @@
 "Greater Arcane Protection Potion",
 "",
 "",
-"5",
+"stack",
 "Absorbs 1950-3250 Arcane damage, 2 min."
 ],
 [
@@ -1848,7 +1848,7 @@
 "Magic Resistance Potion",
 "",
 "",
-"5",
+"stack",
 "+50 resistance to all magic, 3 min."
 ],
 [
@@ -1858,7 +1858,7 @@
 "Stratholme Holy Water",
 "",
 "",
-"5",
+"stack",
 "Undead fights: 438-562 damage to Undead in 10 yd."
 ],
 [
@@ -1868,7 +1868,7 @@
 "EZ-Thro Thorium Grenade",
 "EZ-Thro Dark Bomb",
 "",
-"20",
+"stack",
 "Anyone can use these. Grenade: 3 sec stun. Dark Bomb: 4 sec stun. Damage breaks the stun."
 ],
 [
@@ -1878,7 +1878,7 @@
 "SAF-T Clever Dynamite",
 "",
 "",
-"20",
+"stack",
 "Fire AoE that anyone can use."
 ],
 [
@@ -1898,7 +1898,7 @@
 "Goblin Sapper Charge",
 "",
 "",
-"20",
+"stack",
 "450-750 Fire AoE, also hits you for 375-625. 5 min cooldown."
 ],
 [
@@ -1908,7 +1908,7 @@
 "Dense Dynamite",
 "",
 "",
-"20",
+"stack",
 "340-460 Fire AoE."
 ],
 [
@@ -1918,7 +1918,7 @@
 "Masterwork Target Dummy",
 "Advanced Target Dummy",
 "Target Dummy",
-"10",
+"stack",
 "Pulls nearby mobs for 15 sec."
 ]
 ],
@@ -1936,7 +1936,7 @@
 "Advanced Target Dummy",
 "4392",
 "inv_crate_05",
-"",
+"10",
 "",
 ""
 ],
@@ -1985,7 +1985,7 @@
 "Dense Dynamite",
 "18641",
 "inv_misc_bomb_06",
-"",
+"20",
 "",
 ""
 ],
@@ -2097,7 +2097,7 @@
 "EZ-Thro Dark Bomb",
 "260817",
 "inv_misc_bomb_05",
-"",
+"10",
 "",
 ""
 ],
@@ -2105,7 +2105,7 @@
 "EZ-Thro Thorium Grenade",
 "260816",
 "inv_misc_bomb_08",
-"",
+"10",
 "",
 ""
 ],
@@ -2145,7 +2145,7 @@
 "Frost Oil",
 "3829",
 "inv_potion_20",
-"",
+"5",
 "",
 ""
 ],
@@ -2170,7 +2170,7 @@
 "Goblin Sapper Charge",
 "10646",
 "spell_fire_selfdestruct",
-"",
+"10",
 "",
 ""
 ],
@@ -2350,7 +2350,7 @@
 "Masterwork Target Dummy",
 "16023",
 "inv_crate_02",
-"",
+"10",
 "",
 ""
 ],
@@ -2374,7 +2374,7 @@
 "Potion of Demon Slaying",
 "9224",
 "inv_potion_27",
-"5",
+"20",
 "",
 ""
 ],
@@ -2407,7 +2407,7 @@
 "SAF-T Clever Dynamite",
 "260814",
 "inv_misc_bomb_06",
-"",
+"20",
 "",
 ""
 ],
@@ -2431,7 +2431,7 @@
 "Scroll of Cat Familiar",
 "277493",
 "inv_10_inscription2_repcontracts_scroll_02_uprez_color1",
-"",
+"5",
 "Mage scroll: decipher scroll drops",
 "https://warcraft.wiki.gg/wiki/Comprehend_Scroll"
 ],
@@ -2439,7 +2439,7 @@
 "Scroll of Imbue Greater Flame",
 "277500",
 "inv_10_inscription2_repcontracts_scroll_02_uprez_color2",
-"",
+"5",
 "Mage scroll: decipher scroll drops",
 "https://warcraft.wiki.gg/wiki/Comprehend_Scroll"
 ],
@@ -2455,7 +2455,7 @@
 "Shadow Oil",
 "3824",
 "inv_potion_23",
-"",
+"5",
 "",
 ""
 ],
@@ -2487,7 +2487,7 @@
 "Target Dummy",
 "4366",
 "inv_crate_06",
-"",
+"10",
 "",
 ""
 ],
