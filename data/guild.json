@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T14:01:39.462Z",
+ "updated": "2026-12-30T13:13:41.115Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -664,14 +664,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 282,
+     "skill": 284,
      "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 275,
+     "skill": 278,
      "max": 300
     },
     {
@@ -1139,7 +1139,7 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 268,
+     "skill": 296,
      "max": 300
     },
     {
@@ -1266,7 +1266,7 @@
   {
    "name": "Nii Sham",
    "slug": "nii-sham",
-   "level": 23,
+   "level": 26,
    "rank": 3,
    "class": "Shaman",
    "classSlug": "shaman",
@@ -1330,7 +1330,7 @@
   {
    "name": "Paly Dins",
    "slug": "paly-dins",
-   "level": 34,
+   "level": 35,
    "rank": 3,
    "class": "Paladin",
    "classSlug": "paladin",
@@ -1340,7 +1340,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 151,
+     "skill": 154,
      "max": 225
     },
     {
@@ -1513,7 +1513,7 @@
   {
    "name": "Bartho Boomie",
    "slug": "bartho-boomie",
-   "level": 17,
+   "level": 22,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1523,15 +1523,15 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 68,
+     "skill": 110,
      "max": 150
     },
     {
      "id": 333,
      "name": "Enchanting",
      "kind": "primary",
-     "skill": 15,
-     "max": 75
+     "skill": 98,
+     "max": 150
     },
     {
      "id": 185,
@@ -1682,7 +1682,7 @@
   {
    "name": "Kandarin Druid",
    "slug": "kandarin-druid",
-   "level": 27,
+   "level": 31,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1699,7 +1699,7 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 157,
+     "skill": 188,
      "max": 225
     },
     {
@@ -1938,7 +1938,7 @@
   {
    "name": "Pantzerfaust Pzf",
    "slug": "pantzerfaust-pzf",
-   "level": 18,
+   "level": 22,
    "rank": 4,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1948,7 +1948,7 @@
      "id": 186,
      "name": "Mining",
      "kind": "primary",
-     "skill": 25,
+     "skill": 27,
      "max": 75
     },
     {
@@ -1969,7 +1969,7 @@
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 81,
+     "skill": 120,
      "max": 150
     }
    ]
