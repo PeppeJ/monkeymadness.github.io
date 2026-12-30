@@ -721,7 +721,7 @@
       <div class="summary" data-summary></div>
       <div class="options" role="group" aria-label="Options">
         <span class="opt-label">Options</span>
-        ${hasEngSection ? `<label class="toggle-chip" title="Show sappers, dynamite and target dummies in the list, and count them in the cost estimate"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}><span>I have Engineering</span></label>` : ""}
+        ${hasEngSection ? `<label class="toggle-chip" title="Show sappers, dynamite, target dummies and the repair bot in the list, and count them in the cost estimate"><input type="checkbox" data-engineer${state.engineer ? " checked" : ""}><span>I have Engineering</span></label>` : ""}
         <label class="toggle-chip" title="Hide items you've already ticked, so only what's left to pack shows"><input type="checkbox" data-hidepacked${state.hidePacked ? " checked" : ""}><span>Hide packed</span></label>
         <span class="opt-spacer"></span>
         <button type="button" class="opt-btn" data-foldall>Collapse all</button>

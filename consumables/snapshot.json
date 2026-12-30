@@ -1920,6 +1920,16 @@
 "Target Dummy",
 "stack",
 "Pulls nearby mobs for 15 sec."
+],
+[
+"Raid-wide",
+"Engineers",
+"Extra",
+"Field Repair Bot 74A",
+"",
+"",
+"1",
+"Repairs the whole raid on the spot. Stays up 10 min."
 ]
 ],
 "items": [
@@ -2690,6 +2700,11 @@
 "250075",
 "inv_misc_food_124_skewer",
 "20"
+],
+[
+"Field Repair Bot 74A",
+"18232",
+"inv_egg_05"
 ]
 ]
 }

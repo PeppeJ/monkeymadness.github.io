@@ -233,7 +233,7 @@ Raid-Helper, the armory and Recipe Registry where used.
 - **Quantities:** every consumable is a full stack (`stack` in the Qty column, so it follows the item's Max stack in
   Guild Items, taken from the "Max Stack" on Wowhead's WoW Forever tooltip; fill that in for every item that stacks),
   flasks are `2`. Items that don't stack keep a plain number: Lesser Mana Oil and Wizard Oil `2`, Blasted Lands buffs `1`
-  (unique), Soul Shards `20`. Class reagents and ammo follow the List content rule below.
+  (unique), Field Repair Bot 74A `1` (Extra, Engineers only), Soul Shards `20`. Class reagents and ammo follow the List content rule below.
 - **"How it works" box:** says what kind of thing each tier holds, never exact amounts (the list has those).
 - **Protection potions** (fire, shadow, nature, arcane) are all Extra, never Recommended.
 - **List content:** every spec's Mandatory tier includes its class reagents: 2 stacks of the ones used every raid
