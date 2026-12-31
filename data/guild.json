@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:13:41.115Z",
+ "updated": "2026-12-31T13:32:25.393Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -85,6 +85,52 @@
      "kind": "secondary",
      "skill": 300,
      "max": 300
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 300,
+     "max": 300
+    }
+   ]
+  },
+  {
+   "name": "Marcus Kale",
+   "slug": "marcus-kale",
+   "level": 60,
+   "rank": 1,
+   "class": "Rogue",
+   "classSlug": "rogue",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 333,
+     "name": "Enchanting",
+     "kind": "primary",
+     "skill": 140,
+     "max": 150
+    },
+    {
+     "id": 202,
+     "name": "Engineering",
+     "kind": "primary",
+     "skill": 300,
+     "max": 300
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 140,
+     "max": 150
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 20,
+     "max": 75
     },
     {
      "id": 129,
@@ -654,7 +700,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 46,
+   "level": 48,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
@@ -664,14 +710,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 284,
+     "skill": 290,
      "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 278,
+     "skill": 288,
      "max": 300
     },
     {
@@ -1175,7 +1221,7 @@
   {
    "name": "Het Archief",
    "slug": "het-archief",
-   "level": 21,
+   "level": 23,
    "rank": 3,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1513,7 +1559,7 @@
   {
    "name": "Bartho Boomie",
    "slug": "bartho-boomie",
-   "level": 22,
+   "level": 23,
    "rank": 4,
    "class": "Druid",
    "classSlug": "druid",
@@ -1523,14 +1569,14 @@
      "id": 197,
      "name": "Tailoring",
      "kind": "primary",
-     "skill": 110,
+     "skill": 112,
      "max": 150
     },
     {
      "id": 333,
      "name": "Enchanting",
      "kind": "primary",
-     "skill": 98,
+     "skill": 145,
      "max": 150
     },
     {
@@ -1765,6 +1811,55 @@
    ]
   },
   {
+   "name": "Kharidian Warlock",
+   "slug": "kharidian-warlock",
+   "level": 15,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Gnome",
+   "professions": [
+    {
+     "id": 186,
+     "name": "Mining",
+     "kind": "primary",
+     "skill": 3,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 356,
+     "name": "Fishing",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 1,
+     "max": 75
+    }
+   ]
+  },
+  {
+   "name": "Kvack Wolfmother",
+   "slug": "kvack-wolfmother",
+   "level": 19,
+   "rank": 4,
+   "class": "Warlock",
+   "classSlug": "warlock",
+   "race": "Human",
+   "professions": []
+  },
+  {
    "name": "Marcin Gortatino",
    "slug": "marcin-gortatino",
    "level": 30,
@@ -1807,52 +1902,6 @@
      "kind": "secondary",
      "skill": 42,
      "max": 75
-    }
-   ]
-  },
-  {
-   "name": "Marcus Kale",
-   "slug": "marcus-kale",
-   "level": 60,
-   "rank": 4,
-   "class": "Rogue",
-   "classSlug": "rogue",
-   "race": "Gnome",
-   "professions": [
-    {
-     "id": 333,
-     "name": "Enchanting",
-     "kind": "primary",
-     "skill": 140,
-     "max": 150
-    },
-    {
-     "id": 202,
-     "name": "Engineering",
-     "kind": "primary",
-     "skill": 300,
-     "max": 300
-    },
-    {
-     "id": 185,
-     "name": "Cooking",
-     "kind": "secondary",
-     "skill": 140,
-     "max": 150
-    },
-    {
-     "id": 356,
-     "name": "Fishing",
-     "kind": "secondary",
-     "skill": 20,
-     "max": 75
-    },
-    {
-     "id": 129,
-     "name": "First Aid",
-     "kind": "secondary",
-     "skill": 300,
-     "max": 300
     }
    ]
   },
@@ -2180,6 +2229,31 @@
    "classSlug": "rogue",
    "race": "Gnome",
    "professions": []
+  },
+  {
+   "name": "Zanker Kaai",
+   "slug": "zanker-kaai",
+   "level": 14,
+   "rank": 4,
+   "class": "Rogue",
+   "classSlug": "rogue",
+   "race": "Night Elf",
+   "professions": [
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 8,
+     "max": 75
+    },
+    {
+     "id": 129,
+     "name": "First Aid",
+     "kind": "secondary",
+     "skill": 161,
+     "max": 225
+    }
+   ]
   }
  ]
 }
