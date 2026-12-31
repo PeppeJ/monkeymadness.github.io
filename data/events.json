@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T19:01:24.466Z",
+  "updated": "2026-12-31T00:15:53.858Z",
   "serverId": "1567892877030326392",
   "events": [
     {
@@ -15,6 +15,20 @@
       "image": null,
       "softres": null,
       "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1584950008715935797"
+    },
+    {
+      "id": "1587984375075840021",
+      "title": "Hyjal Summit (20man)",
+      "description": "2 Tanks, 4 Heals has prio. Spellbooks, mining and herbs HR for guild.",
+      "start": 1799262000,
+      "end": 1799262000,
+      "close": 1799002800,
+      "leader": "Peppski Kong",
+      "signUps": 7,
+      "color": "#d1d339",
+      "image": null,
+      "softres": null,
+      "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1587984375075840021"
     }
   ]
 }
