@@ -1,7 +1,21 @@
 {
-  "updated": "2027-01-01T15:01:38.994Z",
+  "updated": "2027-01-01T22:01:18.270Z",
   "serverId": "1567892877030326392",
   "events": [
+    {
+      "id": "1588675588003209237",
+      "title": "(CONTINUE) Hyjal Summit (20man)",
+      "description": "10/13 bosses down, lets clap the final 3. We are missing 3 of the pugs so they'll have to be replaced: 1 OT, 1 melee dd, 1 ranged dd",
+      "start": 1799002800,
+      "end": 1799013600,
+      "close": 1799002800,
+      "leader": "Peppski Kong",
+      "signUps": 6,
+      "color": "#d1d339",
+      "image": null,
+      "softres": null,
+      "url": "https://discord.com/channels/1567892877030326392/1579292308984172554/1588675588003209237"
+    },
     {
       "id": "1587984375075840021",
       "title": "Hyjal Summit (20man)",
