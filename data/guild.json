@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:32:25.393Z",
+ "updated": "2027-01-01T14:01:21.816Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -13,15 +13,15 @@
    "race": "Night Elf",
    "professions": [
     {
-     "id": 165,
-     "name": "Leatherworking",
+     "id": 186,
+     "name": "Mining",
      "kind": "primary",
-     "skill": 291,
+     "skill": 300,
      "max": 300
     },
     {
-     "id": 186,
-     "name": "Mining",
+     "id": 182,
+     "name": "Herbalism",
      "kind": "primary",
      "skill": 300,
      "max": 300
@@ -190,11 +190,11 @@
    "race": "Human",
    "professions": [
     {
-     "id": 186,
-     "name": "Mining",
+     "id": 333,
+     "name": "Enchanting",
      "kind": "primary",
-     "skill": 300,
-     "max": 300
+     "skill": 4,
+     "max": 75
     },
     {
      "id": 202,
@@ -236,18 +236,18 @@
    "race": "Human",
    "professions": [
     {
-     "id": 197,
-     "name": "Tailoring",
-     "kind": "primary",
-     "skill": 233,
-     "max": 300
-    },
-    {
      "id": 333,
      "name": "Enchanting",
      "kind": "primary",
-     "skill": 294,
+     "skill": 300,
      "max": 300
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 125,
+     "max": 150
     },
     {
      "id": 185,
@@ -2072,7 +2072,7 @@
   {
    "name": "Reverend Pikilik",
    "slug": "reverend-pikilik",
-   "level": 21,
+   "level": 22,
    "rank": 4,
    "class": "Priest",
    "classSlug": "priest",
@@ -2233,24 +2233,38 @@
   {
    "name": "Zanker Kaai",
    "slug": "zanker-kaai",
-   "level": 14,
+   "level": 18,
    "rank": 4,
    "class": "Rogue",
    "classSlug": "rogue",
    "race": "Night Elf",
    "professions": [
     {
+     "id": 165,
+     "name": "Leatherworking",
+     "kind": "primary",
+     "skill": 20,
+     "max": 75
+    },
+    {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 8,
+     "skill": 14,
+     "max": 75
+    },
+    {
+     "id": 185,
+     "name": "Cooking",
+     "kind": "secondary",
+     "skill": 1,
      "max": 75
     },
     {
      "id": 129,
      "name": "First Aid",
      "kind": "secondary",
-     "skill": 161,
+     "skill": 185,
      "max": 225
     }
    ]
