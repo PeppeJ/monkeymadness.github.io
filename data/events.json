@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T05:15:45.909Z",
+  "updated": "2027-01-02T12:01:20.738Z",
   "serverId": "1567892877030326392",
   "events": [
     {
@@ -10,7 +10,7 @@
       "end": 1799013600,
       "close": 1799002800,
       "leader": "Peppski Kong",
-      "signUps": 10,
+      "signUps": 11,
       "color": "#d1d339",
       "image": null,
       "softres": null,
