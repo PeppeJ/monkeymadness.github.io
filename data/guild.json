@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:01:21.816Z",
+ "updated": "2027-01-02T12:41:52.169Z",
  "guild": "Monkey Madness",
  "source": "WoW Forever armory",
  "members": [
@@ -190,18 +190,18 @@
    "race": "Human",
    "professions": [
     {
-     "id": 333,
-     "name": "Enchanting",
-     "kind": "primary",
-     "skill": 4,
-     "max": 75
-    },
-    {
      "id": 202,
      "name": "Engineering",
      "kind": "primary",
      "skill": 300,
      "max": 300
+    },
+    {
+     "id": 182,
+     "name": "Herbalism",
+     "kind": "primary",
+     "skill": 160,
+     "max": 225
     },
     {
      "id": 185,
@@ -246,8 +246,8 @@
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 125,
-     "max": 150
+     "skill": 155,
+     "max": 225
     },
     {
      "id": 185,
@@ -700,7 +700,7 @@
   {
    "name": "Krp Bloom",
    "slug": "krp-bloom",
-   "level": 48,
+   "level": 51,
    "rank": 2,
    "class": "Druid",
    "classSlug": "druid",
@@ -710,14 +710,14 @@
      "id": 393,
      "name": "Skinning",
      "kind": "primary",
-     "skill": 290,
+     "skill": 300,
      "max": 300
     },
     {
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 288,
+     "skill": 300,
      "max": 300
     },
     {
@@ -1221,7 +1221,7 @@
   {
    "name": "Het Archief",
    "slug": "het-archief",
-   "level": 23,
+   "level": 24,
    "rank": 3,
    "class": "Warrior",
    "classSlug": "warrior",
@@ -1245,7 +1245,7 @@
      "id": 185,
      "name": "Cooking",
      "kind": "secondary",
-     "skill": 14,
+     "skill": 66,
      "max": 75
     },
     {
@@ -1852,7 +1852,7 @@
   {
    "name": "Kvack Wolfmother",
    "slug": "kvack-wolfmother",
-   "level": 19,
+   "level": 20,
    "rank": 4,
    "class": "Warlock",
    "classSlug": "warlock",
@@ -2233,7 +2233,7 @@
   {
    "name": "Zanker Kaai",
    "slug": "zanker-kaai",
-   "level": 18,
+   "level": 20,
    "rank": 4,
    "class": "Rogue",
    "classSlug": "rogue",
@@ -2250,7 +2250,7 @@
      "id": 182,
      "name": "Herbalism",
      "kind": "primary",
-     "skill": 14,
+     "skill": 16,
      "max": 75
     },
     {
